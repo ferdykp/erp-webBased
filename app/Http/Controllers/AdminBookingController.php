@@ -1321,7 +1321,7 @@ class AdminBookingController extends Controller
 
             if (!\App\Services\WorkflowState::canArchive($booking)) {
 
-                throw \Illuminate\Validation\ValidationException::withMessages(['booking' => 'Complete goods handover before moving an operational order to Trash. Active warehouse stock must remain visible.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['booking' => 'Orders with active warehouse stock or production in progress cannot be moved to Trash.']);
             }
 
             $booking->delete();

@@ -26,7 +26,9 @@ class WorkflowState
     {
         $booking->loadMissing(['palletContents','placementDetails','batches']);
         $noStock=$booking->palletContents->isEmpty() && !$booking->placementDetails->contains(fn($p)=>$p->status === 'placed');
-        return $noStock && (self::handedOver($booking) || (!$booking->arrival_time && in_array($booking->status,['pending','cancelled'],true) && $booking->batches->isEmpty()));
+        $productionIdle=$booking->status !== 'processing'
+            && !$booking->batches->contains(fn($batch)=>$batch->status === 'processing');
+        return $noStock && $productionIdle;
     }
     public static function canEdit(Booking $booking): bool
     {
