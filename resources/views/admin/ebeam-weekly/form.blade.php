@@ -115,6 +115,14 @@
             </div>
         </section>
 
+        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="mb-3">
+                <h2 class="font-black text-slate-900">Remarks <span class="font-medium text-slate-400">(Optional)</span></h2>
+                <p class="mt-1 text-xs text-slate-500">This section will be omitted from the printed report when left blank.</p>
+            </div>
+            <textarea name="readings[remarks]" rows="3" maxlength="500" placeholder="Add any additional notes (optional)" class="w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('readings.remarks', data_get($readings, 'remarks', '')) }}</textarea>
+        </section>
+
         <div class="flex flex-wrap justify-end gap-3 pb-4">
             <a href="{{ route('admin.ebeam-weekly.index') }}" class="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-700">Kembali</a>
             <button class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700"><i class="fa-solid fa-floppy-disk mr-1"></i> {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Weekly Record' }}</button>

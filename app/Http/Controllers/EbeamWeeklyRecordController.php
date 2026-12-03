@@ -171,6 +171,7 @@ class EbeamWeeklyRecordController extends Controller
             'readings.filament' => ['nullable', 'array'],
             'readings.beam_exit' => ['nullable', 'array'],
             'readings.equipment_time' => ['nullable', 'array'],
+            'readings.remarks' => ['nullable', 'string', 'max:500'],
             'readings.equipment_time.turned_on_meter' => ['nullable', $nonNegativeOrDash],
             'readings.equipment_time.turned_on_time' => ['nullable', $timeOrDash],
             'readings.equipment_time.shut_down_meter' => ['nullable', $nonNegativeOrDash],

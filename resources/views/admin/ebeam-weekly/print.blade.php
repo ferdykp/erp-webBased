@@ -32,6 +32,9 @@
         .beam-exit th { height: 12mm; }
         .equipment-time { width: 100%; margin: 2mm 0 2mm; table-layout: fixed; }
         .equipment-time td { border: 0.5pt solid #999; padding: 1mm; text-align: center; height: 6mm; }
+        .remarks { margin: 2mm 0; font-size: 8pt; }
+        .remarks-label { margin-bottom: 1mm; font-weight: bold; }
+        .remarks-content { min-height: 6mm; padding: 1.5mm; border: 0.5pt solid #999; white-space: pre-wrap; overflow-wrap: anywhere; word-wrap: break-word; }
         .signatures { width: 100%; table-layout: fixed; }
         .signatures td { border: 0.5pt solid #777; height: 25mm; padding: 1mm; vertical-align: top; }
         .signature-title { margin-bottom: 3mm; }
@@ -100,6 +103,14 @@
         $offValue = trim((string) ($equipmentTime['shut_down_meter'] ?? '') . ' ' . $offTime);
     @endphp
     <table class="equipment-time"><tr><td>Time when the device is turned on</td><td>Time when the device shuts down</td></tr><tr><td>{{ $onValue }}</td><td>{{ $offValue }}</td></tr></table>
+
+    @php($remarks = trim((string) data_get($data, 'remarks', '')))
+    @if($remarks !== '')
+        <div class="remarks">
+            <div class="remarks-label">Remarks</div>
+            <div class="remarks-content">{{ $remarks }}</div>
+        </div>
+    @endif
 
     <table class="signatures"><tr>
         <td><div class="signature-title">Technical Engineer</div><div class="signature-lines">Signature: <span class="blank"></span><br>Name: <span class="blank"></span><br>Date: <span class="blank"></span></div></td>
