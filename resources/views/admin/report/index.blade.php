@@ -203,7 +203,7 @@
                                         <x-status-badge :status="$report->status" />
                                     </td>
                                     <td class="px-6 py-4 text-right">
-                                        <a href="{{ route('admin.report.export-excel', ['id' => $report->id, 'type' => $activeExportType]) }}"
+                                        <a href="{{ route('admin.report.export-excel', ['id' => $report->id, 'type' => $activeExportType]) }}" data-no-page-transition
                                             class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-[10px] font-extrabold uppercase tracking-[0.08em] text-white transition hover:bg-blue-600">
                                             <i class="fa-solid fa-file-excel text-emerald-400"></i>
                                             Download

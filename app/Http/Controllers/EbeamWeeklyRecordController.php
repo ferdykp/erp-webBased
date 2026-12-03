@@ -127,8 +127,40 @@ class EbeamWeeklyRecordController extends Controller
             ->download($filename);
     }
 
+    public function preview(EbeamWeeklyRecord $record)
+    {
+        $record->load('productionLine');
+        $filename = $record->record_date->format('Ymd') . ' Weekly Report E-Beam AEET BRIN.pdf';
+
+        return Pdf::loadView('admin.ebeam-weekly.print', compact('record'))
+            ->setPaper('a4', 'portrait')
+            ->stream($filename);
+    }
+
     private function validated(Request $request, ?EbeamWeeklyRecord $record = null): array
     {
+        $numericOrDash = static function ($attribute, $value, $fail): void {
+            if ($value === null || $value === '' || $value === '-' || is_numeric($value)) {
+                return;
+            }
+
+            $fail('Enter a number, a dash (-), or leave the field blank.');
+        };
+        $nonNegativeOrDash = static function ($attribute, $value, $fail): void {
+            if ($value === null || $value === '' || $value === '-' || (is_numeric($value) && (float) $value >= 0)) {
+                return;
+            }
+
+            $fail('Enter a non-negative number, a dash (-), or leave the field blank.');
+        };
+        $timeOrDash = static function ($attribute, $value, $fail): void {
+            if ($value === null || $value === '' || $value === '-' || preg_match('/^(?:[01]?\d|2[0-3]):[0-5]\d$/', (string) $value)) {
+                return;
+            }
+
+            $fail('Enter a time in HH:MM format, a dash (-), or leave the field blank.');
+        };
+
         $rules = [
             'production_line_id' => ['required', 'integer', Rule::exists('production_lines', 'id')->whereNull('deleted_at')],
             'record_date' => ['required', 'date'],
@@ -139,20 +171,20 @@ class EbeamWeeklyRecordController extends Controller
             'readings.filament' => ['nullable', 'array'],
             'readings.beam_exit' => ['nullable', 'array'],
             'readings.equipment_time' => ['nullable', 'array'],
-            'readings.equipment_time.turned_on_meter' => ['nullable', 'numeric', 'gte:0'],
-            'readings.equipment_time.turned_on_time' => ['nullable', 'date_format:H:i'],
-            'readings.equipment_time.shut_down_meter' => ['nullable', 'numeric', 'gte:0'],
-            'readings.equipment_time.shut_down_time' => ['nullable', 'date_format:H:i'],
+            'readings.equipment_time.turned_on_meter' => ['nullable', $nonNegativeOrDash],
+            'readings.equipment_time.turned_on_time' => ['nullable', $timeOrDash],
+            'readings.equipment_time.shut_down_meter' => ['nullable', $nonNegativeOrDash],
+            'readings.equipment_time.shut_down_time' => ['nullable', $timeOrDash],
         ];
 
         foreach (self::NUMERIC_FIELDS as $field) {
-            $rules['readings.' . $field] = ['nullable', 'numeric'];
+            $rules['readings.' . $field] = ['nullable', $numericOrDash];
         }
 
         foreach (['vacuum_before', 'vacuum_after'] as $group) {
             foreach (['current', 'voltage'] as $metric) {
                 foreach (self::COMPONENTS as $component) {
-                    $rules["readings.{$group}.{$metric}.{$component}"] = ['nullable', 'numeric'];
+                    $rules["readings.{$group}.{$metric}.{$component}"] = ['nullable', $numericOrDash];
                 }
             }
         }

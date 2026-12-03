@@ -23,10 +23,11 @@
         <div>
             <a href="{{ route('admin.ebeam-weekly.index') }}" class="text-xs font-bold text-blue-700 hover:underline">← Weekly Monitoring</a>
             <h1 class="mt-2 text-2xl font-black tracking-tight text-slate-900">{{ $isEdit ? 'Weekly Record' : 'Buat Weekly Record' }}</h1>
-            <p class="mt-1 text-sm text-slate-500">Isi data secara manual. Tanggal dapat dipilih untuk mencatat minggu sebelumnya.</p>
+            <p class="mt-1 text-sm text-slate-500">Fill in the weekly readings manually. Use “-” when a value is unavailable, or leave it blank. Select an earlier date when recording a previous week.</p>
         </div>
         @if($isEdit)
-            <a href="{{ route('admin.ebeam-weekly.download', $record) }}" onclick="return confirm('Are you sure you want to download this Weekly Record PDF?')" class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-download"></i> Download PDF</a>
+            <a href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-eye"></i> Preview / Print</a>
+            <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition onclick="return confirm('Are you sure you want to download this Weekly Record PDF?')" class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-download"></i> Download PDF</a>
         @endif
     </div>
 
@@ -50,7 +51,7 @@
         </section>
 
         <section class="rounded-2xl border border-slate-200 bg-white p-5">
-            <div class="mb-4"><h2 class="font-black text-slate-900">1. Vacuum parameters</h2><p class="mt-1 text-xs text-slate-500">Isi kedua tabel pengukuran sesuai template.</p></div>
+            <div class="mb-4"><h2 class="font-black text-slate-900">1. Vacuum parameters</h2></div>
             @foreach([['vacuum_before', 'Pembacaan 1'], ['vacuum_after', 'Pembacaan 2']] as [$group, $label])
                 <div class="mb-5 last:mb-0">
                     <p class="mb-2 text-xs font-bold text-slate-600">{{ $label }}</p>
@@ -59,7 +60,7 @@
                             <thead class="bg-slate-50 text-slate-600"><tr><th class="w-28 p-2 text-left">Parameter</th>@foreach($components as $component)<th class="p-2">{{ $component }}</th>@endforeach</tr></thead>
                             <tbody class="divide-y divide-slate-100">
                                 @foreach(['current' => 'Current (µA)', 'voltage' => 'Voltage (kV)'] as $metric => $metricLabel)
-                                    <tr><th class="p-2 text-left font-bold text-slate-700">{{ $metricLabel }}</th>@foreach($components as $key => $component)<td class="p-1"><input type="number" step="any" name="readings[{{ $group }}][{{ $metric }}][{{ $key }}]" value="{{ $value("{$group}.{$metric}.{$key}") }}" class="w-full rounded-lg border-slate-200 px-2 py-2 text-center text-xs focus:border-blue-500 focus:ring-blue-500" aria-label="{{ $label }} {{ $component }} {{ $metricLabel }}"></td>@endforeach</tr>
+                                    <tr><th class="p-2 text-left font-bold text-slate-700">{{ $metricLabel }}</th>@foreach($components as $key => $component)<td class="p-1"><input type="text" inputmode="decimal" name="readings[{{ $group }}][{{ $metric }}][{{ $key }}]" value="{{ $value("{$group}.{$metric}.{$key}") }}" class="w-full rounded-lg border-slate-200 px-2 py-2 text-center text-xs focus:border-blue-500 focus:ring-blue-500" aria-label="{{ $label }} {{ $component }} {{ $metricLabel }}"></td>@endforeach</tr>
                                 @endforeach
                             </tbody>
                         </table>
@@ -67,8 +68,8 @@
                 </div>
                 @if($group === 'vacuum_before')
                     <div class="mb-5 grid gap-3 sm:grid-cols-2">
-                        <label class="text-xs font-bold text-slate-600">Beam state · Frequency (Hz)<input type="number" step="any" name="readings[beam_state][frequency]" value="{{ $value('beam_state.frequency') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
-                        <label class="text-xs font-bold text-slate-600">Beam state · Beam power (kW)<input type="number" step="any" name="readings[beam_state][power]" value="{{ $value('beam_state.power') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
+                        <label class="text-xs font-bold text-slate-600">Beam state · Frequency (Hz)<input type="text" inputmode="decimal" name="readings[beam_state][frequency]" value="{{ $value('beam_state.frequency') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
+                        <label class="text-xs font-bold text-slate-600">Beam state · Beam power (kW)<input type="text" inputmode="decimal" name="readings[beam_state][power]" value="{{ $value('beam_state.power') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
                     </div>
                 @endif
             @endforeach
@@ -77,8 +78,8 @@
         <section class="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 class="mb-4 font-black text-slate-900">2. Filament parameters</h2>
             <div class="grid gap-4 sm:grid-cols-2">
-                <label class="text-xs font-bold text-slate-600">Electron gun filament current (A)<input type="number" step="any" name="readings[filament][electron_gun_current]" value="{{ $value('filament.electron_gun_current') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
-                <label class="text-xs font-bold text-slate-600">Klystron filament current (A)<input type="number" step="any" name="readings[filament][klystron_current]" value="{{ $value('filament.klystron_current') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
+                <label class="text-xs font-bold text-slate-600">Electron gun filament current (A)<input type="text" inputmode="decimal" name="readings[filament][electron_gun_current]" value="{{ $value('filament.electron_gun_current') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
+                <label class="text-xs font-bold text-slate-600">Klystron filament current (A)<input type="text" inputmode="decimal" name="readings[filament][klystron_current]" value="{{ $value('filament.klystron_current') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
             </div>
             <p class="mt-3 text-xs text-slate-500">Catatan: After preheating, read on the touch screen instrument interface.</p>
         </section>
@@ -91,7 +92,7 @@
                     'gun_firing' => 'Gun firing (A)', 'pulsed_beam_current' => 'Pulsed beam current (A)',
                     'average_beam_current' => 'Average beam current (mA)', 'frequency' => 'Beam frequency (Hz)',
                 ] as $key => $label)
-                    <label class="text-xs font-bold text-slate-600">{{ $label }}<input type="number" step="any" name="readings[beam_exit][{{ $key }}]" value="{{ $value("beam_exit.{$key}") }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
+                    <label class="text-xs font-bold text-slate-600">{{ $label }}<input type="text" inputmode="decimal" name="readings[beam_exit][{{ $key }}]" value="{{ $value("beam_exit.{$key}") }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
                 @endforeach
             </div>
             <p class="mt-3 text-xs leading-relaxed text-slate-500">Note: Pulse current, gun emission, and pulse beam current are observed and measured using an oscilloscope. Pulse current 1V corresponds to 10A, while gun emission and pulse beam current 1V correspond to 1A; view the touch screen instrument interface with average beam current.</p>
@@ -104,10 +105,10 @@
                     <fieldset class="min-w-0 space-y-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                         <legend class="px-1 text-xs font-bold text-slate-600">{{ $label }}</legend>
                         <label class="block text-xs font-semibold text-slate-600">Hour meter (decimal)
-                            <input type="number" min="0" step="any" name="readings[equipment_time][{{ $event }}_meter]" value="{{ old("readings.equipment_time.{$event}_meter", $equipmentTime["{$event}_meter"] ?? '') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm">
+                            <input type="text" inputmode="decimal" name="readings[equipment_time][{{ $event }}_meter]" value="{{ old("readings.equipment_time.{$event}_meter", $equipmentTime["{$event}_meter"] ?? '') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm">
                         </label>
                         <label class="block text-xs font-semibold text-slate-600">Time
-                            <input type="time" step="60" name="readings[equipment_time][{{ $event }}_time]" value="{{ old("readings.equipment_time.{$event}_time", $equipmentTime["{$event}_time"] ?? '') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm">
+                            <input type="text" inputmode="text" placeholder="HH:MM or -" name="readings[equipment_time][{{ $event }}_time]" value="{{ old("readings.equipment_time.{$event}_time", $equipmentTime["{$event}_time"] ?? '') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm">
                         </label>
                     </fieldset>
                 @endforeach

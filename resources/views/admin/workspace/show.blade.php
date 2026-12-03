@@ -31,12 +31,12 @@
 <div class="mt-5 grid gap-3 sm:grid-cols-2">
 @if(in_array($docRole,['superadmin','manager','production']))
 @foreach(['nuc_delivery_form'=>'Processing & Delivery Form','nuc_processing_record'=>'Irradiation Processing Record','nuc_equipment_record'=>'Equipment Operation Record','nuc_daily_work'=>'Workshop Daily Work','nuc_daily_schedule'=>'Daily Processing Schedule'] as $format=>$name)
-<a class="flex items-center justify-between rounded-xl border border-slate-200 p-4 text-sm font-semibold hover:border-blue-400" href="{{ route('admin.report.export-excel',['id'=>$booking->id,'type'=>$format]) }}"><span>{{ $name }}</span><i class="fa-solid fa-download text-slate-400"></i></a>
+<a class="flex items-center justify-between rounded-xl border border-slate-200 p-4 text-sm font-semibold hover:border-blue-400" href="{{ route('admin.report.export-excel',['id'=>$booking->id,'type'=>$format]) }}" data-no-page-transition><span>{{ $name }}</span><i class="fa-solid fa-download text-slate-400"></i></a>
 @endforeach
 @endif
 @if(in_array($docRole,['superadmin','manager','cargo_admin']))
 @foreach(['jts_delivery_inbound'=>'Delivery Inbound','jts_unirradiated_card'=>'Unirradiated Material Card','jts_irradiated_card'=>'Irradiated Material Card','jts_delivery_outbound'=>'Delivery Outbound'] as $format=>$name)
-<a class="flex items-center justify-between rounded-xl border border-slate-200 p-4 text-sm font-semibold hover:border-blue-400" href="{{ route('admin.report.export-excel',['id'=>$booking->id,'type'=>$format]) }}"><span>{{ $name }}</span><i class="fa-solid fa-download text-slate-400"></i></a>
+<a class="flex items-center justify-between rounded-xl border border-slate-200 p-4 text-sm font-semibold hover:border-blue-400" href="{{ route('admin.report.export-excel',['id'=>$booking->id,'type'=>$format]) }}" data-no-page-transition><span>{{ $name }}</span><i class="fa-solid fa-download text-slate-400"></i></a>
 @endforeach
 @endif
 </div><a href="{{ route('admin.report.index') }}" class="mt-5 inline-block text-sm font-semibold text-blue-700 hover:underline">Browse all order documents →</a>

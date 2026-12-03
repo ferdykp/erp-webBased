@@ -94,10 +94,10 @@
     <div class="section-head">4. Equipment operating time</div>
     @php
         $equipmentTime = $record->equipment_operating_time;
-        $onTime = str_replace(':', '.', $equipmentTime['turned_on_time']);
-        $offTime = str_replace(':', '.', $equipmentTime['shut_down_time']);
-        $onValue = trim($equipmentTime['turned_on_meter'] . ' ' . $onTime);
-        $offValue = trim($equipmentTime['shut_down_meter'] . ' ' . $offTime);
+        $onTime = str_replace(':', '.', (string) ($equipmentTime['turned_on_time'] ?? ''));
+        $offTime = str_replace(':', '.', (string) ($equipmentTime['shut_down_time'] ?? ''));
+        $onValue = trim((string) ($equipmentTime['turned_on_meter'] ?? '') . ' ' . $onTime);
+        $offValue = trim((string) ($equipmentTime['shut_down_meter'] ?? '') . ' ' . $offTime);
     @endphp
     <table class="equipment-time"><tr><td>Time when the device is turned on</td><td>Time when the device shuts down</td></tr><tr><td>{{ $onValue }}</td><td>{{ $offValue }}</td></tr></table>
 

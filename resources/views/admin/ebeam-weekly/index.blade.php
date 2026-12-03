@@ -51,7 +51,8 @@
                             <td class="px-5 py-4">
                                 <div class="flex justify-end gap-2">
                                     @if($canEdit)<a href="{{ route('admin.ebeam-weekly.edit', $record) }}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">Buka / Edit</a>@endif
-                                    <a href="{{ route('admin.ebeam-weekly.download', $record) }}" onclick="return confirm('Are you sure you want to download this Weekly Record PDF?')" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100"><i class="fa-solid fa-download mr-1"></i> PDF</a>
+                                    <a href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition class="rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-eye mr-1"></i> Preview / Print</a>
+                                    <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition onclick="return confirm('Are you sure you want to download this Weekly Record PDF?')" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100"><i class="fa-solid fa-download mr-1"></i> PDF</a>
                                 </div>
                             </td>
                         </tr>

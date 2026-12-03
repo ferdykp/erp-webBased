@@ -148,6 +148,7 @@ Route::prefix('admin')
 
         Route::middleware('role:superadmin|manager|production')->group(function () {
             Route::get('/ebeam-weekly', [EbeamWeeklyRecordController::class, 'index'])->name('admin.ebeam-weekly.index');
+            Route::get('/ebeam-weekly/{record}/preview', [EbeamWeeklyRecordController::class, 'preview'])->whereNumber('record')->name('admin.ebeam-weekly.preview');
             Route::get('/ebeam-weekly/{record}/download', [EbeamWeeklyRecordController::class, 'download'])->whereNumber('record')->name('admin.ebeam-weekly.download');
         });
 
