@@ -26,10 +26,12 @@
         .beam-state-table .state-unit { min-width: 10mm; }
         .filament-table { width: 62%; margin: 1mm auto 0.5mm; table-layout: fixed; font-size: 8pt; }
         .filament-table td { border: 0.5pt solid #999; padding: 1mm; text-align: center; }
+        .filament-table tbody td { height: 8mm; }
         .note { margin: 0.5mm 0 2mm 2mm; font-size: 8pt; line-height: 1.1; }
         .beam-exit { width: 90%; margin: 0 0 0.5mm; table-layout: fixed; }
         .beam-exit th, .beam-exit td { border: 0.5pt solid #999; padding: 1mm 0.5mm; text-align: center; vertical-align: middle; font-weight: normal; }
         .beam-exit th { height: 12mm; }
+        .beam-exit tbody td { height: 8mm; }
         .equipment-time { width: 100%; margin: 2mm 0 2mm; table-layout: fixed; }
         .equipment-time td { border: 0.5pt solid #999; padding: 1mm; text-align: center; height: 6mm; }
         .remarks { margin: 2mm 0; font-size: 8pt; }
