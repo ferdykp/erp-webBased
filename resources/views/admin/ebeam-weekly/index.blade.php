@@ -3,7 +3,10 @@
 @section('title', 'Weekly Monitoring')
 
 @section('content')
-@php($canEdit = in_array(auth('admin')->user()?->role, ['superadmin', 'production'], true))
+@php
+    $canEdit = in_array(auth('admin')->user()?->role, ['superadmin', 'production'], true);
+    $canTrash = auth('admin')->user()?->role === 'superadmin';
+@endphp
 <div class="mx-auto max-w-7xl space-y-6">
     <div class="page-heading-card flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -46,13 +49,18 @@
                     @forelse($records as $record)
                         <tr class="hover:bg-slate-50/70">
                             <td class="px-5 py-4 font-bold text-slate-800">{{ $record->productionLine?->name ?? 'Mesin diarsipkan' }}</td>
-                            <td class="px-5 py-4 text-slate-600">{{ $record->week_start->format('d M Y') }} – {{ $record->week_start->copy()->addDays(6)->format('d M Y') }}</td>
-                            <td class="px-5 py-4 text-slate-600">{{ $record->record_date->format('d M Y') }}</td>
+                            <td class="px-5 py-4 text-slate-600">{{ $record->week_start->format('Y-m-d') }} – {{ $record->week_start->copy()->addDays(6)->format('Y-m-d') }}</td>
+                            <td class="px-5 py-4 text-slate-600">{{ $record->record_date->format('Y-m-d') }}</td>
                             <td class="px-5 py-4">
                                 <div class="flex justify-end gap-2">
                                     @if($canEdit)<a href="{{ route('admin.ebeam-weekly.edit', $record) }}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">Buka / Edit</a>@endif
                                     <a href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition class="rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-eye mr-1"></i> Preview / Print</a>
                                     <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition onclick="return confirm('Are you sure you want to download this Weekly Record PDF?')" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100"><i class="fa-solid fa-download mr-1"></i> PDF</a>
+                                    @if($canTrash)
+                                        <form method="POST" action="{{ route('admin.ebeam-weekly.destroy', $record) }}" data-confirm-action="Move this Weekly Record to Trash? It can be restored later." data-record-name="{{ $record->getTrashLabel() }}">@csrf @method('DELETE')
+                                            <button type="submit" title="Move to Trash" class="rounded-lg border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50"><i class="fa-solid fa-trash-can mr-1"></i> Move to Trash</button>
+                                        </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

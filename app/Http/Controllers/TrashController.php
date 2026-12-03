@@ -1,14 +1,14 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\{Admin,Booking,Customer,User,ProductTest,Pallet,ProductionLine,Porter,WarehousePic};
+use App\Models\{Admin,Booking,Customer,User,ProductTest,Pallet,ProductionLine,Porter,WarehousePic,EbeamWeeklyRecord};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class TrashController extends Controller
 {
-    private const MODELS=[Admin::class,Booking::class,Customer::class,User::class,ProductTest::class,Pallet::class,ProductionLine::class,Porter::class,WarehousePic::class,\App\Models\DosimeterDetail::class,\App\Models\ProductTestDosimeter::class];
+    private const MODELS=[Admin::class,Booking::class,Customer::class,User::class,ProductTest::class,Pallet::class,ProductionLine::class,Porter::class,WarehousePic::class,EbeamWeeklyRecord::class,\App\Models\DosimeterDetail::class,\App\Models\ProductTestDosimeter::class];
     public function index()
     {
         $entries=DB::table('trash_entries')->whereNull('restored_at')->where('model_type','!=',User::class)->latest('id')->paginate(20);

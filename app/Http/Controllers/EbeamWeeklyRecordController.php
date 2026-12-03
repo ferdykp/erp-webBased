@@ -137,6 +137,14 @@ class EbeamWeeklyRecordController extends Controller
             ->stream($filename);
     }
 
+    public function destroy(EbeamWeeklyRecord $record)
+    {
+        $record->delete();
+
+        return redirect()->route('admin.ebeam-weekly.index')
+            ->with('success', 'Weekly Record moved to Trash. It can be restored by a superadmin.');
+    }
+
     private function validated(Request $request, ?EbeamWeeklyRecord $record = null): array
     {
         $numericOrDash = static function ($attribute, $value, $fail): void {

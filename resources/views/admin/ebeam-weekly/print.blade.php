@@ -59,7 +59,7 @@
     <div class="top-rule"></div>
     <h1>Weekly Record of IS1020 Radiation Accelerator</h1>
     <div class="unit">Accelerator unit: {{ $record->productionLine?->name ?? '' }}</div>
-    <div class="section-head">1. Vacuum parameters <span class="date">Date: <span class="date-value">{{ $record->record_date->format('d/m/Y') }}</span></span></div>
+    <div class="section-head">1. Vacuum parameters <span class="date">Date: <span class="date-value">{{ $record->record_date->format('Y-m-d') }}</span></span></div>
     @foreach(['vacuum_before', 'vacuum_after'] as $group)
         <table class="parameter-table">
             <thead><tr><th class="row-label"></th>@foreach($components as $label)<th>{{ $label }}</th>@endforeach</tr></thead>

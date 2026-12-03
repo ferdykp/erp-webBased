@@ -29,9 +29,13 @@ trait Recoverable
             }
         });
         static::deleted(function ($model) {
+            $label = method_exists($model, 'getTrashLabel')
+                ? $model->getTrashLabel()
+                : (string) ($model->booking_code ?? $model->company_name ?? $model->name ?? ('Record #'.$model->getKey()));
+
             DB::table('trash_entries')->insert([
                 'model_type'=>get_class($model), 'record_id'=>$model->getKey(),
-                'label'=>(string) ($model->booking_code ?? $model->company_name ?? $model->name ?? ('Record #'.$model->getKey())),
+                'label'=>$label,
                 'deleted_by'=>auth('admin')->id(),
                 'snapshot'=>json_encode(app(AdminRecordHistory::class)->snapshot($model), JSON_THROW_ON_ERROR),
                 'created_at'=>now(), 'updated_at'=>now(),

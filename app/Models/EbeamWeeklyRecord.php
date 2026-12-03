@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EbeamWeeklyRecord extends Model
 {
+    use \App\Models\Concerns\Recoverable;
+
     protected $fillable = ['production_line_id', 'record_date', 'week_start', 'readings'];
 
     protected $casts = [
@@ -18,6 +20,14 @@ class EbeamWeeklyRecord extends Model
     public function productionLine(): BelongsTo
     {
         return $this->belongsTo(ProductionLine::class)->withTrashed();
+    }
+
+    public function getTrashLabel(): string
+    {
+        $machine = $this->productionLine?->name ?? 'E-Beam machine';
+        $date = $this->record_date?->format('Y-m-d') ?? 'undated';
+
+        return "{$machine} - Weekly Record - {$date}";
     }
 
     /**

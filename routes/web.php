@@ -349,6 +349,7 @@ Route::prefix('admin')
             Route::post('/profile/store', [UserAdminController::class, 'store'])->name('admin.profile.store');
 
             Route::delete('/bookings/{id}', [AdminBookingController::class, 'destroy'])->name('admin.bookings.destroy');
+            Route::delete('/ebeam-weekly/{record}', [EbeamWeeklyRecordController::class, 'destroy'])->whereNumber('record')->name('admin.ebeam-weekly.destroy');
             Route::delete('/product-testing/{test}', [ProductTestingController::class, 'destroy'])->middleware('role:superadmin')->name('admin.testing.destroy');
             Route::delete('/pallets/line/{line}', [AdminBookingController::class, 'deleteLine'])->name('admin.pallets.delete-line');
             Route::delete('/pallets/{id}', [AdminBookingController::class, 'palletDestroy'])->name('admin.pallets.destroy');
