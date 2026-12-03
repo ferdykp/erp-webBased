@@ -328,7 +328,7 @@
                                     @endif
                                     @if (auth('admin')->user()->role === 'superadmin' && \App\Services\WorkflowState::canArchive($booking))
                                         <button type="button"
-                                            onclick="confirmDelete({{ $booking->id }}, @js($booking->booking_code))"
+                                            onclick="confirmDelete({{ $booking->id }}, @js($booking->booking_code), @js($booking->palletContents->map(fn($row) => ['unit' => $row->unit, 'quantity' => (int) $row->quantity, 'line' => $row->pallet?->line, 'slot' => $row->pallet?->slot_section])->values()->all()))"
                                             class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">
                                             <i class="mr-1 fa-solid fa-trash-can"></i> Move to Trash
                                         </button>
@@ -863,11 +863,11 @@
                     <i class="text-2xl fa-solid fa-triangle-exclamation"></i>
                 </div>
                 <h3 class="mb-2 text-xl font-black text-slate-800">Move Order to Trash?</h3>
-                <p class="mb-8 text-xs font-medium leading-relaxed text-slate-500">
-                    Booking <span id="deleteBookingCode" class="font-bold text-slate-800"></span> will be moved to Trash.
-                    Its history and documents will remain available for restoration. Complete goods handover before
-                    archiving an operational order.
-                </p>
+                <p class="mb-3 text-xs font-medium leading-relaxed text-slate-600">Order <span id="deleteBookingCode" class="font-bold text-slate-800"></span> and its history will move to Trash.</p>
+                <div class="mb-8 w-full rounded-xl border border-amber-200 bg-amber-50 p-3 text-left text-xs leading-relaxed text-amber-900">
+                    <p id="deleteWarehouseImpact" class="font-semibold"></p>
+                    <p class="mt-2">Barang fisik tidak dipindahkan. Stok milik order ini akan dikeluarkan dari catatan gudang dan jumlah slot dihitung ulang; stok order lain tetap tersimpan. Saat order dipulihkan, stok ini akan dicoba dikembalikan ke lokasi semula.</p>
+                </div>
                 <div class="flex flex-col w-full gap-3">
                     <form id="deleteForm" data-delete-confirmed="true" method="POST" action="">
                         @csrf
@@ -891,9 +891,21 @@
 
 @push('scripts')
     <script>
-        function confirmDelete(id, code) {
+        function confirmDelete(id, code, stockRows) {
             const modal = document.getElementById('deleteModal');
             const card = modal.querySelector('.modal-card');
+            const totals = {};
+            const locations = new Set();
+            (stockRows || []).forEach(row => {
+                const unit = row.unit || 'unit tidak diketahui';
+                totals[unit] = (totals[unit] || 0) + Number(row.quantity || 0);
+                if (row.line && row.slot) locations.add(`L${row.line}-S${row.slot}`);
+            });
+            const quantityText = Object.keys(totals).length
+                ? Object.entries(totals).map(([unit, quantity]) => `${quantity} ${unit}`).join(', ')
+                : 'Tidak ada stok aktif yang tercatat';
+            const locationText = locations.size ? ` Lokasi: ${Array.from(locations).join(', ')}.` : '';
+            document.getElementById('deleteWarehouseImpact').textContent = `Dampak gudang: ${quantityText} akan dikeluarkan dari inventaris aktif.${locationText}`;
             document.getElementById('deleteForm').action = @json(route('admin.bookings.destroy', ['id' => '__ID__'])).replace('__ID__',
                 encodeURIComponent(id));
             document.getElementById('deleteBookingCode').innerText = code;

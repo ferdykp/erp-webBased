@@ -6,8 +6,8 @@
 
 | State | Available operations | Locked operations |
 | --- | --- | --- |
-| Pending, goods not received | Edit order, receive goods, cancel, move unused order to Trash | Production before receiving, handover |
-| Goods received | Allocate remaining production batches; prepare pending/waiting batch settings | Receive again, edit the original order, arbitrary status changes |
+| Pending, goods not received | Edit order, receive goods, cancel, move order to Trash | Production before receiving, handover |
+| Goods received | Allocate remaining production batches; prepare pending/waiting batch settings; move order to Trash | Receive again, edit the original order, arbitrary status changes |
 | Batch waiting | Start production; prepare settings before the first run | Finish without production and actual runs |
 | Batch processing | Record actual, nonoverlapping runs; correct runs before completion; record QA | Restart receiving or reorder completed stages |
 | Batch done / order completed | Complete the next dosimetry/document/handover steps; view history and documents | Change batch parameters, restart/finish again, add or void completed production runs, edit order |
@@ -23,7 +23,7 @@ Payment remains a separate permitted step before handover; viewing invoices/repo
 
 Laravel SoftDeletes retain rows for orders, customers and linked users, staff, product tests, warehouse slots, machines, porters, warehouse PICs and removed blank dosimeter rows. The `trash_entries` table records type/ID, label, actor, timestamp, a redacted snapshot and restoration metadata. Superadmin can access **Trash** from navigation. There is no purge or permanent-delete endpoint; model force deletion is rejected.
 
-- Superadmins may archive an order at any workflow stage to correct mistaken entries, as long as it has no active warehouse stock and no production in progress. The main UI hides that action until eligible. Direct requests are also rejected.
+- Superadmins may archive an order at any stage except while production is actively running. Archiving removes only that order's active stock and placed warehouse rows, then recalculates affected slots; other orders sharing those slots remain. A confirmation shows the quantity and locations affected. Trash retains a warehouse manifest so restoring the order restores the stock if its original locations are still active. Direct requests use the same production guard and transaction.
 - Archiving a completed, handed-over order retains batches, QA, measurements, dispatch history, documents and other orders' stock. Child work queues exclude archived parent orders.
 - Restore preserves the original stage. Restoring a completed order does not enable receiving, production or a second stock release.
 - Customer contact/address rows remain intact. Linked customer login and profile restore together. Existing restrictions on referenced master/staff accounts and self/last-account deletion remain.

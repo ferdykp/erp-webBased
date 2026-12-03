@@ -92,7 +92,7 @@ class AdminBookingController extends Controller
 
         ];
 
-        $query = $base->with(['customer.contacts', 'products', 'batches', 'pallets', 'placementDetails', 'dispatchRecord', 'palletContents']);
+        $query = $base->with(['customer.contacts', 'products', 'batches', 'pallets', 'placementDetails', 'dispatchRecord', 'palletContents.pallet']);
 
         if ($view === 'incoming') {
 
@@ -1321,13 +1321,19 @@ class AdminBookingController extends Controller
 
             if (!\App\Services\WorkflowState::canArchive($booking)) {
 
-                throw \Illuminate\Validation\ValidationException::withMessages(['booking' => 'Orders with active warehouse stock or production in progress cannot be moved to Trash.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['booking' => 'An order with production currently in progress cannot be moved to Trash.']);
             }
 
+            $warehouseManifest=\App\Services\WarehouseInventory::archiveBookingStock($booking);
             $booking->delete();
+
+            $entry=DB::table('trash_entries')->where('model_type',Booking::class)->where('record_id',$booking->id)->whereNull('restored_at')->orderByDesc('id')->lockForUpdate()->firstOrFail();
+            $snapshot=json_decode($entry->snapshot,true,512,JSON_THROW_ON_ERROR);
+            $snapshot['warehouse_inventory']=$warehouseManifest;
+            DB::table('trash_entries')->where('id',$entry->id)->update(['snapshot'=>json_encode($snapshot,JSON_THROW_ON_ERROR),'updated_at'=>now()]);
         }, 3);
 
-        return redirect()->route('admin.bookings')->with('success', 'Order moved to Trash. Its history and documents are retained.');
+        return redirect()->route('admin.bookings')->with('success', 'Order moved to Trash. Its warehouse stock was removed from active inventory and can be restored with the order.');
     }
 
     public function getBookingCodeByDate(Request $request)

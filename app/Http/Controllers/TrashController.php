@@ -26,6 +26,11 @@ class TrashController extends Controller
                 throw ValidationException::withMessages(['restore'=>'Restore the customer account before restoring this order.']);
             }
             if ($model instanceof User) abort(403); // Customer accounts restore through their profile as one unit.
+            $warehouseManifest=[];
+            if ($model instanceof Booking) {
+                $snapshot=json_decode($entry->snapshot,true,512,JSON_THROW_ON_ERROR);
+                $warehouseManifest=$snapshot['warehouse_inventory'] ?? [];
+            }
             if ($model instanceof \App\Models\DosimeterDetail) {
                 $record=\App\Models\DosimeterRecord::findOrFail($model->dosimeter_record_id);
                 $booking=Booking::whereKey($record->booking_id)->lockForUpdate()->firstOrFail();
@@ -42,6 +47,7 @@ class TrashController extends Controller
                 $model->saveQuietly();
             }
             $model->restore();
+            if ($model instanceof Booking) \App\Services\WarehouseInventory::restoreBookingStock($model,$warehouseManifest);
             DB::table('trash_entries')->where('id',$id)->update(['restored_at'=>now(),'restored_by'=>auth('admin')->id(),'updated_at'=>now()]);
             \App\Services\WarehouseInventory::audit('trash.restored',$model->getTable(),$model->id,['trash_entry_id'=>$id,'original_status'=>$model->status]);
         },3);

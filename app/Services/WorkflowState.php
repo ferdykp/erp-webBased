@@ -24,11 +24,10 @@ class WorkflowState
     }
     public static function canArchive(Booking $booking): bool
     {
-        $booking->loadMissing(['palletContents','placementDetails','batches']);
-        $noStock=$booking->palletContents->isEmpty() && !$booking->placementDetails->contains(fn($p)=>$p->status === 'placed');
+        $booking->loadMissing('batches');
         $productionIdle=$booking->status !== 'processing'
             && !$booking->batches->contains(fn($batch)=>$batch->status === 'processing');
-        return $noStock && $productionIdle;
+        return $productionIdle;
     }
     public static function canEdit(Booking $booking): bool
     {

@@ -33,6 +33,103 @@ class WarehouseInventory
         $slot->update(['filled_boxes' => $quantity, 'status' => $quantity ? 'filled' : 'empty', 'current_booking_id' => null]);
     }
 
+    /** Remove only this order's active warehouse rows and return a restorable manifest. */
+    public static function archiveBookingStock(Booking $booking): array
+    {
+        $contents=DB::table('pallet_contents')->where('booking_id',$booking->id)->orderBy('pallet_id')->lockForUpdate()->get();
+        $placements=DB::table('placement_details')->where('booking_id',$booking->id)->where('status','placed')->orderBy('line')->orderBy('slot_section')->orderBy('id')->lockForUpdate()->get();
+        if ($contents->isEmpty() && $placements->isEmpty()) return ['contents'=>[],'placements'=>[]];
+        $coordinates=$placements->map(fn($row)=>['line'=>$row->line,'slot_section'=>$row->slot_section])->unique(fn($row)=>$row['line'].'|'.$row['slot_section'])->values();
+        $palletIds=$contents->pluck('pallet_id')->unique()->map(fn($id)=>(int)$id)->values();
+        $slotsQuery=Pallet::query()->where(function($query) use ($palletIds,$coordinates) {
+            if ($palletIds->isNotEmpty()) $query->whereIn('id',$palletIds);
+            foreach ($coordinates as $index=>$coordinate) {
+                $callback=fn($part)=>$part->where('line',$coordinate['line'])->where('slot_section',$coordinate['slot_section']);
+                $palletIds->isNotEmpty() || $index>0
+                    ? $query->orWhere($callback)
+                    : $query->where($callback);
+            }
+        });
+        $slots=$slotsQuery->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+        if ($palletIds->contains(fn($id)=>!$slots->has((int)$id))) {
+            throw ValidationException::withMessages(['booking'=>'A warehouse location for this order is missing. Reconcile the location before moving the order to Trash.']);
+        }
+        foreach ($coordinates as $coordinate) {
+            if (!$slots->contains(fn($slot)=>$slot->line===$coordinate['line'] && (int)$slot->slot_section===(int)$coordinate['slot_section'])) {
+                throw ValidationException::withMessages(['booking'=>'A warehouse location for this order is missing. Reconcile the location before moving the order to Trash.']);
+            }
+        }
+        foreach ($slots as $slot) self::assertConsistent($slot);
+
+        $manifest=['contents'=>$contents->map(fn($row)=>(array)$row)->all(),'placements'=>$placements->map(fn($row)=>(array)$row)->all()];
+        if ($contents->isNotEmpty()) DB::table('pallet_contents')->where('booking_id',$booking->id)->delete();
+        if ($placements->isNotEmpty()) DB::table('placement_details')->where('booking_id',$booking->id)->where('status','placed')->delete();
+        foreach ($slots as $slot) self::sync($slot);
+
+        if ($contents->isNotEmpty() || $placements->isNotEmpty()) {
+            self::audit('order.trash.warehouse_removed','booking',$booking->id,[
+                'contents'=>count($manifest['contents']),
+                'quantities_by_unit'=>$contents->groupBy(fn($row)=>$row->unit ?: 'unspecified')->map(fn($rows)=>(int)$rows->sum('quantity'))->all(),
+                'locations'=>$slots->map(fn($slot)=>['line'=>$slot->line,'slot_section'=>$slot->slot_section])->values()->all(),
+            ]);
+        }
+        return $manifest;
+    }
+
+    /** Reapply an archived order's inventory if its original warehouse locations remain active. */
+    public static function restoreBookingStock(Booking $booking, array $manifest): void
+    {
+        $contents=collect($manifest['contents'] ?? []);
+        $placements=collect($manifest['placements'] ?? []);
+        if ($contents->isEmpty() && $placements->isEmpty()) return;
+        if (DB::table('pallet_contents')->where('booking_id',$booking->id)->exists()
+            || DB::table('placement_details')->where('booking_id',$booking->id)->where('status','placed')->exists()) {
+            throw ValidationException::withMessages(['restore'=>'This order already has active warehouse records. Reconcile inventory before restoring its archived stock.']);
+        }
+
+        $coordinates=$placements->map(fn($row)=>['line'=>$row['line'] ?? null,'slot_section'=>$row['slot_section'] ?? null])->unique(fn($row)=>$row['line'].'|'.$row['slot_section'])->values();
+        $palletIds=$contents->pluck('pallet_id')->unique()->map(fn($id)=>(int)$id)->values();
+        $slotsQuery=Pallet::query()->where(function($query) use ($palletIds,$coordinates) {
+            if ($palletIds->isNotEmpty()) $query->whereIn('id',$palletIds);
+            foreach ($coordinates as $index=>$coordinate) {
+                $callback=fn($part)=>$part->where('line',$coordinate['line'])->where('slot_section',$coordinate['slot_section']);
+                $palletIds->isNotEmpty() || $index>0 ? $query->orWhere($callback) : $query->where($callback);
+            }
+        });
+        $slots=$slotsQuery->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+        if ($palletIds->contains(fn($id)=>!$slots->has((int)$id)) || $coordinates->contains(fn($coordinate)=>!$slots->contains(fn($slot)=>$slot->line===$coordinate['line'] && (int)$slot->slot_section===(int)$coordinate['slot_section']))) {
+            throw ValidationException::withMessages(['restore'=>'Restore the original warehouse location before restoring this order and its stock.']);
+        }
+        foreach ($slots as $slot) self::assertConsistent($slot);
+
+        $now=now();
+        $contentRows=$contents->map(function($row) use ($booking,$now) {
+            return [
+                'pallet_id'=>(int)$row['pallet_id'],'booking_id'=>$booking->id,
+                'booking_product_id'=>$row['booking_product_id'] ?? null,'unit'=>$row['unit'] ?? null,
+                'product_name'=>$row['product_name'],'quantity'=>(int)$row['quantity'],
+                'created_at'=>$row['created_at'] ?? $now,'updated_at'=>$now,
+            ];
+        })->all();
+        $placementRows=$placements->map(function($row) use ($booking,$now) {
+            return [
+                'booking_id'=>$booking->id,'booking_product_id'=>$row['booking_product_id'] ?? null,
+                'unit'=>$row['unit'] ?? null,'sequence'=>(int)$row['sequence'],'quantity'=>(int)$row['quantity'],
+                'line'=>$row['line'] ?? null,'slot_section'=>$row['slot_section'] ?? null,'status'=>'placed',
+                'created_at'=>$row['created_at'] ?? $now,'updated_at'=>$now,
+            ];
+        })->all();
+        if ($contentRows) DB::table('pallet_contents')->insert($contentRows);
+        if ($placementRows) DB::table('placement_details')->insert($placementRows);
+        foreach ($slots as $slot) self::sync($slot);
+
+        self::audit('order.trash.warehouse_restored','booking',$booking->id,[
+            'contents'=>count($contentRows),
+            'quantities_by_unit'=>$contents->groupBy(fn($row)=>$row['unit'] ?? 'unspecified')->map(fn($rows)=>(int)$rows->sum('quantity'))->all(),
+            'locations'=>$slots->map(fn($slot)=>['line'=>$slot->line,'slot_section'=>$slot->slot_section])->values()->all(),
+        ]);
+    }
+
     public function receive(int $bookingId, array $allocations, array $staff): void
     {
         DB::transaction(function () use ($bookingId, $allocations, $staff) {

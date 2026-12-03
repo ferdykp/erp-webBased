@@ -137,14 +137,19 @@ class SuperadminAccessTest extends TestCase
         $this->assertSame('completed',$booking->fresh()->status);
     }
 
-    public function test_active_stock_blocks_trash_and_preserves_other_orders(): void
+    public function test_trashing_active_stock_removes_only_that_order_and_restore_reconciles_inventory(): void
     {
         $booking=$this->order(); $other=$this->order(320);
-        $this->deleteJson(route('admin.bookings.destroy',$booking),['confirmed'=>1])->assertUnprocessable();
-        $this->assertNotNull(Booking::find($booking->id));
-        $this->assertEquals(420,$this->slot->fresh()->filled_boxes);
+        $this->delete(route('admin.bookings.destroy',$booking),['confirmed'=>1])->assertSessionHasNoErrors();
+        $this->assertSoftDeleted('bookings',['id'=>$booking->id]);
+        $this->assertDatabaseMissing('pallet_contents',['booking_id'=>$booking->id]);
+        $this->assertEquals(320,$this->slot->fresh()->filled_boxes);
         $this->assertDatabaseHas('pallet_contents',['booking_id'=>$other->id,'quantity'=>320]);
-        $this->assertDatabaseCount('trash_entries',0);
+        $entry=DB::table('trash_entries')->where('model_type',Booking::class)->where('record_id',$booking->id)->first();
+        $this->assertNotNull($entry);
+        $this->post(route('admin.trash.restore',$entry->id),['confirmed'=>1])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('pallet_contents',['booking_id'=>$booking->id,'quantity'=>100]);
+        $this->assertEquals(420,$this->slot->fresh()->filled_boxes);
     }
 
     public function test_handover_is_final_and_completed_order_can_be_trashed_and_restored_without_reopening(): void
