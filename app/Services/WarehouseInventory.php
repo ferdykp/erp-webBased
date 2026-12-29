@@ -52,11 +52,11 @@ class WarehouseInventory
         });
         $slots=$slotsQuery->orderBy('id')->lockForUpdate()->get()->keyBy('id');
         if ($palletIds->contains(fn($id)=>!$slots->has((int)$id))) {
-            throw ValidationException::withMessages(['booking'=>'A warehouse location for this order is missing. Reconcile the location before moving the order to Trash.']);
+            throw ValidationException::withMessages(['booking'=>__('A warehouse location for this order is missing. Reconcile the location before moving the order to Trash.')]);
         }
         foreach ($coordinates as $coordinate) {
             if (!$slots->contains(fn($slot)=>$slot->line===$coordinate['line'] && (int)$slot->slot_section===(int)$coordinate['slot_section'])) {
-                throw ValidationException::withMessages(['booking'=>'A warehouse location for this order is missing. Reconcile the location before moving the order to Trash.']);
+                throw ValidationException::withMessages(['booking'=>__('A warehouse location for this order is missing. Reconcile the location before moving the order to Trash.')]);
             }
         }
         foreach ($slots as $slot) self::assertConsistent($slot);
@@ -84,7 +84,7 @@ class WarehouseInventory
         if ($contents->isEmpty() && $placements->isEmpty()) return;
         if (DB::table('pallet_contents')->where('booking_id',$booking->id)->exists()
             || DB::table('placement_details')->where('booking_id',$booking->id)->where('status','placed')->exists()) {
-            throw ValidationException::withMessages(['restore'=>'This order already has active warehouse records. Reconcile inventory before restoring its archived stock.']);
+            throw ValidationException::withMessages(['restore'=>__('This order already has active warehouse records. Reconcile inventory before restoring its archived stock.')]);
         }
 
         $coordinates=$placements->map(fn($row)=>['line'=>$row['line'] ?? null,'slot_section'=>$row['slot_section'] ?? null])->unique(fn($row)=>$row['line'].'|'.$row['slot_section'])->values();
@@ -98,7 +98,7 @@ class WarehouseInventory
         });
         $slots=$slotsQuery->orderBy('id')->lockForUpdate()->get()->keyBy('id');
         if ($palletIds->contains(fn($id)=>!$slots->has((int)$id)) || $coordinates->contains(fn($coordinate)=>!$slots->contains(fn($slot)=>$slot->line===$coordinate['line'] && (int)$slot->slot_section===(int)$coordinate['slot_section']))) {
-            throw ValidationException::withMessages(['restore'=>'Restore the original warehouse location before restoring this order and its stock.']);
+            throw ValidationException::withMessages(['restore'=>__('Restore the original warehouse location before restoring this order and its stock.')]);
         }
         foreach ($slots as $slot) self::assertConsistent($slot);
 
@@ -135,12 +135,12 @@ class WarehouseInventory
         DB::transaction(function () use ($bookingId, $allocations, $staff) {
             $booking = Booking::whereKey($bookingId)->lockForUpdate()->firstOrFail();
             if ($booking->booking_type !== 'regular' || !WorkflowState::canReceive($booking)) {
-                throw ValidationException::withMessages(['receiving' => 'This order has already been received or cannot receive goods.']);
+                throw ValidationException::withMessages(['receiving' => __('This order has already been received or cannot receive goods.')]);
             }
             $products = $booking->products()->lockForUpdate()->get()->keyBy('id');
             $requested = collect($allocations)->groupBy('product_id');
             if ($requested->keys()->map(fn ($id) => (int) $id)->sort()->values()->all() !== $products->keys()->sort()->values()->all()) {
-                throw ValidationException::withMessages(['allocations' => 'Allocate every ordered product, using products from this order only.']);
+                throw ValidationException::withMessages(['allocations' => __('Allocate every ordered product, using products from this order only.')]);
             }
             foreach ($products as $product) {
                 if ((int) $requested[$product->id]->sum('quantity') !== (int) $product->quantity) {
@@ -150,7 +150,7 @@ class WarehouseInventory
             $previousSlots = SuperadminAccess::overriding() ? PalletContent::where('booking_id',$bookingId)->pluck('pallet_id') : collect();
             $ids = collect($allocations)->pluck('pallet_id')->merge($previousSlots)->unique()->sort();
             $slots = Pallet::whereIn('id', $ids)->orderBy('id')->lockForUpdate()->get()->keyBy('id');
-            if ($slots->count() !== $ids->count()) throw ValidationException::withMessages(['allocations' => 'A selected warehouse location no longer exists.']);
+            if ($slots->count() !== $ids->count()) throw ValidationException::withMessages(['allocations' => __('A selected warehouse location no longer exists.')]);
             foreach ($slots as $slot) { if (SuperadminAccess::overriding()) self::sync($slot); self::assertConsistent($slot); }
             if (SuperadminAccess::overriding()) {
                 PalletContent::where('booking_id',$bookingId)->delete();
@@ -159,7 +159,7 @@ class WarehouseInventory
             foreach ($allocations as $i => $allocation) {
                 $product = $products[$allocation['product_id']];
                 $slot = $slots[$allocation['pallet_id']];
-                if ((int) $allocation['quantity'] <= 0) throw ValidationException::withMessages(['allocations' => 'Quantities must be positive whole numbers.']);
+                if ((int) $allocation['quantity'] <= 0) throw ValidationException::withMessages(['allocations' => __('Quantities must be positive whole numbers.')]);
                 $ownership = ['booking_id' => $bookingId, 'booking_product_id' => $product->id,
                     'unit' => $product->unit, 'quantity' => (int) $allocation['quantity']];
                 PalletContent::create($ownership + ['pallet_id' => $slot->id, 'product_name' => $product->product_name]);

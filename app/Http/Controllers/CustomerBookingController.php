@@ -34,7 +34,7 @@ class CustomerBookingController extends Controller
         $user = Auth::guard('customer')->user();
         if (!$user?->customer || !$user->customer->profile_completed) {
             return redirect()->route('customer.profile.complete')
-                ->withErrors(['error' => 'Complete your customer profile before creating a booking.']);
+                ->withErrors(['error' => __('Complete your customer profile before creating a booking.')]);
         }
 
         return view('customer.booking.create');
@@ -44,7 +44,7 @@ class CustomerBookingController extends Controller
         $user = Auth::guard('customer')->user();
         if (!$user?->customer || !$user->customer->profile_completed) {
             return redirect()->route('customer.profile.complete')
-                ->withErrors(['error' => 'Complete your customer profile before creating a booking.']);
+                ->withErrors(['error' => __('Complete your customer profile before creating a booking.')]);
         }
 
         $validated = $request->validate([
@@ -166,17 +166,17 @@ class CustomerBookingController extends Controller
     //     });
 
     //     return redirect()->route('customer.dashboard')
-    //         ->with('success', 'Booking created successfully');
+    //         ->with('success', __('Booking created successfully'));
     // }
 
     public function show($id)
     {
         $user = Auth::guard('customer')->user();
-        $booking = Booking::with('products')
+        $booking = Booking::with(['products', 'dispatchRecord'])
             ->where('customer_id', $user->customer->id)
             ->findOrFail($id);
 
-        return view('customer.booking.booking_detail', compact('booking'));
+        return view('customer.booking.summary', compact('booking'));
     }
 
     public function print($id)
@@ -201,7 +201,7 @@ class CustomerBookingController extends Controller
             $locked->delete();
         });
 
-        return redirect()->route('customer.dashboard')->with('success', 'Booking moved to Trash. Contact staff if you need it restored.');
+        return redirect()->route('customer.dashboard')->with('success', __('Booking moved to Trash. Contact staff if you need it restored.'));
     }
 
     private function nextBookingCode(): string

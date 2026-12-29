@@ -70,14 +70,14 @@ class IrradiationSessionController extends Controller
 
         if ($end->lessThanOrEqualTo($start)) {
             throw ValidationException::withMessages([
-                'ended_at' => 'End time must be after start time.',
+                'ended_at' => __('End time must be after start time.'),
             ]);
         }
 
         if ($end->isFuture()) {
             throw ValidationException::withMessages([
                 'ended_at' =>
-                'Record a run only after it has finished.',
+                __('Record a run only after it has finished.'),
             ]);
         }
 
@@ -115,7 +115,7 @@ class IrradiationSessionController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'started_at' =>
-                    'Start production before recording a completed run.',
+                    __('Start production before recording a completed run.'),
                 ]);
             }
 
@@ -137,7 +137,7 @@ class IrradiationSessionController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'started_at' =>
-                    'Complete machine settings before recording a run.',
+                    __('Complete machine settings before recording a run.'),
                 ]);
             }
 
@@ -387,7 +387,7 @@ class IrradiationSessionController extends Controller
             if ($locked->status !== 'processing') {
                 throw ValidationException::withMessages([
                     'reason' =>
-                    'Completed batch history is locked. ' .
+                    __('Completed batch history is locked. ') .
                         'Corrections require an authorized review.',
                 ]);
             }
@@ -408,7 +408,7 @@ class IrradiationSessionController extends Controller
             if ($run->voided_at !== null) {
                 throw ValidationException::withMessages([
                     'reason' =>
-                    'This irradiation run has already been voided.',
+                    __('This irradiation run has already been voided.'),
                 ]);
             }
 

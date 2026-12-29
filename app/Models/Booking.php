@@ -81,4 +81,23 @@ class Booking extends Model
     {
         return $this->belongsTo(WarehousePic::class, 'pic_warehouse');
     }
+
+    /** Customer-facing progress: the steps reached so far and the current label. */
+    public function customerProgress(): array
+    {
+        $received = $this->arrival_time !== null || in_array($this->status, ['processing', 'completed'], true);
+        $steps = [
+            'Booked' => true,
+            'Goods Received' => $received,
+            'In Production' => in_array($this->status, ['processing', 'completed'], true),
+            'Completed' => $this->status === 'completed',
+            'Handed Over' => \App\Services\WorkflowState::handedOver($this),
+        ];
+        $current = array_key_last(array_filter($steps));
+
+        return ['steps' => $steps, 'label' => $current === 'Booked' ? 'Awaiting Goods' : $current];
+    }
+
+    /** Status filter options shown to customers (raw status => label). */
+    public const CUSTOMER_STATUSES = ['pending' => 'Awaiting Goods', 'approved' => 'Goods Received', 'processing' => 'In Production', 'completed' => 'Completed'];
 }

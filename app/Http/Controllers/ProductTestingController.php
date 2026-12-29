@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use App\Services\SuperadminAccess;
 
 use App\Models\ProductTest;
@@ -28,6 +30,8 @@ class ProductTestingController extends Controller
                 });
             })
             ->when(in_array($status, ['parameter_pending', 'completed'], true), fn($query) => $query->where('status', $status))
+            ->tap(fn ($query) => ListFilters::exact($query, $request->query('line'), ProductionLine::pluck('id')->all(), 'production_line_id'))
+            ->tap(fn ($query) => ListFilters::dates($query, $request))
             ->latest()
             ->paginate(12)
             ->withQueryString();
@@ -38,7 +42,9 @@ class ProductTestingController extends Controller
             'completed' => ProductTest::where('status', 'completed')->count(),
         ];
 
-        return view('admin.testing.index', compact('tests', 'search', 'status', 'stats'));
+        $lines = ProductionLine::orderBy('name')->pluck('name', 'id')->all();
+
+        return view('admin.testing.index', compact('tests', 'search', 'status', 'stats', 'lines'));
     }
 
     public function create()
@@ -64,7 +70,7 @@ class ProductTestingController extends Controller
 
         return redirect()
             ->route('admin.testing.parameters', $test)
-            ->with('success', 'Product test saved. Continue with the process parameters.');
+            ->with('success', __('Product test saved. Continue with the process parameters.'));
     }
 
     public function edit(ProductTest $test)
@@ -90,7 +96,7 @@ class ProductTestingController extends Controller
             ? route('admin.testing.report', $test)
             : route('admin.testing.parameters', $test);
 
-        return redirect($nextRoute)->with('success', 'Product test updated.');
+        return redirect($nextRoute)->with('success', __('Product test updated.'));
     }
 
     public function parameters(ProductTest $test)
@@ -133,14 +139,14 @@ class ProductTestingController extends Controller
 
         return redirect()
             ->route('admin.testing.report', $test)
-            ->with('success', 'Process parameters saved. The product test is complete and the report is ready.');
+            ->with('success', __('Process parameters saved. The product test is complete and the report is ready.'));
     }
 
     public function report(ProductTest $test)
     {
         if ($test->status !== 'completed' && !(request()->isMethod('GET') ? SuperadminAccess::isSuperadmin() : SuperadminAccess::overriding())) {
             return redirect()->route('admin.testing.parameters', $test)
-                ->with('error', 'Complete the process parameters before opening the report.');
+                ->with('error', __('Complete the process parameters before opening the report.'));
         }
 
         $test->load(['productionLine', 'dosimeters']);
@@ -169,7 +175,7 @@ class ProductTestingController extends Controller
     {
         if ($test->status !== 'completed' && !(request()->isMethod('GET') ? SuperadminAccess::isSuperadmin() : SuperadminAccess::overriding())) {
             return redirect()->route('admin.testing.parameters', $test)
-                ->with('error', 'Complete the process parameters before entering dosimeter data.');
+                ->with('error', __('Complete the process parameters before entering dosimeter data.'));
         }
 
         $validated = $request->validate([
@@ -195,7 +201,7 @@ class ProductTestingController extends Controller
             $before = $test->dosimeters()->get()->toArray();
             $tail = $test->dosimeters()->where('sequence', '>', $rows->count())->get();
             if (($tail->contains(fn($row) => $row->absorbance !== null || filled($row->dosimeter_number))) && !SuperadminAccess::isSuperadmin()) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['readings' => 'Recorded dosimetry rows cannot be removed. Keep them and record a correction.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['readings' => __('Recorded dosimetry rows cannot be removed. Keep them and record a correction.')]);
             }
             foreach ($tail as $row) $row->delete();
 
@@ -217,21 +223,21 @@ class ProductTestingController extends Controller
 
         return redirect()
             ->route('admin.testing.report', $test)
-            ->with('success', 'Dosimeter and absorbance data saved.');
+            ->with('success', __('Dosimeter and absorbance data saved.'));
     }
 
     public function destroy(ProductTest $test)
     {
         if (\App\Services\SuperadminAccess::overriding()) {
             app(\App\Services\AdminRecordHistory::class)->delete($test);
-            return redirect()->route('admin.testing.index')->with('success','Record removed; its history was captured in the audit log.');
+            return redirect()->route('admin.testing.index')->with('success',__('Record removed; its history was captured in the audit log.'));
         }
 
         if (!in_array($test->status,['parameter_pending','completed'],true)) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['test' => 'Processed product tests and dosimetry evidence cannot be deleted.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['test' => __('Processed product tests and dosimetry evidence cannot be deleted.')]);
         }
         $test->delete();
-        return redirect()->route('admin.testing.index')->with('success', 'Product test moved to Trash.');
+        return redirect()->route('admin.testing.index')->with('success', __('Product test moved to Trash.'));
     }
 
     private function validateTestData(Request $request): array

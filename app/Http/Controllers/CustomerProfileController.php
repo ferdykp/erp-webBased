@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Customer;
@@ -18,17 +20,25 @@ class CustomerProfileController extends Controller
 {
     public function index(Request $request)
     {
-        $search = $request->search;
+        $search = ListFilters::term($request);
 
-        $customers = Customer::query()
-            // KUNCI PERBAIKAN: Tambahkan eager loading untuk relasi yang dibutuhkan modal
+        $query = Customer::query()
+            // Eager load the relations the profile modal needs.
             ->with(['contacts', 'addresses', 'bookings.products'])
-            ->when($search, function ($query) use ($search) {
-                $query->where('company_name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            })
-            ->latest()
-            ->paginate(10);
+            ->latest();
+        ListFilters::search($query, $search, ['company_name', 'email', 'contacts.name']);
+        ListFilters::dates($query, $request);
+        match ($request->query('status')) {
+            'active' => $query->where('status', 'active'),
+            'inactive' => $query->where('status', '!=', 'active'),
+            default => null,
+        };
+        match ($request->query('profile')) {
+            'complete' => $query->where('profile_completed', true),
+            'incomplete' => $query->where('profile_completed', false),
+            default => null,
+        };
+        $customers = $query->paginate(10)->withQueryString();
 
         // Jika ini request AJAX untuk pencarian
         if ($request->ajax()) {
@@ -99,12 +109,12 @@ class CustomerProfileController extends Controller
             ]);
 
             DB::commit();
-            return redirect()->route('admin.customerList.index')->with('success', 'Customer account created. Use Forgot Password on the customer login page to set the account password.');
+            return redirect()->route('admin.customerList.index')->with('success', __('Customer account created. Use Forgot Password on the customer login page to set the account password.'));
         } catch (\Exception $e) {
             DB::rollBack();
             // Gunakan \Log untuk melihat detail error di storage/logs/laravel.log jika masih gagal
             \Log::error($e->getMessage());
-            return back()->withErrors(['error' => 'Unable to create the customer. Please try again.'])->withInput();
+            return back()->withErrors(['error' => __('Unable to create the customer. Please try again.')])->withInput();
         }
     }
 
@@ -168,7 +178,7 @@ class CustomerProfileController extends Controller
             );
         });
 
-        return redirect()->route('customer.dashboard')->with('success', 'Profile completed.');
+        return redirect()->route('customer.dashboard')->with('success', __('Profile completed.'));
     }
 
     /**
@@ -189,7 +199,7 @@ class CustomerProfileController extends Controller
         $customer = $user->customer;
 
         if (!$customer) {
-            return back()->withErrors(['error' => 'Customer profile not found.']);
+            return back()->withErrors(['error' => __('Customer profile not found.')]);
         }
 
         // ✅ VALIDASI (SUDAH FIX)
@@ -250,14 +260,14 @@ class CustomerProfileController extends Controller
             DB::commit();
 
             return redirect()->route('customer.profile')
-                ->with('success', 'Profile updated.');
+                ->with('success', __('Profile updated.'));
         } catch (\Exception $e) {
             DB::rollBack();
 
             \Log::error('Update Profile Error: ' . $e->getMessage());
 
             return back()->withErrors([
-                'error' => 'Unable to save your profile. Please try again.'
+                'error' => __('Unable to save your profile. Please try again.')
             ])->withInput();
         }
     }
@@ -271,7 +281,7 @@ class CustomerProfileController extends Controller
         ]);
 
         Auth::guard('customer')->user()->update(['password' => Hash::make($validated['password'])]);
-        return back()->with('success', 'Password updated.');
+        return back()->with('success', __('Password updated.'));
     }
 
     public function updateAdmin(Request $request, $id)
@@ -299,7 +309,7 @@ class CustomerProfileController extends Controller
             $accountChanges = ['email'=>$request->email];
             if (\App\Services\SuperadminAccess::isSuperadmin() && $request->filled('password')) {
                 $password = $request->validate(['password'=>['required','confirmed',Password::defaults()]])['password'];
-                if (!\App\Services\SuperadminAccess::confirmedAccountChange()) throw \Illuminate\Validation\ValidationException::withMessages(['password'=>'Confirm the account change before resetting a customer password.']);
+                if (!\App\Services\SuperadminAccess::confirmedAccountChange()) throw \Illuminate\Validation\ValidationException::withMessages(['password'=>__('Confirm the account change before resetting a customer password.')]);
                 $accountChanges['password']=Hash::make($password);
                 $accountChanges['remember_token']=\Illuminate\Support\Str::random(60);
             }
@@ -334,14 +344,14 @@ class CustomerProfileController extends Controller
 
             DB::commit();
 
-            return back()->with('success', 'Customer updated!');
+            return back()->with('success', __('Customer updated!'));
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
             throw $e;
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::error('Customer update failed', ['customer_id' => $id, 'exception' => $e]);
-            return back()->withErrors(['customer' => 'Unable to update the customer. Check the linked account and try again.'])->withInput();
+            return back()->withErrors(['customer' => __('Unable to update the customer. Check the linked account and try again.')])->withInput();
         }
     }
 
@@ -352,7 +362,7 @@ class CustomerProfileController extends Controller
             $user = $customer->user;
             app(\App\Services\AdminRecordHistory::class)->delete($customer);
             if ($user && $user->fresh()) app(\App\Services\AdminRecordHistory::class)->delete($user);
-            return back()->with('success','Customer removed with a traceable audit snapshot.');
+            return back()->with('success',__('Customer removed with a traceable audit snapshot.'));
         }
 
         try {
@@ -360,7 +370,7 @@ class CustomerProfileController extends Controller
 
             $customer = Customer::whereKey($id)->lockForUpdate()->firstOrFail();
             if ($customer->bookings()->exists()) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['customer' => 'This customer has order history and cannot be deleted.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['customer' => __('This customer has order history and cannot be deleted.')]);
             }
 
             // Hapus User terkait jika ada (opsional, tergantung logic Anda)
@@ -374,13 +384,13 @@ class CustomerProfileController extends Controller
             $customer->delete();
 
             DB::commit();
-            return back()->with('success', 'Customer moved to Trash.');
+            return back()->with('success', __('Customer moved to Trash.'));
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
             throw $e;
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error' => 'This customer cannot be deleted because related records exist.']);
+            return back()->withErrors(['error' => __('This customer cannot be deleted because related records exist.')]);
         }
     }
 }

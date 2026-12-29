@@ -97,6 +97,14 @@ Route::prefix('customer')->middleware('nocache')->group(function () {
 | 3. ADMIN AUTH ROUTES (GUEST ONLY)
 |--------------------------------------------------------------------------
 */
+// Language switch (ID/EN) for both portals, available before and after sign-in.
+Route::post('/locale', function (\Illuminate\Http\Request $request) {
+    $request->validate(['locale' => ['required', 'in:'.implode(',', \App\Http\Middleware\SetLocale::SUPPORTED)]]);
+    $request->session()->put('locale', $request->input('locale'));
+
+    return back();
+})->middleware('throttle:30,1')->name('locale.switch');
+
 Route::prefix('admin')->middleware('nocache')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
     Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1');

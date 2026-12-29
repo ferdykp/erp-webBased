@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -45,11 +47,11 @@ class CustomerDashboardController extends Controller
 
         // 3. Validasi jika profil customer tidak ada
         if (!$customer) {
-            return redirect()->route('customer.login')->withErrors(['error' => 'Customer profile not found.']);
+            return redirect()->route('customer.login')->withErrors(['error' => __('Customer profile not found.')]);
         }
 
         // 4. Ambil bookings lewat relasi di model Customer
-        $query = $customer->bookings()->with(['products']);
+        $query = $customer->bookings()->with(['products', 'dispatchRecord']);
 
         // ... sisa kode pencarian (search) tetap sama ...
         if ($request->filled('search')) {
@@ -62,6 +64,8 @@ class CustomerDashboardController extends Controller
             });
         }
 
+        ListFilters::exact($query->getQuery(), $request->query('status'), ['pending', 'approved', 'processing', 'completed']);
+        ListFilters::dates($query->getQuery(), $request);
         $data = $query->latest()->paginate(10);
 
         if ($request->ajax()) {

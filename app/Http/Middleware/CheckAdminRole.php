@@ -42,7 +42,7 @@ class CheckAdminRole
 
         // Cek apakah role admin termasuk dalam daftar role yang diizinkan
         if (!in_array($admin->role, $allowedRoles, true)) {
-            abort(403, 'You do not have permission to access this resource.');
+            abort(403, __('You do not have permission to access this resource.'));
         }
 
         return $next($request);

@@ -1,17 +1,17 @@
 <div data-ui-modal role="dialog" aria-modal="true" tabindex="-1" id="orderDetailModal"
     class="fixed inset-0 z-[150] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div
-        class="bg-white w-full max-w-5xl rounded-[2.5rem] shadow-2xl relative max-h-[90vh] flex flex-col overflow-hidden">
+        class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl relative max-h-[90vh] flex flex-col overflow-hidden">
 
         <div class="px-6 pt-10 pb-6 border-b md:px-12 border-slate-50 shrink-0">
             <div class="flex items-center justify-between mb-6">
                 <div>
-                    <h3 class="text-2xl font-black text-slate-800">Verify & Payment</h3>
-                    <p class="text-xs font-medium tracking-widest uppercase text-slate-500">Code: <span
+                    <h3 class="text-2xl font-bold text-slate-800">{{ __('Verify & Payment') }}</h3>
+                    <p class="text-xs font-medium tracking-wide uppercase text-slate-500">{{ __('Code:') }} <span
                             id="display_booking_code" class="text-blue-600"></span></p>
                 </div>
                 <button data-modal-dismiss type="button" onclick="closeOrderDetailModal()"
-                    class="p-3 transition-all bg-slate-50 hover:bg-red-50 rounded-2xl" aria-label="Close">
+                    class="p-3 transition-all bg-slate-50 hover:bg-red-50 rounded-2xl" aria-label="{{ __('Close') }}">
                     <i class="fa-solid fa-xmark text-slate-500"></i>
                 </button>
             </div>
@@ -21,14 +21,14 @@
                     <div
                         class="flex items-center justify-center w-10 h-10 font-bold text-white bg-blue-600 rounded-full shadow-lg shadow-blue-100">
                         1</div>
-                    <span class="text-xs font-black uppercase text-blue-600">Verify</span>
+                    <span class="text-xs font-bold uppercase text-blue-600">{{ __('Verify') }}</span>
                 </div>
                 <div class="flex-1 h-px bg-slate-100"></div>
                 <div id="step2_indicator" class="flex flex-col items-center gap-2">
                     <div id="step2_circle"
                         class="flex items-center justify-center w-10 h-10 font-bold transition-all rounded-full bg-slate-100 text-slate-500">
                         2</div>
-                    <span id="step2_text" class="text-xs font-black uppercase text-slate-500">Payment</span>
+                    <span id="step2_text" class="text-xs font-bold uppercase text-slate-500">{{ __('Payment') }}</span>
                 </div>
             </div>
         </div>
@@ -84,27 +84,27 @@
                 [&::-webkit-scrollbar-thumb]:rounded-full">
 
                 <div id="content_step1" class="space-y-8">
-                    <div class="p-6 md:p-8 bg-blue-50/40 border border-blue-100 rounded-[2.5rem]">
-                        <h4 class="mb-6 text-sm font-black tracking-widest uppercase text-slate-800">Data
+                    <div class="p-6 md:p-8 bg-blue-50/40 border border-blue-100 rounded-2xl">
+                        <h4 class="mb-6 text-sm font-bold tracking-wide uppercase text-slate-800">{{ __('Data') }}
                         </h4>
                         <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-4 md:gap-6">
                             <div>
-                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Product
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Product') }}
                                 </p>
                                 <p id="check_product_name" class="font-bold text-slate-800">-</p>
                             </div>
                             <div>
-                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Qty</p>
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Qty') }}</p>
                                 <p class="font-bold text-slate-800"><span id="check_qty">0</span> <span
                                         id="check_unit" class="text-xs uppercase"></span></p>
                             </div>
                             <div>
-                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Dose</p>
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Dose') }}</p>
                                 <p class="font-bold text-emerald-600"><span id="check_dmin"></span> - <span
-                                        id="check_dmax"></span> kGy</p>
+                                        id="check_dmax"></span> {{ __('kGy') }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Dimension
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Dimension') }}
                                 </p>
                                 <p id="check_dimension" class="font-bold text-slate-700">-</p>
                             </div>
@@ -113,38 +113,32 @@
 
                     <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:gap-6">
                         <div class="space-y-1">
-                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Volume/Pcs
-                                (cm³)</label>
+                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Volume/Pcs (cm³)') }}</label>
                             <input type="text" id="mod_vol_pcs" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Total Volume
-                                (cm³)</label>
+                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Total Volume (cm³)') }}</label>
                             <input type="text" id="mod_vol_total" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Net Weight/Pcs
-                                (kg)</label>
+                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Net Weight/Pcs (kg)') }}</label>
                             <input type="text" id="mod_net_pcs" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Total Net Weight
-                                (kg)</label>
+                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Total Net Weight (kg)') }}</label>
                             <input type="text" id="mod_net_total" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Density
-                                Gross</label>
+                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Density Gross') }}</label>
                             <input type="text" id="mod_density_gross" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Density
-                                Nett</label>
+                            <label class="text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Density Nett') }}</label>
                             <input type="text" id="mod_density_nett" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
@@ -154,70 +148,64 @@
                         class="flex items-center gap-4 p-6 transition-all border-2 border-dashed cursor-pointer border-slate-100 rounded-3xl hover:border-blue-400">
                         <input type="checkbox" id="confirm_verify"
                             class="w-6 h-6 text-blue-600 rounded-lg focus:ring-0">
-                        <span class="text-xs font-bold text-slate-500">I confirm the physical data is correct
-                            with the above specifications.</span>
+                        <span class="text-xs font-bold text-slate-500">{{ __('I confirm the physical data is correct with the above specifications.') }}</span>
                     </label>
 
                     <button type="button" onclick="toStep2()"
-                        class="w-full py-4 font-black tracking-widest text-white uppercase transition-all bg-blue-600 shadow-xl rounded-2xl hover:bg-blue-700 shadow-blue-100">
-                        Next to Payment <i class="ml-2 fa-solid fa-arrow-right"></i>
+                        class="w-full py-4 font-bold tracking-wide text-white uppercase transition-all bg-blue-600 shadow-xl rounded-2xl hover:bg-blue-700 shadow-blue-100">
+                        {{ __('Next to Payment') }} <i class="ml-2 fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
 
                 <div id="content_step2" class="hidden space-y-6">
-                    <div class="bg-white border-2 border-slate-100 rounded-[2.5rem] overflow-hidden shadow-sm">
+                    <div class="bg-white border-2 border-slate-100 rounded-2xl overflow-hidden shadow-sm">
                         <div class="flex items-center justify-between px-8 py-4 border-b bg-slate-50 border-slate-100">
-                            <span class="text-xs font-black uppercase tracking-widest text-slate-500">Detail
-                                Price</span>
-                            <span class="text-xs font-bold py-1 px-3 bg-blue-100 text-blue-700 rounded-full">Rp
-                                500
-                                / dose*kg</span>
+                            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Detail Price') }}</span>
+                            <span class="text-xs font-bold py-1 px-3 bg-blue-100 text-blue-700 rounded-full">{{ __('Rp 500 / dose*kg') }}</span>
                         </div>
 
                         <div class="p-8 space-y-4">
                             <div class="flex items-start justify-between text-slate-600">
                                 <div>
-                                    <p class="text-xs font-bold tracking-tighter uppercase">Base Price (Subtotal)
+                                    <p class="text-xs font-bold tracking-tighter uppercase">{{ __('Base Price (Subtotal)') }}
                                     </p>
                                     <p class="text-xs text-slate-500 italic">500 × <span id="calc_qty">0</span>
-                                        qty × <span id="calc_nett">0</span> kg × <span id="calc_dmin">0</span> kGy
+                                        {{ __('qty ×') }} <span id="calc_nett">0</span> {{ __('kg ×') }} <span id="calc_dmin">0</span> {{ __('kGy') }}
                                     </p>
                                 </div>
-                                <span class="font-bold" id="display_subtotal">Rp 0</span>
+                                <span class="font-bold" id="display_subtotal">{{ __('Rp 0') }}</span>
                             </div>
 
                             <div class="flex items-center justify-between text-slate-600">
-                                <p class="text-xs font-bold tracking-tighter uppercase text-slate-500">Tax (PPN
-                                    11%)
+                                <p class="text-xs font-bold tracking-tighter uppercase text-slate-500">{{ __('Tax (PPN 11%)') }}
                                 </p>
-                                <span class="font-bold text-slate-500" id="display_tax">Rp 0</span>
+                                <span class="font-bold text-slate-500" id="display_tax">{{ __('Rp 0') }}</span>
                             </div>
 
                             <div
                                 class="flex items-center justify-between pt-4 border-t-2 border-dashed border-slate-100">
-                                <p class="text-sm font-black tracking-widest uppercase text-slate-800">Total Price
+                                <p class="text-sm font-bold tracking-wide uppercase text-slate-800">{{ __('Total Price') }}
                                 </p>
-                                <h4 class="text-3xl font-black text-blue-600" id="display_total_price">Rp 0</h4>
+                                <h4 class="text-3xl font-bold text-blue-600" id="display_total_price">{{ __('Rp 0') }}</h4>
                             </div>
                         </div>
                     </div>
 
                     <div class="p-6 border bg-slate-50 rounded-3xl border-slate-100">
                         <label
-                            class="text-xs font-black text-slate-500 uppercase tracking-widest mb-4 block text-center">Use
-                            Tax (PPN11%) or not?</label>
+                            class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-4 block text-center">{{ __('Use Tax (PPN11%) or not?') }}</label>
                         <div class="flex gap-4">
                             <label
                                 class="flex-1 relative flex items-center justify-center p-3 border-2 bg-white rounded-2xl cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 transition-all shadow-sm">
                                 <input type="radio" name="use_ppn" value="0" checked
                                     onchange="calculatePrice()" class="absolute opacity-0">
-                                <span class="text-sm font-black text-slate-500">Without Tax</span>
+                                <span class="text-sm font-bold text-slate-500">{{ __('Without Tax') }}</span>
                             </label>
                             <label
                                 class="flex-1 relative flex items-center justify-center p-3 border-2 bg-white rounded-2xl cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 transition-all shadow-sm">
                                 <input type="radio" name="use_ppn" value="0.11" onchange="calculatePrice()"
                                     class="absolute opacity-0">
-                                <span class="text-sm font-black text-slate-500">Tax (PPN 11%)</span>
+                                <span class="text-sm font-bold text-slate-500">{{ __('Tax (PPN 11%)') }}</span>
                             </label>
                         </div>
                     </div>
@@ -229,9 +217,9 @@
                                 <i class="fa-solid fa-wallet"></i>
                             </div>
                             <div>
-                                <h4 class="text-sm font-black tracking-tight uppercase text-slate-800">
-                                    Payment Status</h4>
-                                <p class="text-xs text-slate-500">Specify the invoice status of this order.</p>
+                                <h4 class="text-sm font-bold tracking-tight uppercase text-slate-800">
+                                    {{ __('Payment Status') }}</h4>
+                                <p class="text-xs text-slate-500">{{ __('Specify the invoice status of this order.') }}</p>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -241,9 +229,9 @@
                                     class="absolute opacity-0">
                                 <i class="fa-solid fa-clock text-slate-500"></i>
                                 <div class="flex flex-col">
-                                    <span class="font-black text-slate-800 uppercase text-xs">Pay Later</span>
+                                    <span class="font-bold text-slate-800 uppercase text-xs">{{ __('Pay Later') }}</span>
                                     <span
-                                        class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Invoicing</span>
+                                        class="text-xs text-slate-500 font-bold uppercase tracking-tighter">{{ __('Invoicing') }}</span>
                                 </div>
                             </label>
                             <label
@@ -252,10 +240,8 @@
                                     class="absolute opacity-0">
                                 <i class="fa-solid fa-check-double text-slate-500"></i>
                                 <div class="flex flex-col">
-                                    <span class="font-black text-slate-800 uppercase text-xs">Payment
-                                        Done</span>
-                                    <span class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Paid
-                                        Off</span>
+                                    <span class="font-bold text-slate-800 uppercase text-xs">{{ __('Payment Done') }}</span>
+                                    <span class="text-xs text-slate-500 font-bold uppercase tracking-tighter">{{ __('Paid Off') }}</span>
                                 </div>
                             </label>
                         </div>
@@ -263,10 +249,9 @@
 
                     <div class="flex flex-col gap-4 pt-4 md:flex-row">
                         <button type="button" onclick="toStep1()"
-                            class="flex-1 py-4 font-bold tracking-widest uppercase transition-all bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200">Back</button>
+                            class="flex-1 py-4 font-bold tracking-wide uppercase transition-all bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200">{{ __('Back') }}</button>
                         <button type="submit"
-                            class="flex-[2] py-4 bg-blue-600 text-white rounded-2xl font-black uppercase tracking-widest hover:bg-blue-700 shadow-xl shadow-blue-100 transition-all">Submit
-                            Order</button>
+                            class="flex-[2] py-4 bg-blue-600 text-white rounded-2xl font-bold uppercase tracking-wide hover:bg-blue-700 shadow-xl shadow-blue-100 transition-all">{{ __('Submit Order') }}</button>
                     </div>
                 </div>
             </div>
@@ -324,7 +309,7 @@
 
         const missing = [customer, prodName, qtyInput].find(el => !el.value);
         if (missing) {
-            window.flagField(missing.type === 'hidden' ? prodName : missing, "Enter the customer, product name and quantity.");
+            window.flagField(missing.type === 'hidden' ? prodName : missing, @js(__('Enter the customer, product name and quantity.')));
             return;
         }
 
@@ -451,7 +436,7 @@
 
     function toStep2() {
         if (!document.getElementById('confirm_verify').checked) {
-            window.flagField(document.getElementById('confirm_verify'), "Please tick the data confirmation box.");
+            window.flagField(document.getElementById('confirm_verify'), @js(__('Please tick the data confirmation box.')));
             return;
         }
         calculatePrice();

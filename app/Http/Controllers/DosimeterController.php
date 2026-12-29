@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use App\Services\SuperadminAccess;
 
 use Illuminate\Http\Request;
@@ -39,8 +41,11 @@ class DosimeterController extends Controller
                         });
                 });
             })
+            ->tap(fn ($query) => ListFilters::exact($query, $request->query('status'), ['pending', 'approved', 'processing', 'completed'], 'bookings.status'))
+            ->tap(fn ($query) => ListFilters::dates($query, $request, 'bookings.created_at'))
             ->orderBy('bookings.created_at', 'desc')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         // Respons untuk AJAX JavaScript
         if ($request->ajax()) {
@@ -83,7 +88,7 @@ class DosimeterController extends Controller
             $this->assertEditable($booking);
             if (!empty($validated['record_id'])) {
                 $record = DosimeterRecord::where('booking_id', $booking->id)->find($validated['record_id']);
-                if (!$record) throw \Illuminate\Validation\ValidationException::withMessages(['record_id' => 'Select a dosimetry set belonging to this order.']);
+                if (!$record) throw \Illuminate\Validation\ValidationException::withMessages(['record_id' => __('Select a dosimetry set belonging to this order.')]);
             } else {
                 $record = DosimeterRecord::firstOrCreate(
                     ['booking_id' => $validated['booking_id']],
@@ -105,7 +110,7 @@ class DosimeterController extends Controller
             );
             if (($filled->isNotEmpty()) && !SuperadminAccess::overriding()) {
                 throw \Illuminate\Validation\ValidationException::withMessages([
-                    'tablet_quantity' => 'Cannot reduce tablet quantity: measurements or evidence exist in the rows that would be removed. Retain the current quantity and review the records first.',
+                    'tablet_quantity' => __('Cannot reduce tablet quantity: measurements or evidence exist in the rows that would be removed. Retain the current quantity and review the records first.'),
                 ]);
             }
             if ($tail->isNotEmpty()) {
@@ -166,7 +171,7 @@ class DosimeterController extends Controller
                 $this->assertEditable($booking);
                 $locked = DosimeterRecord::whereKey($record->id)->lockForUpdate()->firstOrFail();
                 if ($locked->details()->count() !== count($validated['absorbance'])) {
-                    throw \Illuminate\Validation\ValidationException::withMessages(['absorbance' => 'The dosimeter rows changed. Reload before saving.']);
+                    throw \Illuminate\Validation\ValidationException::withMessages(['absorbance' => __('The dosimeter rows changed. Reload before saving.')]);
                 }
                 $before = $locked->load('details')->toArray();
                 $batches = $booking->batches()->get()->keyBy('id');
@@ -176,7 +181,7 @@ class DosimeterController extends Controller
                         : $locked->details->firstWhere('tablet_number', $tabletNumber)?->booking_batch_id;
                     if ($assigned && (!$batches->has($assigned) || ($batches[$assigned]->status !== 'done' && !SuperadminAccess::overriding()))) {
                         throw \Illuminate\Validation\ValidationException::withMessages([
-                            'batch_id' => 'Select a completed batch belonging to this order.',
+                            'batch_id' => __('Select a completed batch belonging to this order.'),
                         ]);
                     }
                 }
@@ -228,7 +233,7 @@ class DosimeterController extends Controller
     private function assertEditable(Booking $booking): void
     {
         if (($booking->status !== 'completed' || DB::table('order_dispatches')->where('booking_id', $booking->id)->where('status', 'dispatched')->exists()) && !SuperadminAccess::overriding()) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['dosimetry' => 'Dosimetry can be recorded after production is complete and before dispatch. Dispatched evidence is locked.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['dosimetry' => __('Dosimetry can be recorded after production is complete and before dispatch. Dispatched evidence is locked.')]);
         }
     }
 
@@ -278,7 +283,7 @@ class DosimeterController extends Controller
 
             if (!$target) {
                 throw ValidationException::withMessages([
-                    'detail' => 'Dosimeter row no longer exists.',
+                    'detail' => __('Dosimeter row no longer exists.'),
                 ]);
             }
 
@@ -286,11 +291,11 @@ class DosimeterController extends Controller
             // Set tetap harus memiliki minimal satu tablet.
             if ($details->count() <= 1 && !SuperadminAccess::overriding()) {
                 throw ValidationException::withMessages([
-                    'detail' => 'At least one dosimeter row must remain.',
+                    'detail' => __('At least one dosimeter row must remain.'),
                 ]);
             }
 
-            if ($target->absorbance !== null || $target->dose_kgy !== null) throw ValidationException::withMessages(['detail'=>'Measured dosimeter evidence is locked and cannot be removed.']);
+            if ($target->absorbance !== null || $target->dose_kgy !== null) throw ValidationException::withMessages(['detail'=>__('Measured dosimeter evidence is locked and cannot be removed.')]);
 
             // Snapshot sebelum perubahan untuk audit.
             $before = $record->load('details')->toArray();

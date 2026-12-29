@@ -11,7 +11,7 @@
                 <a href="{{ route('admin.testing.index') }}"
                     class="inline-flex items-center gap-2 text-xs font-semibold transition-colors text-slate-500 hover:text-blue-600">
                     <i class="fa-solid fa-arrow-left"></i>
-                    Product Testing
+                    {{ __('Product Testing') }}
                 </a>
 
                 <div class="flex items-start gap-4 mt-3">
@@ -21,8 +21,8 @@
                     </div>
 
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-600">
-                            Technical Test Record
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('Technical Test Record') }}
                         </p>
 
                         <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
@@ -30,8 +30,7 @@
                         </h1>
 
                         <p class="max-w-3xl mt-2 text-sm leading-6 text-slate-500">
-                            Record the minimum data needed for a trial, research, dose mapping or Operational
-                            Qualification. Product Testing skips the customer booking and warehouse check-in flow.
+                            {{ __('Record the minimum data needed for a trial, research, dose mapping or Operational Qualification. Product Testing skips the customer booking and warehouse check-in flow.') }}
                         </p>
                     </div>
                 </div>
@@ -49,9 +48,9 @@
                 </span>
 
                 <div>
-                    <b class="block text-xs font-bold text-slate-900">Test Data</b>
+                    <b class="block text-xs font-bold text-slate-900">{{ __('Test Data') }}</b>
                     <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
-                        Sample & requester
+                        {{ __('Sample & requester') }}
                     </small>
                 </div>
             </div>
@@ -66,11 +65,11 @@
 
                 <div>
                     <b class="block text-xs font-bold text-slate-500">
-                        Process Parameter
+                        {{ __('Process Parameter') }}
                     </b>
 
                     <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
-                        Unit & irradiation setting
+                        {{ __('Unit & irradiation setting') }}
                     </small>
                 </div>
             </div>
@@ -85,11 +84,11 @@
 
                 <div>
                     <b class="block text-xs font-bold text-slate-500">
-                        Report
+                        {{ __('Report') }}
                     </b>
 
                     <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
-                        Absorbance & result
+                        {{ __('Absorbance & result') }}
                     </small>
                 </div>
             </div>
@@ -113,16 +112,16 @@
 
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                            01 · Identification
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('01 · Identification') }}
                         </p>
 
                         <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                            Requester & Test Identity
+                            {{ __('Requester & Test Identity') }}
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            The requester does not need to be a registered customer or belong to a company.
+                            {{ __('The requester does not need to be a registered customer or belong to a company.') }}
                         </p>
                     </div>
                 </div>
@@ -132,7 +131,7 @@
                     {{-- Requester --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Requester / Researcher
+                            {{ __('Requester / Researcher') }}
                         </span>
 
                         <input name="requester_name" value="{{ old('requester_name', $test?->requester_name) }}"
@@ -140,14 +139,14 @@
                             placeholder="Nama orang, PIC, atau internal team">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
-                            Optional — may be left empty for internal OQ.
+                            {{ __('Optional — may be left empty for internal OQ.') }}
                         </span>
                     </label>
 
                     {{-- Organization --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Institution / Company
+                            {{ __('Institution / Company') }}
                         </span>
 
                         <input name="requester_organization"
@@ -156,14 +155,14 @@
                             placeholder="Universitas, lab, perusahaan, atau internal">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
-                            Optional.
+                            {{ __('Optional.') }}
                         </span>
                     </label>
 
                     {{-- Contact --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Contact
+                            {{ __('Contact') }}
                         </span>
 
                         <input name="requester_contact" value="{{ old('requester_contact', $test?->requester_contact) }}"
@@ -171,14 +170,14 @@
                             placeholder="Phone / email / reference">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
-                            Optional.
+                            {{ __('Optional.') }}
                         </span>
                     </label>
 
                     {{-- Sample Name --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Test / Sample Name
+                            {{ __('Test / Sample Name') }}
                             <em class="not-italic text-rose-500">*</em>
                         </span>
 
@@ -187,7 +186,7 @@
                             placeholder="e.g. OQ Conveyor Speed / Packaging Sample A">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
-                            The only required field at this step.
+                            {{ __('The only required field at this step.') }}
                         </span>
                     </label>
 
@@ -201,17 +200,16 @@
                 x-data="doseDurCalculator()">
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                            02 · Sample Data
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('02 · Sample Data') }}
                         </p>
 
                         <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                            Product / Sample Detail
+                            {{ __('Product / Sample Detail') }}
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            All of the following is optional. Leave it empty when the test only looks for parameters/dose
-                            or is for Operational Qualification.
+                            {{ __('All of the following is optional. Leave it empty when the test only looks for parameters/dose or is for Operational Qualification.') }}
                         </p>
                     </div>
                 </div>
@@ -223,7 +221,7 @@
 
                         <label class="block min-w-0">
                             <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                                Quantity
+                                {{ __('Quantity') }}
                             </span>
 
                             <input type="number" min="1" step="1" name="quantity"
@@ -234,7 +232,7 @@
 
                         <label class="block min-w-0">
                             <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                                Unit
+                                {{ __('Unit') }}
                             </span>
 
                             <input name="unit" value="{{ old('unit', $test?->unit) }}"
@@ -247,7 +245,7 @@
                     {{-- Temperature --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Expected Temperature
+                            {{ __('Expected Temperature') }}
                         </span>
 
                         <input name="expected_temperature"
@@ -259,7 +257,7 @@
                     {{-- Minimum Dose --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Reference Minimum Dose (kGy)
+                            {{ __('Reference Minimum Dose (kGy)') }}
                         </span>
 
                         <input id="dmin" type="number" min="0" step="0.0001" name="dmin"
@@ -268,14 +266,14 @@
                             placeholder="Optional">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
-                            Nilai minimum / trough.
+                            {{ __('Nilai minimum / trough.') }}
                         </span>
                     </label>
 
                     {{-- Maximum Dose --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Reference Maximum Dose (kGy)
+                            {{ __('Reference Maximum Dose (kGy)') }}
                         </span>
 
                         <input id="dmax" type="number" min="0" step="0.0001" name="dmax"
@@ -284,7 +282,7 @@
                             placeholder="Optional">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
-                            Nilai maksimum / peak.
+                            {{ __('Nilai maksimum / peak.') }}
                         </span>
                     </label>
 
@@ -308,12 +306,12 @@
                                         </div>
 
                                         <div>
-                                            <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                                                Dose Analysis
+                                            <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                                                {{ __('Dose Analysis') }}
                                             </p>
 
                                             <h3 class="mt-0.5 text-sm font-bold text-slate-900">
-                                                Dose Uniformity Ratio (DUR)
+                                                {{ __('Dose Uniformity Ratio (DUR)') }}
                                             </h3>
                                         </div>
 
@@ -322,17 +320,17 @@
                                     <div class="mt-4">
 
                                         <p class="text-xs font-medium text-slate-500">
-                                            Formula
+                                            {{ __('Formula') }}
                                         </p>
 
                                         <div
                                             class="inline-flex items-center gap-2 px-3 py-2 mt-1.5 font-mono text-sm font-semibold text-blue-700 border border-blue-100 rounded-lg bg-white">
 
-                                            <span>Max Dose</span>
+                                            <span>{{ __('Max Dose') }}</span>
 
                                             <span class="text-slate-300">÷</span>
 
-                                            <span>Min Dose</span>
+                                            <span>{{ __('Min Dose') }}</span>
 
                                         </div>
 
@@ -344,11 +342,11 @@
                                 <div
                                     class="flex flex-col justify-center min-w-0 px-5 py-4 text-center bg-white border rounded-xl border-slate-200 sm:min-w-[220px]">
 
-                                    <span class="text-xs font-extrabold uppercase tracking-[0.15em] text-slate-500">
-                                        Calculated DUR
+                                    <span class="text-xs font-extrabold uppercase tracking-wide text-slate-500">
+                                        {{ __('Calculated DUR') }}
                                     </span>
 
-                                    <strong class="mt-1 text-2xl font-black tracking-tight text-slate-900"
+                                    <strong class="mt-1 text-2xl font-bold tracking-tight text-slate-900"
                                         x-text="formattedDur">
                                         —
                                     </strong>
@@ -371,7 +369,7 @@
                                     <div>
 
                                         <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                                            Minimum Dose
+                                            {{ __('Minimum Dose') }}
                                         </span>
 
                                         <strong class="block mt-1 text-sm font-bold text-slate-800"
@@ -385,7 +383,7 @@
                                     <div>
 
                                         <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                                            Maximum Dose
+                                            {{ __('Maximum Dose') }}
                                         </span>
 
                                         <strong class="block mt-1 text-sm font-bold text-slate-800"
@@ -399,7 +397,7 @@
                                     <div>
 
                                         <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                                            DUR Result
+                                            {{ __('DUR Result') }}
                                         </span>
 
                                         <strong class="block mt-1 text-sm font-bold text-blue-700" x-text="formulaText">
@@ -414,10 +412,7 @@
 
                                     <i class="mr-1 text-blue-400 fa-solid fa-circle-info"></i>
 
-                                    DUR is calculated automatically from the Reference Minimum Dose and
-                                    Reference Maximum Dose as Maximum Dose ÷ Minimum Dose.
-                                    DUR is not stored as a separate input because it is
-                                    derived from these two values.
+                                    {{ __('DUR is calculated automatically from the Reference Minimum Dose and Reference Maximum Dose as Maximum Dose ÷ Minimum Dose. DUR is not stored as a separate input because it is derived from these two values.') }}
 
                                 </p>
 
@@ -430,14 +425,14 @@
                     {{-- Dimension --}}
                     <div class="block min-w-0 md:col-span-2">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Dimension P × L × T (cm)
+                            {{ __('Dimension P × L × T (cm)') }}
                         </span>
 
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
 
                             <label>
                                 <span
-                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
+                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-wide text-slate-500">
                                     P
                                 </span>
 
@@ -449,7 +444,7 @@
 
                             <label>
                                 <span
-                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
+                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-wide text-slate-500">
                                     L
                                 </span>
 
@@ -461,7 +456,7 @@
 
                             <label>
                                 <span
-                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
+                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-wide text-slate-500">
                                     T
                                 </span>
 
@@ -477,7 +472,7 @@
                     {{-- Net Weight --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Net Weight (kg)
+                            {{ __('Net Weight (kg)') }}
                         </span>
 
                         <input type="number" min="0" step="0.0001" name="net_weight_kg"
@@ -489,7 +484,7 @@
                     {{-- Gross Weight --}}
                     <label class="block min-w-0">
                         <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
-                            Gross Weight (kg)
+                            {{ __('Gross Weight (kg)') }}
                         </span>
 
                         <input type="number" min="0" step="0.0001" name="gross_weight_kg"
@@ -508,16 +503,16 @@
 
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                            03 · Notes
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('03 · Notes') }}
                         </p>
 
                         <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                            Additional Notes
+                            {{ __('Additional Notes') }}
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            Use for a short purpose, special conditions, initial setup or research notes. Optional.
+                            {{ __('Use for a short purpose, special conditions, initial setup or research notes. Optional.') }}
                         </p>
                     </div>
                 </div>
@@ -525,7 +520,7 @@
                 <label class="block min-w-0">
                     <textarea name="notes" rows="5"
                         class="w-full min-w-0 resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                        placeholder="Optional notes...">{{ old('notes', $test?->notes) }}</textarea>
+                        placeholder="{{ __('Optional notes...') }}">{{ old('notes', $test?->notes) }}</textarea>
                 </label>
             </section>
 
@@ -536,17 +531,16 @@
 
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                            04 · Documentation
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('04 · Documentation') }}
                         </p>
 
                         <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                            Sample / Test Image
+                            {{ __('Sample / Test Image') }}
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            Upload sample photos or test documentation if needed.
-                            Optional (Format: JPG, PNG, WEBP, max. 5MB).
+                            {{ __('Upload sample photos or test documentation if needed. Optional (Format: JPG, PNG, WEBP, max. 5MB).') }}
                         </p>
                     </div>
                 </div>
@@ -561,11 +555,11 @@
 
                             <div>
                                 <span class="block text-xs font-bold text-slate-700">
-                                    Current Image
+                                    {{ __('Current Image') }}
                                 </span>
 
                                 <span class="text-xs text-slate-500">
-                                    The current image is kept if you do not upload a new one.
+                                    {{ __('The current image is kept if you do not upload a new one.') }}
                                 </span>
                             </div>
                         </div>
@@ -583,14 +577,14 @@
 
                 <div class="text-xs text-slate-500">
                     <i class="fa-solid fa-circle-info mr-1.5 text-blue-500"></i>
-                    After saving, you go straight to Process Parameter — no warehouse check-in.
+                    {{ __('After saving, you go straight to Process Parameter — no warehouse check-in.') }}
                 </div>
 
                 <div class="flex w-full flex-col-reverse gap-2.5 sm:w-auto sm:flex-row">
 
                     <a href="{{ route('admin.testing.index') }}"
                         class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.99]">
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
 
                     <button type="submit"
@@ -616,7 +610,7 @@
                 maxDose: @js(old('dmax', $test?->dmax)),
 
                 formattedDur: '—',
-                durStatus: 'Enter Min & Max Dose',
+                durStatus: @js(__('Enter Min & Max Dose')),
 
                 formattedMinDose: '—',
                 formattedMaxDose: '—',
@@ -644,7 +638,7 @@
                     // Data belum lengkap
                     if (!Number.isFinite(min) || !Number.isFinite(max)) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Enter Min & Max Dose';
+                        this.durStatus = @js(__('Enter Min & Max Dose'));
                         this.formulaText = '—';
 
                         return;
@@ -653,7 +647,7 @@
                     // Nilai tidak valid
                     if (min < 0 || max < 0) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Invalid dose value';
+                        this.durStatus = @js(__('Invalid dose value'));
                         this.formulaText = '—';
 
                         return;
@@ -662,7 +656,7 @@
                     // Minimum dose tidak boleh 0
                     if (min === 0) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Min Dose cannot be 0';
+                        this.durStatus = @js(__('Min Dose cannot be 0'));
                         this.formulaText = 'Max ÷ Min';
 
                         return;
@@ -671,8 +665,8 @@
                     // Max harus >= Min
                     if (max < min) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Max Dose must be ≥ Min Dose';
-                        this.formulaText = 'Invalid dose data';
+                        this.durStatus = @js(__('Max Dose must be ≥ Min Dose'));
+                        this.formulaText = @js(__('Invalid dose data'));
 
                         return;
                     }

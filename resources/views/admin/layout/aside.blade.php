@@ -28,14 +28,13 @@
                 <img src="{{ asset('img/ebeam-mark.svg') }}" alt="" aria-hidden="true" class="h-7 w-7">
             </div>
             <div class="min-w-0">
-                <p class="truncate text-[15px] font-extrabold 3xl:text-base tracking-tight text-white">Beam Admin</p>
-                <p class="mt-0.5 truncate text-xs font-medium tracking-wide 3xl:text-xs text-slate-400">E-BEAM
-                    OPERATIONS</p>
+                <p class="truncate text-[15px] font-extrabold 3xl:text-base tracking-tight text-white">{{ __('BeamCustom') }}</p>
+                <p class="mt-0.5 truncate text-xs font-medium tracking-wide 3xl:text-xs text-slate-400">{{ __('E-BEAM OPERATIONS') }}</p>
             </div>
         </a>
         <button @click="sidebarOpen = false"
             class="inline-flex items-center justify-center w-8 h-8 text-xs transition-colors rounded-lg shrink-0 text-slate-500 hover:bg-slate-800 hover:text-slate-200 lg:hidden"
-            aria-label="Close navigation">
+            aria-label="{{ __('Close navigation') }}">
             <i class="fa-solid fa-xmark"></i>
         </button>
         <button type="button" @click="sidebarCollapsed = !sidebarCollapsed; localStorage.setItem('beamCustom.sidebarCollapsed', sidebarCollapsed ? 'true' : 'false'); document.documentElement.classList.toggle('sidebar-collapsed', sidebarCollapsed)"
@@ -48,23 +47,23 @@
 
     <nav class="flex-1 overflow-y-auto px-3 py-5 3xl:px-4 3xl:py-6 [scrollbar-width:thin]">
         <div class="mb-6 space-y-1">
-            <p class="mb-2 px-3 text-xs font-extrabold uppercase 3xl:text-xs tracking-[0.16em] text-slate-400">
-                Workspace</p>
+            <p class="mb-2 px-3 text-xs font-extrabold uppercase 3xl:text-xs tracking-wide text-slate-400">
+                {{ __('Workspace') }}</p>
 
             <a href="{{ route('admin.dashboard') }}" title="Dashboard"
                 data-compact-label="Home"
                 class="{{ $navBase }} {{ request()->routeIs('admin.dashboard') ? $navActive : $navIdle }}">
                 <i
                     class="fa-solid fa-table-cells-large w-5 shrink-0 text-center text-[13px] 3xl:text-sm {{ request()->routeIs('admin.dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
-                <span>Dashboard</span>
+                <span>{{ __('Dashboard') }}</span>
             </a>
 
-            <a href="{{ route('admin.workspace.tasks') }}" title="Action Items" data-compact-label="Tasks" class="{{ $navBase }} {{ request()->routeIs('admin.workspace.tasks') ? $navActive : $navIdle }}"><i class="fa-solid fa-list-check w-5 shrink-0 text-center"></i><span>Action Items</span></a>
+            <a href="{{ route('admin.workspace.tasks') }}" title="Action Items" data-compact-label="Tasks" class="{{ $navBase }} {{ request()->routeIs('admin.workspace.tasks') ? $navActive : $navIdle }}"><i class="fa-solid fa-list-check w-5 shrink-0 text-center"></i><span>{{ __('Action Items') }}</span></a>
             <a href="{{ route('admin.bookings') }}" title="Order Management"
                 data-compact-label="Orders"
                 class="{{ $navBase }} {{ request()->routeIs('admin.bookings*', 'admin.workspace.show', 'admin.workspace.orders') ? $navActive : $navIdle }}">
                 <i class="fa-solid fa-clipboard-list w-5 shrink-0 text-center text-[13px] 3xl:text-sm"></i>
-                <span>Order Management</span>
+                <span>{{ __('Order Management') }}</span>
                 @if ($pendingOrders > 0)
                     <span class="ml-auto rounded-md bg-blue-500/15 px-1.5 py-0.5 text-xs font-bold text-blue-300">{{ $pendingOrders }}</span>
                 @endif
@@ -76,7 +75,7 @@
                 class="{{ $navBase }} {{ request()->routeIs('admin.testing.*') ? $navActive : $navIdle }}">
                 <i
                     class="fa-solid fa-flask-vial w-5 shrink-0 text-center text-[13px] 3xl:text-sm {{ request()->routeIs('admin.testing.*') ? 'text-white' : 'text-slate-500' }}"></i>
-                <span>Product Testing</span>
+                <span>{{ __('Product Testing') }}</span>
                 @if ($pendingTests > 0)
                     <span
                         class="ml-auto rounded-md bg-amber-500/15 px-1.5 py-0.5 text-xs font-extrabold text-amber-300">{{ $pendingTests }}</span>
@@ -85,25 +84,25 @@
             @endif
 
             @if(in_array($role, ['superadmin','manager','production']))
-                <a href="{{ route('admin.workspace.production-board') }}" title="Production" data-compact-label="Production" class="{{ $navBase }} {{ request()->routeIs('admin.workspace.production-board','admin.production.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-industry w-5 text-center"></i><span>Production</span></a>
-                <a href="{{ route('admin.ebeam-weekly.index') }}" title="Weekly Monitoring" data-compact-label="Weekly" class="{{ $navBase }} {{ request()->routeIs('admin.ebeam-weekly.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-calendar-week w-5 text-center"></i><span>Weekly Monitoring</span></a>
+                <a href="{{ route('admin.workspace.production-board') }}" title="Production" data-compact-label="Production" class="{{ $navBase }} {{ request()->routeIs('admin.workspace.production-board','admin.production.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-industry w-5 text-center"></i><span>{{ __('Production') }}</span></a>
+                <a href="{{ route('admin.ebeam-weekly.index') }}" title="Weekly Monitoring" data-compact-label="Weekly" class="{{ $navBase }} {{ request()->routeIs('admin.ebeam-weekly.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-calendar-week w-5 text-center"></i><span>{{ __('Weekly Monitoring') }}</span></a>
             @endif
 
         </div>
 
         <div class="mb-6 space-y-1">
-            <p class="mb-2 px-3 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400">Management</p>
+            <p class="mb-2 px-3 text-xs font-extrabold uppercase tracking-wide text-slate-400">{{ __('Management') }}</p>
             @if(in_array($role,['superadmin','cargo_admin']))
-                <a href="{{ route('admin.pallets.index') }}" title="Warehouse" data-compact-label="Warehouse" class="{{ $navBase }} {{ request()->routeIs('admin.pallets.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-warehouse w-5 text-center"></i><span>Warehouse</span></a>
+                <a href="{{ route('admin.pallets.index') }}" title="Warehouse" data-compact-label="Warehouse" class="{{ $navBase }} {{ request()->routeIs('admin.pallets.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-warehouse w-5 text-center"></i><span>{{ __('Warehouse') }}</span></a>
             @endif
-            <a href="{{ route('admin.report.index') }}" title="Documents" data-compact-label="Docs" class="{{ $navBase }} {{ request()->routeIs('admin.report.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-file-lines w-5 text-center"></i><span>Documents</span></a>
-            <a href="{{ route('admin.customerList.index') }}" title="Customers" data-compact-label="Customers" class="{{ $navBase }} {{ request()->routeIs('admin.customerList.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-building-user w-5 text-center"></i><span>Customers</span></a>
+            <a href="{{ route('admin.report.index') }}" title="Documents" data-compact-label="Docs" class="{{ $navBase }} {{ request()->routeIs('admin.report.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-file-lines w-5 text-center"></i><span>{{ __('Documents') }}</span></a>
+            <a href="{{ route('admin.customerList.index') }}" title="Customers" data-compact-label="Customers" class="{{ $navBase }} {{ request()->routeIs('admin.customerList.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-building-user w-5 text-center"></i><span>{{ __('Customers') }}</span></a>
             @if(in_array($role,['superadmin','manager']))
-                <a href="{{ route('admin.business.index') }}" title="Order Analytics" data-compact-label="Analytics" class="{{ $navBase }} {{ request()->routeIs('admin.business.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-chart-line w-5 text-center"></i><span>Order Analytics</span></a>
+                <a href="{{ route('admin.business.index') }}" title="Order Analytics" data-compact-label="Analytics" class="{{ $navBase }} {{ request()->routeIs('admin.business.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-chart-line w-5 text-center"></i><span>{{ __('Order Analytics') }}</span></a>
             @endif
-            <a href="{{ route('admin.unified.settings') }}" title="Settings & Master Data" data-compact-label="Settings" class="{{ $navBase }} {{ request()->routeIs('admin.unified.settings','admin.porter.*','admin.warehouse-pics.*','admin.production-lines.*','admin.profile.profileList') ? $navActive : $navIdle }}"><i class="fa-solid fa-gear w-5 text-center"></i><span>Settings & Master Data</span></a>
+            <a href="{{ route('admin.unified.settings') }}" title="Settings & Master Data" data-compact-label="Settings" class="{{ $navBase }} {{ request()->routeIs('admin.unified.settings','admin.porter.*','admin.warehouse-pics.*','admin.production-lines.*','admin.profile.profileList') ? $navActive : $navIdle }}"><i class="fa-solid fa-gear w-5 text-center"></i><span>{{ __('Settings & Master Data') }}</span></a>
             @if($role === 'superadmin')
-                <a href="{{ route('admin.trash.index') }}" title="Trash" data-compact-label="Trash" class="{{ $navBase }} {{ request()->routeIs('admin.trash.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-trash-can w-5 text-center"></i><span>Trash</span></a>
+                <a href="{{ route('admin.trash.index') }}" title="Trash" data-compact-label="Trash" class="{{ $navBase }} {{ request()->routeIs('admin.trash.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-trash-can w-5 text-center"></i><span>{{ __('Trash') }}</span></a>
             @endif
         </div>
 

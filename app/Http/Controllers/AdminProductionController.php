@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+
 use App\Services\SuperadminAccess;
 
 use App\Models\Booking;
@@ -14,26 +15,10 @@ use Illuminate\Support\Facades\DB;
 
 class AdminProductionController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Http\RedirectResponse
     {
-        // 1. Hitung jumlah batch secara real-time berdasarkan status di model BookingBatch
-        $stats = [
-            'waiting'    => \App\Models\BookingBatch::where('status', 'waiting')->count(),
-            'processing' => \App\Models\BookingBatch::where('status', 'processing')->count(),
-            'done'       => \App\Models\BookingBatch::where('status', 'done')->count(),
-        ];
-
-        // 2. Ambil data booking yang aktif beserta relasinya (eager loading untuk mencegah N+1 query)
-        $bookings = Booking::with(['customer.contacts', 'products', 'batches.productionLine'])
-            ->when(true, fn($q) => $q->whereIn('status', ['pending', 'approved', 'processing'])->whereNotNull('arrival_time'))
-            ->latest()
-            ->get();
-
-        // 3. Ambil data mesin untuk kebutuhan dropdown parameter di dalam loop batch
-        $productionLines = ProductionLine::orderBy('name')->get();
-
-        // 4. Kirim semua data ke view dashboard
-        return view('admin.production.index', compact('stats', 'bookings', 'productionLines'));
+        // Superseded by the Production Center; kept so old links and bookmarks still work.
+        return redirect()->route('admin.workspace.production-board');
     }
     public function parameterSetting()
     {
@@ -71,13 +56,13 @@ class AdminProductionController extends Controller
             $locked = BookingBatch::whereKey($batch->id)->lockForUpdate()->firstOrFail();
             if ((!in_array($locked->status, ['pending', 'waiting'], true)
                 || DB::table('irradiation_sessions')->where('booking_batch_id', $locked->id)->exists()) && !SuperadminAccess::overriding()) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['parameters' => 'Machine settings are locked after production starts.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['parameters' => __('Machine settings are locked after production starts.')]);
             }
             $this->validateDose($booking, (float) $data['target_dose'], $locked->booking_product_id);
             $locked->update($data + ['status' => SuperadminAccess::overriding() ? $locked->status : 'waiting']);
             \App\Services\WarehouseInventory::audit('batch.parameters_updated', 'booking_batch', $locked->id, $data);
         }, 3);
-        return back()->with('success', 'Machine settings saved.');
+        return back()->with('success', __('Machine settings saved.'));
     }
 
     private function validateDose(Booking $booking, float $dose, ?int $productId = null): void
@@ -86,11 +71,11 @@ class AdminProductionController extends Controller
             $booking->products->isEmpty() || ($productId !== null && !$booking->products->contains('id', $productId))
             || ($productId === null && $booking->products->count() > 1)
         ) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['target_dose' => 'Assign the batch to a valid product before verifying its machine settings.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['target_dose' => __('Assign the batch to a valid product before verifying its machine settings.')]);
         }
         foreach ($booking->products->when($productId, fn($rows) => $rows->where('id', $productId)) as $product) {
             if ($dose < $product->dmin || ($product->dmax !== null && $dose > $product->dmax)) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['target_dose' => 'Target dose must meet every allocated product specification.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['target_dose' => __('Target dose must meet every allocated product specification.')]);
             }
         }
     }
@@ -140,7 +125,7 @@ class AdminProductionController extends Controller
                 $products = $booking->products()->get();
                 $product = isset($validated['booking_product_id']) ? $products->firstWhere('id', $validated['booking_product_id'])
                     : ($products->count() === 1 ? $products->first() : null);
-                if (!$product) throw \Illuminate\Validation\ValidationException::withMessages(['booking_product_id' => 'Select the product to allocate into batches.']);
+                if (!$product) throw \Illuminate\Validation\ValidationException::withMessages(['booking_product_id' => __('Select the product to allocate into batches.')]);
                 $this->validateDose($booking, (float) $validated['target_dose'], $product->id);
 
                 $totalProductQty = (int) $product->quantity;
@@ -246,17 +231,10 @@ class AdminProductionController extends Controller
     }
 
 
-    public function batchQueue()
+    public function batchQueue(): \Illuminate\Http\RedirectResponse
     {
-        $bookings = Booking::with(['customer', 'products', 'batches.productionLine'])
-            ->when(true, fn($q) => $q->whereIn('status', ['pending', 'approved', 'processing'])->whereNotNull('arrival_time'))
-            ->whereHas('batches', function ($query) {
-                $query->where('status', 'waiting');
-            })
-            ->latest()
-            ->get();
-
-        return view('admin.production.batch-queue', compact('bookings'));
+        // Superseded by the Production Center; kept so old links and bookmarks still work.
+        return redirect()->route('admin.workspace.production-board');
     }
 
 
@@ -276,7 +254,7 @@ class AdminProductionController extends Controller
                 }
 
                 $product = isset($validated['booking_product_id']) ? $booking->products->firstWhere('id', $validated['booking_product_id']) : ($booking->products->count() === 1 ? $booking->products->first() : null);
-                if (!$product) throw \Illuminate\Validation\ValidationException::withMessages(['booking_product_id' => 'Select an ordered product.']);
+                if (!$product) throw \Illuminate\Validation\ValidationException::withMessages(['booking_product_id' => __('Select an ordered product.')]);
                 $totalProductQty = (int) $product->quantity;
                 $existingBatchQty = (int) $booking->batches->filter(fn($batch) => (int)$batch->booking_product_id === $product->id || (!$batch->booking_product_id && $booking->products->count() === 1))->sum('quantity');
                 $remainingCapacity = max(0, $totalProductQty - $existingBatchQty);
@@ -297,7 +275,7 @@ class AdminProductionController extends Controller
                 ]);
             });
 
-            return back()->with('success', 'Batch created.');
+            return back()->with('success', __('Batch created.'));
         } catch (\Illuminate\Validation\ValidationException $e) {
             throw $e;
         } catch (\RuntimeException $e) {
@@ -308,7 +286,7 @@ class AdminProductionController extends Controller
                 'exception' => $e,
             ]);
 
-            return back()->with('error', 'Could not create the batch. Please try again.');
+            return back()->with('error', __('Could not create the batch. Please try again.'));
         }
     }
 
@@ -341,20 +319,16 @@ class AdminProductionController extends Controller
                 }
             }, 3);
 
-            return redirect()->route('admin.workspace.production-board', ['batch' => $batchId])->with('success', 'Production started. Record actual session times after each run.');
+            return redirect()->route('admin.workspace.production-board', ['batch' => $batchId])->with('success', __('Production started. Record actual session times after each run.'));
         } catch (\RuntimeException $e) {
             return back()->with('error', $e->getMessage());
         }
     }
 
-    public function offline()
+    public function offline(): \Illuminate\Http\RedirectResponse
     {
-        $bookings = Booking::with(['customer', 'products', 'batches.productionLine'])
-            ->when(true, fn($q) => $q->whereIn('status', ['processing']))
-            ->latest()
-            ->get();
-
-        return view('admin.production.offline', compact('bookings'));
+        // Superseded by the Production Center; kept so old links and bookmarks still work.
+        return redirect()->route('admin.workspace.production-board');
     }
 
 
@@ -802,10 +776,10 @@ class AdminProductionController extends Controller
         if (SuperadminAccess::overriding()) {
             $batch = BookingBatch::whereKey($validated['batch_id'])->lockForUpdate()->firstOrFail();
             $batch->update(collect($validated)->except('batch_id')->all());
-            return back()->with('success', 'Production times corrected with an audit snapshot.');
+            return back()->with('success', __('Production times corrected with an audit snapshot.'));
         }
         return back()->withErrors([
-            'duration' => 'Direct edits to production timestamps are disabled. Record corrections using the authorized production review workflow.',
+            'duration' => __('Direct edits to production timestamps are disabled. Record corrections using the authorized production review workflow.'),
         ]);
     }
     public function printCertificate($id)
@@ -823,10 +797,10 @@ class AdminProductionController extends Controller
 
         $booking = Booking::findOrFail($id);
         if ($booking->booking_type === 'test') {
-            return back()->with('error', 'Product Testing does not use commercial payment status.');
+            return back()->with('error', __('Product Testing does not use commercial payment status.'));
         }
 
         $booking->update(['payment_status' => $validated['payment_status']]);
-        return back()->with('success', 'Payment status updated.');
+        return back()->with('success', __('Payment status updated.'));
     }
 }

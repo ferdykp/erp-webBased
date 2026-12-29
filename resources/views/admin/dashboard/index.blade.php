@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 
-@section('title', 'Dashboard')
+@section('title', __('Dashboard'))
 
 @section('content')
 
@@ -37,8 +37,8 @@
     {{-- ═══ PAGE HEADER ═══ --}}
     <div class="page-heading-card mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between 2xl:mb-6 3xl:mb-7">
         <div>
-            <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl 2xl:text-[2rem] 3xl:text-4xl">Dashboard</h1>
-            <p class="mt-1 text-sm text-gray-500 2xl:text-[15px] 3xl:text-base">Monitoring warehouse operations and bookings.</p>
+            <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl 2xl:text-[2rem] 3xl:text-3xl">{{ __('Dashboard') }}</h1>
+            <p class="mt-1 text-sm text-gray-500 2xl:text-[15px] 3xl:text-base">{{ __('Monitoring warehouse operations and bookings.') }}</p>
         </div>
         <div
             class="inline-flex items-center self-start gap-2 rounded-xl bg-slate-50 px-4 py-2 text-slate-600 sm:self-auto 2xl:px-5 2xl:py-2.5 3xl:text-base">
@@ -46,86 +46,76 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
             </svg>
-            <span class="text-sm font-medium text-gray-600">{{ now()->format('d F Y') }}</span>
+            <span class="text-sm font-medium text-gray-600">{{ now()->translatedFormat('d F Y') }}</span>
         </div>
     </div>
 
-    {{-- ═══ STATS GRID ═══ --}}
+    {{-- ═══ AT A GLANCE ═══ --}}
     @php
+        $regular = \App\Models\Booking::where('booking_type', 'regular');
+        $received = fn ($q) => $q->whereNotNull('arrival_time')->orWhereHas('placementDetails');
         $stats = [
-            [
-                'label' => 'Total Bookings',
-                'count' => \App\Models\Booking::count(),
-                'color' => 'blue',
-                'bg' => 'bg-blue-50',
-                'text' => 'text-blue-600',
-                'icon' =>
-                    'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
-            ],
-            [
-                'label' => 'Pending',
-                'count' => \App\Models\Booking::where('status', 'pending')->count(),
-                'color' => 'amber',
-                'bg' => 'bg-amber-50',
-                'text' => 'text-amber-600',
-                'icon' => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
-            ],
-            [
-                'label' => 'Approved',
-                'count' => \App\Models\Booking::where('status', 'approved')->count(),
-                'color' => 'sky',
-                'bg' => 'bg-sky-50',
-                'text' => 'text-sky-600',
-                'icon' => 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-            ],
-            [
-                'label' => 'On Process',
-                'count' => \App\Models\Booking::where('status', 'processing')->count(),
-                'color' => 'violet',
-                'bg' => 'bg-violet-50',
-                'text' => 'text-violet-600',
-                'icon' =>
-                    'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99',
-            ],
-            [
-                'label' => 'Completed',
-                'count' => \App\Models\Booking::where('status', 'completed')->count(),
-                'color' => 'emerald',
-                'bg' => 'bg-emerald-50',
-                'text' => 'text-emerald-600',
-                'icon' => 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-            ],
+            ['label' => 'Awaiting Goods', 'icon' => 'fa-truck-ramp-box', 'tone' => 'bg-amber-50 text-amber-700', 'view' => 'incoming',
+                'count' => (clone $regular)->whereIn('status', ['pending', 'approved'])->whereNull('arrival_time')->whereDoesntHave('placementDetails')->count()],
+            ['label' => 'In Progress', 'icon' => 'fa-industry', 'tone' => 'bg-blue-50 text-blue-700', 'view' => 'progress',
+                'count' => (clone $regular)->whereIn('status', ['pending', 'approved', 'processing'])->where($received)->count()],
+            ['label' => 'Completed', 'icon' => 'fa-circle-check', 'tone' => 'bg-emerald-50 text-emerald-700', 'view' => 'completed',
+                'count' => (clone $regular)->where('status', 'completed')->count()],
+            ['label' => 'All Orders', 'icon' => 'fa-clipboard-list', 'tone' => 'bg-slate-100 text-slate-700', 'view' => 'all',
+                'count' => (clone $regular)->count()],
         ];
+        $myTasks = \App\Services\WorkflowState::tasksFor(auth('admin')->user()?->role, 5);
     @endphp
 
-    <div class="mb-5 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 2xl:mb-6 2xl:gap-5 3xl:mb-7 3xl:gap-6">
+    <div class="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4 2xl:mb-6">
         @foreach ($stats as $stat)
-            <div
-                class="min-h-[116px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md 2xl:min-h-[132px] 2xl:p-6 3xl:min-h-[150px] 3xl:p-7 4xl:min-h-[166px]">
-                <div class="mb-4 flex items-center justify-between 2xl:mb-5">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl {{ $stat['bg'] }} 2xl:h-10 2xl:w-10 3xl:h-11 3xl:w-11">
-                        <svg class="h-4 w-4 {{ $stat['text'] }} 2xl:h-[18px] 2xl:w-[18px] 3xl:h-5 3xl:w-5" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $stat['icon'] }}" />
-                        </svg>
-                    </div>
+            <a href="{{ route('admin.bookings', ['view' => $stat['view']]) }}"
+                class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-300">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-600">{{ __($stat['label']) }}</p>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl {{ $stat['tone'] }}"><i class="fa-solid {{ $stat['icon'] }}" aria-hidden="true"></i></span>
                 </div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 2xl:text-xs 3xl:text-[13px]">{{ $stat['label'] }}</p>
-                <p class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl 2xl:text-4xl 3xl:text-[2.6rem]">{{ $stat['count'] }}</p>
-            </div>
+                <p class="mt-3 text-3xl font-bold tabular-nums text-slate-900">{{ $stat['count'] }}</p>
+            </a>
         @endforeach
     </div>
+
+    <section class="mb-5 rounded-2xl border border-slate-200 bg-white shadow-sm 2xl:mb-6" aria-labelledby="my-tasks-title">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+                <h2 id="my-tasks-title" class="text-base font-semibold text-slate-900">{{ __('Your next tasks') }}</h2>
+                <p class="text-sm text-slate-500">{{ __('The next step for each order, based on your role.') }}</p>
+            </div>
+            <a href="{{ route('admin.workspace.tasks') }}" class="whitespace-nowrap text-sm font-semibold text-blue-700 hover:underline">{{ __('All action items →') }}</a>
+        </div>
+        <ul class="divide-y divide-slate-100">
+            @forelse ($myTasks as $task)
+                <li>
+                    <a href="{{ route('admin.workspace.show', ['booking' => $task['booking'], 'stage' => $task['stage']]) }}"
+                        class="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-slate-50">
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-semibold text-slate-900">{{ $task['title'] }}</p>
+                            <p class="truncate text-xs text-slate-500">{{ $task['label'] }} · {{ $task['booking']->booking_code }} · {{ $task['booking']->customer?->company_name ?? 'Company not found' }}</p>
+                        </div>
+                        <span class="shrink-0 text-sm font-semibold text-blue-700">{{ __('Open →') }}</span>
+                    </a>
+                </li>
+            @empty
+                <li class="px-5 py-8 text-center text-sm text-slate-500">{{ __('No tasks waiting for your role right now.') }}</li>
+            @endforelse
+        </ul>
+    </section>
 
     {{-- ═══ WORKFLOW GUIDE ═══ --}}
     <div class="mb-5 2xl:mb-6 3xl:mb-7">
         <div class="page-heading-card mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between 2xl:mb-5">
             <div>
-                <h2 class="text-sm font-semibold text-gray-800 2xl:text-base 3xl:text-lg">Operational Workflow</h2>
-                <p class="mt-0.5 text-xs text-gray-500 2xl:text-sm">Follow these steps to process orders end-to-end.</p>
+                <h2 class="text-sm font-semibold text-gray-800 2xl:text-base 3xl:text-lg">{{ __('Operational Workflow') }}</h2>
+                <p class="mt-0.5 text-xs text-gray-500 2xl:text-sm">{{ __('Follow these steps to process orders end-to-end.') }}</p>
             </div>
             <span
                 class="hidden sm:inline-flex items-center px-3 py-1 text-xs font-semibold text-gray-500 bg-gray-100 rounded-full uppercase tracking-wider">
-                SOP
+                {{ __('SOP') }}
             </span>
         </div>
 
@@ -136,16 +126,16 @@
                         'num' => '1',
                         'title' => 'Onboarding',
                         'desc' =>
-                            'Register new clients in <b>Add Company</b>. Ensure all profile forms are fully completed.',
+                            'Register new clients in <b>Customers</b>. Make sure each company profile is complete.',
                         'accent' => 'blue',
                         'path' =>
                             'M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z',
                     ],
                     [
                         'num' => '2',
-                        'title' => 'Cargo Management',
+                        'title' => 'Orders',
                         'desc' =>
-                            'Go to <b>Add Order</b>, select the registered company, and fill in cargo specification forms.',
+                            'Open <b>Order Management</b> → <b>New Order</b>, choose the company and fill in the cargo specification.',
                         'accent' => 'amber',
                         'path' =>
                             'M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z',
@@ -154,7 +144,7 @@
                         'num' => '3',
                         'title' => 'Irradiation & QC',
                         'desc' =>
-                            'Set <b>Process Parameters</b>, monitor the <b>Queue</b>, and complete <b>QC Details</b>.',
+                            'From the order <b>Workflow</b>: receive goods, plan batches, record runs in <b>Production</b> and enter <b>Dosimetry</b> results.',
                         'accent' => 'violet',
                         'path' =>
                             'M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5',
@@ -163,7 +153,7 @@
                         'num' => '4',
                         'title' => 'Billing & Release',
                         'desc' =>
-                            'Check the <b>Finish</b> menu. Update payment to enable the <b>Certificate Download</b>.',
+                            'Update payment on the order, download the process report, then complete the <b>Handover</b>.',
                         'accent' => 'emerald',
                         'path' =>
                             'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z',
@@ -183,10 +173,10 @@
                         'num' => 'bg-amber-500 text-white',
                     ],
                     'violet' => [
-                        'bg' => 'bg-violet-50',
-                        'text' => 'text-violet-600',
-                        'hover' => 'hover:border-violet-200',
-                        'num' => 'bg-violet-600 text-white',
+                        'bg' => 'bg-blue-50',
+                        'text' => 'text-blue-600',
+                        'hover' => 'hover:border-blue-200',
+                        'num' => 'bg-blue-600 text-white',
                     ],
                     'emerald' => [
                         'bg' => 'bg-emerald-50',
@@ -218,8 +208,8 @@
                                 {{ $step['num'] }}
                             </span>
                         </div>
-                        <h3 class="mb-1 text-sm font-semibold text-gray-800 2xl:text-base 3xl:text-[17px]">{{ $step['title'] }}</h3>
-                        <p class="text-xs leading-relaxed text-gray-500 2xl:text-[13px] 3xl:text-sm">{!! $step['desc'] !!}</p>
+                        <h3 class="mb-1 text-sm font-semibold text-gray-800 2xl:text-base 3xl:text-[17px]">{{ __($step['title']) }}</h3>
+                        <p class="text-xs leading-relaxed text-gray-500 2xl:text-[13px] 3xl:text-sm">{!! __($step['desc']) !!}</p>
                     </div>
                 </div>
             @endforeach
@@ -243,8 +233,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-semibold">QR Check-in</h3>
-                        <p class="text-xs text-gray-500">Scan or enter booking code</p>
+                        <h3 class="text-sm font-semibold">{{ __('QR Check-in') }}</h3>
+                        <p class="text-xs text-gray-500">{{ __('Scan or enter booking code') }}</p>
                     </div>
                 </div>
 
@@ -252,7 +242,7 @@
 
                 <div class="space-y-3">
                     <div class="relative">
-                        <input type="text" id="manual_booking_input" placeholder="Enter booking code..."
+                        <input type="text" id="manual_booking_input" placeholder="{{ __('Enter booking code...') }}"
                             class="w-full h-10 pl-10 pr-4 text-sm font-medium text-white placeholder-gray-500 bg-gray-800 border border-gray-700 outline-none rounded-xl focus:ring-2 focus:ring-blue-500">
                         <svg class="absolute w-4 h-4 text-gray-500 -translate-y-1/2 pointer-events-none left-3 top-1/2"
                             fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -275,13 +265,13 @@
             <div class="flex h-full min-h-[320px] flex-col rounded-2xl border border-gray-100 bg-white shadow-sm 2xl:min-h-[390px] 3xl:min-h-[460px] 4xl:min-h-[540px]">
                 <div class="flex items-center justify-between border-b border-gray-100 px-6 py-5 2xl:px-7 2xl:py-6 3xl:px-8">
                     <div>
-                        <h3 class="text-sm font-semibold text-gray-800">Recent Arrivals</h3>
-                        <p class="text-xs text-gray-500 mt-0.5">Latest check-ins today</p>
+                        <h3 class="text-sm font-semibold text-gray-800">{{ __('Recent Arrivals') }}</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">{{ __('Latest check-ins today') }}</p>
                     </div>
                     <span
                         class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block"></span>
-                        Live
+                        {{ __('Live') }}
                     </span>
                 </div>
 
@@ -292,16 +282,16 @@
                             <tr class="border-b border-gray-50 bg-gray-50/60">
                                 <th
                                     class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Code</th>
+                                    {{ __('Code') }}</th>
                                 <th
                                     class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Customer</th>
+                                    {{ __('Customer') }}</th>
                                 <th
                                     class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Product</th>
+                                    {{ __('Product') }}</th>
                                 <th
                                     class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Time</th>
+                                    {{ __('Time') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-50">
@@ -325,8 +315,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-6 py-12 text-sm text-center text-gray-500">No recent
-                                        arrivals.</td>
+                                    <td colspan="4" class="px-6 py-12 text-sm text-center text-gray-500">{{ __('No recent arrivals.') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -353,7 +342,7 @@
                                 class="text-xs font-semibold text-gray-500">{{ $recent->arrival_time->format('H:i') }}</span>
                         </div>
                     @empty
-                        <div class="px-5 py-10 text-sm text-center text-gray-500">No recent arrivals.</div>
+                        <div class="px-5 py-10 text-sm text-center text-gray-500">{{ __('No recent arrivals.') }}</div>
                     @endforelse
                 </div>
             </div>

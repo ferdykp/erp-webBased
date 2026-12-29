@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 
-@section('title', 'Production Center')
+@section('title', __('Production Center'))
 
 @section('content')
     <div class="pb-10 mx-auto space-y-6 max-w-none" x-data="{
@@ -12,21 +12,27 @@
         <header class="page-heading-card flex flex-wrap items-end justify-between gap-4">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[.16em] text-slate-500">
-                    E-Beam Operations
+                    {{ __('E-Beam Operations') }}
                 </p>
                 <h1 class="mt-2 text-3xl font-bold tracking-tight">
-                    Production Center
+                    {{ __('Production Center') }}
                 </h1>
                 <p class="mt-2 text-sm text-slate-500">
-                    Set up batches, enter machine settings and record irradiation hours.
+                    {{ __('Set up batches, enter machine settings and record irradiation hours.') }}
                 </p>
             </div>
 
             @if (in_array(auth('admin')->user()->role, ['superadmin', 'production']))
-                <a href="{{ route('admin.production.parameter') }}"
-                    class="rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold text-slate-700">
-                    Create Batch ↗
-                </a>
+                <div class="flex flex-wrap gap-2">
+                    <a href="{{ route('admin.production.finish') }}"
+                        class="rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                        {{ __('Finished Goods & Certificates') }}
+                    </a>
+                    <a href="{{ route('admin.production.parameter') }}"
+                        class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> {{ __('Create Batch') }}
+                    </a>
+                </div>
             @endif
         </header>
 
@@ -57,8 +63,8 @@
                 aria-label="Search booking"
                 class="flex-1 min-w-0 px-4 py-3 text-sm bg-white border rounded-xl border-slate-200">
 
-            <select name="machine" aria-label="Production unit" class="px-4 py-3 text-sm bg-white border rounded-xl">
-                <option value="">All Machines</option>
+            <select name="machine" aria-label="{{ __('Production unit') }}" class="px-4 py-3 text-sm bg-white border rounded-xl">
+                <option value="">{{ __('All Machines') }}</option>
 
                 @foreach ($machines as $machine)
                     <option value="{{ $machine->id }}" @selected(request('machine') == $machine->id)>
@@ -68,7 +74,7 @@
             </select>
 
             <button type="submit" class="px-5 py-3 text-sm font-semibold text-white rounded-xl bg-slate-950">
-                Filter
+                {{ __('Filter') }}
             </button>
         </form>
 
@@ -76,11 +82,11 @@
         @if ($receivedOrders->isNotEmpty())
             <section class="p-5 border border-blue-200 rounded-2xl bg-blue-50">
                 <h2 class="text-base font-bold text-slate-900">
-                    Received Orders — Create Batch
+                    {{ __('Received Orders — Create Batch') }}
                 </h2>
 
                 <p class="mt-1 text-sm text-slate-600">
-                    Goods received. You can create a batch without an approval step.
+                    {{ __('Goods received. You can create a batch without an approval step.') }}
                 </p>
 
                 <div class="grid gap-3 mt-4 md:grid-cols-2 xl:grid-cols-3">
@@ -92,7 +98,7 @@
 
                             <p class="mt-1 text-xs text-slate-500">
                                 {{ $order->customer?->company_name }}
-                                · {{ number_format($order->products->sum('quantity')) }} units
+                                · {{ number_format($order->products->sum('quantity')) }} {{ __('units') }}
                             </p>
 
                             <p
@@ -150,7 +156,7 @@
                                     <p class="text-sm font-semibold text-slate-950">
                                         {{ $batch->booking?->booking_code ?? 'Order not found' }}
                                         <span class="ml-2 font-normal text-slate-500">
-                                            / Batch {{ $batch->batch_number }}
+                                            {{ __('/ Batch') }} {{ $batch->batch_number }}
                                         </span>
                                     </p>
 
@@ -174,7 +180,7 @@
                         </button>
                     @empty
                         <div class="p-10 text-sm text-center border border-dashed rounded-xl text-slate-500">
-                            No matching batches.
+                            {{ __('No matching batches.') }}
                         </div>
                     @endforelse
                 </div>
@@ -189,7 +195,7 @@
 
                 <div x-cloak x-show="selected === null"
                     class="flex items-center justify-center text-sm text-center min-h-64 text-slate-500">
-                    Select a batch to view settings and next steps.
+                    {{ __('Select a batch to view settings and next steps.') }}
                 </div>
 
                 @foreach ($batches as $batch)
@@ -202,7 +208,7 @@
                                 </p>
 
                                 <h2 class="mt-1 text-xl font-bold">
-                                    Batch {{ $batch->batch_number }}
+                                    {{ __('Batch') }} {{ $batch->batch_number }}
                                 </h2>
                             </div>
 
@@ -211,28 +217,28 @@
                                 'stage' => 'irradiation',
                             ]) }}"
                                 class="text-xs font-semibold text-blue-700">
-                                Open Order ↗
+                                {{ __('Open Order ↗') }}
                             </a>
                         </div>
 
                         {{-- BATCH INFORMATION --}}
                         <div class="grid grid-cols-2 gap-2 p-4 text-xs rounded-xl bg-slate-50">
-                            <span class="text-slate-500">Machine</span>
+                            <span class="text-slate-500">{{ __('Machine') }}</span>
                             <strong class="text-right">
                                 {{ $batch->productionLine?->name ?? 'Not selected' }}
                             </strong>
 
-                            <span class="text-slate-500">Quantity</span>
+                            <span class="text-slate-500">{{ __('Quantity') }}</span>
                             <strong class="text-right">
                                 {{ $batch->quantity }} {{ $batch->unit }}
                             </strong>
 
-                            <span class="text-slate-500">Target Dose</span>
+                            <span class="text-slate-500">{{ __('Target Dose') }}</span>
                             <strong class="text-right">
                                 {{ $batch->target_dose ?? '—' }}
                             </strong>
 
-                            <span class="text-slate-500">Speed</span>
+                            <span class="text-slate-500">{{ __('Speed') }}</span>
                             <strong class="text-right">
                                 {{ $batch->beam_speed ?? '—' }}
                             </strong>
@@ -248,14 +254,14 @@
                                     @method('PUT')
 
                                     <h3 class="text-sm font-semibold">
-                                        Machine Settings
+                                        {{ __('Machine Settings') }}
                                     </h3>
 
                                     <label class="block text-xs text-slate-600">
-                                        Machine
+                                        {{ __('Machine') }}
 
                                         <select name="production_line_id" class="w-full p-2 mt-1 text-sm border rounded-lg">
-                                            <option value="">Select machine</option>
+                                            <option value="">{{ __('Select machine') }}</option>
 
                                             @foreach ($machines as $machine)
                                                 <option value="{{ $machine->id }}" @selected($batch->production_line_id === $machine->id)>
@@ -283,23 +289,23 @@
                                     </div>
 
                                     <label class="block text-xs text-slate-600">
-                                        Loading Mode
+                                        {{ __('Loading Mode') }}
 
                                         <select name="loading_mode" required
                                             class="w-full p-2 mt-1 text-sm border rounded-lg">
-                                            <option value="">Select mode</option>
+                                            <option value="">{{ __('Select mode') }}</option>
                                             <option value="single_side" @selected($batch->loading_mode === 'single_side')>
-                                                Single Side
+                                                {{ __('Single Side') }}
                                             </option>
                                             <option value="double_side" @selected($batch->loading_mode === 'double_side')>
-                                                Double Side
+                                                {{ __('Double Side') }}
                                             </option>
                                         </select>
                                     </label>
 
                                     <button type="submit"
                                         class="w-full rounded-xl border border-blue-600 px-4 py-2.5 text-sm font-semibold text-blue-700">
-                                        Save Settings
+                                        {{ __('Save Settings') }}
                                     </button>
                                 </form>
                             @endif
@@ -316,13 +322,11 @@
 
                                 <section class="p-4 space-y-3 text-sm border rounded-xl bg-slate-50">
                                     <h3 class="font-semibold">
-                                        Completed Runs
+                                        {{ __('Completed Runs') }}
                                     </h3>
 
                                     <p>
-                                        {{ $completedRuns->count() }} runs
-                                        · {{ $completedRuns->sum('duration_minutes') }} total minutes
-                                        · {{ config('app.timezone') }}
+                                        {{ $completedRuns->count() }} {{ __('runs ·') }} {{ $completedRuns->sum('duration_minutes') }} {{ __('total minutes ·') }} {{ config('app.timezone') }}
                                     </p>
 
                                     @foreach ($completedRuns as $run)
@@ -330,13 +334,13 @@
                                             {{ $run->started_at }}
                                             →
                                             {{ $run->ended_at }}
-                                            · {{ $run->duration_minutes }} minutes
+                                            · {{ $run->duration_minutes }} {{ __('minutes') }}
                                         </p>
                                     @endforeach
 
                                     <a href="{{ route('admin.dosimeter.show', $batch->booking_id) }}"
                                         class="block px-4 py-3 font-semibold text-center text-white bg-blue-600 rounded-lg">
-                                        Next: Record Dosimetry
+                                        {{ __('Next: Record Dosimetry') }}
                                     </a>
 
                                     <a href="{{ route('admin.workspace.show', [
@@ -344,7 +348,7 @@
                                         'stage' => 'documents',
                                     ]) }}"
                                         class="block font-semibold text-center text-blue-700">
-                                        Open Order Documents
+                                        {{ __('Open Order Documents') }}
                                     </a>
                                 </section>
                             @endif
@@ -353,13 +357,11 @@
                             @if ($batch->status === 'waiting')
                                 <div class="p-4 space-y-3 border border-blue-200 rounded-xl bg-blue-50">
                                     <h3 class="text-sm font-bold text-slate-900">
-                                        Ready for Production
+                                        {{ __('Ready for Production') }}
                                     </h3>
 
                                     <p class="text-xs text-slate-600">
-                                        Start the production workflow now. Enter the actual
-                                        irradiation dates and times only after a run is complete.
-                                        No timer starts automatically.
+                                        {{ __('Start the production workflow now. Enter the actual irradiation dates and times only after a run is complete. No timer starts automatically.') }}
                                     </p>
 
                                     <form method="POST"
@@ -369,7 +371,7 @@
 
                                         <button type="submit"
                                             class="w-full px-4 py-3 text-sm font-bold text-white bg-blue-600 rounded-xl">
-                                            Start Production
+                                            {{ __('Start Production') }}
                                         </button>
                                     </form>
                                 </div>
@@ -390,28 +392,26 @@
                                         showRun: {{ $sessions->isEmpty() || $errors->has('started_at') || $errors->has('ended_at') ? 'true' : 'false' }}
                                     }">
                                     <h3 class="text-sm font-bold text-slate-900">
-                                        Irradiation Runs
+                                        {{ __('Irradiation Runs') }}
                                     </h3>
 
                                     <p class="text-xs text-slate-600">
-                                        Times use {{ config('app.timezone') }}.
-                                        When a run is finished, enter its actual start and end times.
-                                        For multiple runs, add one record per run.
+                                        {{ __('Times use') }} {{ config('app.timezone') }}{{ __('. When a run is finished, enter its actual start and end times. For multiple runs, add one record per run.') }}
                                     </p>
 
                                     <p class="text-xs font-semibold text-slate-700">
                                         {{ $sessions->count() }}
                                         {{ \Illuminate\Support\Str::plural('run', $sessions->count()) }}
                                         · {{ number_format($sessions->sum('duration_minutes')) }}
-                                        total minutes
+                                        {{ __('total minutes') }}
                                     </p>
 
                                     @foreach ($sessions as $i => $session)
                                         <div
                                             class="px-3 py-2 text-xs bg-white border border-blue-100 rounded-lg text-slate-700">
                                             <div class="font-semibold">
-                                                Run {{ $i + 1 }}
-                                                · {{ $session->duration_minutes }} minutes
+                                                {{ __('Run') }} {{ $i + 1 }}
+                                                · {{ $session->duration_minutes }} {{ __('minutes') }}
                                             </div>
 
                                             <div class="mt-1">
@@ -423,7 +423,7 @@
 
                                         <details class="text-xs">
                                             <summary class="cursor-pointer text-slate-600">
-                                                Correct run #{{ $session->id }}
+                                                {{ __('Correct run #') }}{{ $session->id }}
                                             </summary>
 
                                             <form method="POST"
@@ -432,12 +432,11 @@
                                                 @csrf
 
                                                 <p>
-                                                    Void this incorrect record, then enter the corrected run.
-                                                    Original evidence remains in the audit history.
+                                                    {{ __('Void this incorrect record, then enter the corrected run. Original evidence remains in the audit history.') }}
                                                 </p>
 
                                                 <label class="block">
-                                                    Correction reason
+                                                    {{ __('Correction reason') }}
 
                                                     <input name="reason" required minlength="8" maxlength="2000"
                                                         class="w-full p-2 mt-1 border rounded">
@@ -445,11 +444,11 @@
 
                                                 <label class="flex gap-2">
                                                     <input type="checkbox" name="confirmed" value="1" required>
-                                                    I confirm this run was recorded incorrectly.
+                                                    {{ __('I confirm this run was recorded incorrectly.') }}
                                                 </label>
 
                                                 <button type="submit" class="px-3 py-2 border rounded-lg">
-                                                    Void Incorrect Run
+                                                    {{ __('Void Incorrect Run') }}
                                                 </button>
                                             </form>
                                         </details>
@@ -471,7 +470,7 @@
                                         </h4>
 
                                         <label class="block text-xs font-semibold">
-                                            Actual Start
+                                            {{ __('Actual Start') }}
 
                                             <input required type="datetime-local" name="started_at"
                                                 value="{{ old('started_at') }}"
@@ -479,7 +478,7 @@
                                         </label>
 
                                         <label class="block text-xs font-semibold">
-                                            Actual End
+                                            {{ __('Actual End') }}
 
                                             <input required type="datetime-local" name="ended_at"
                                                 value="{{ old('ended_at') }}"
@@ -487,21 +486,20 @@
                                         </label>
 
                                         <label class="block text-xs font-semibold">
-                                            Notes (optional)
+                                            {{ __('Notes (optional)') }}
 
                                             <textarea name="notes" maxlength="2000" class="w-full p-2 mt-1 text-sm border rounded-lg">{{ old('notes') }}</textarea>
                                         </label>
 
                                         <button type="submit"
                                             class="w-full px-4 py-3 text-sm font-bold text-white bg-blue-600 rounded-lg">
-                                            Save Run
+                                            {{ __('Save Run') }}
                                         </button>
                                     </form>
 
                                     @if ($sessions->isEmpty())
                                         <p class="text-xs text-amber-800">
-                                            Finish a real irradiation run before entering its times.
-                                            Batch completion requires at least one run.
+                                            {{ __('Finish a real irradiation run before entering its times. Batch completion requires at least one run.') }}
                                         </p>
                                     @endif
                                 </div>
@@ -510,8 +508,7 @@
                             {{-- FINISH BATCH --}}
                             @if ($batch->status === 'processing' && $sessions->isNotEmpty())
                                 <div class="p-3 text-xs border rounded-xl border-amber-200 bg-amber-50 text-amber-900">
-                                    Finishing records the QA results.
-                                    A failed inspection keeps the batch open for review.
+                                    {{ __('Finishing records the QA results. A failed inspection keeps the batch open for review.') }}
                                 </div>
 
                                 <form method="POST" action="{{ route('admin.production.batches.finish', $batch->id) }}"
@@ -520,12 +517,12 @@
                                     @method('PUT')
 
                                     <h3 class="text-sm font-semibold">
-                                        Finish Batch & Record Checks
+                                        {{ __('Finish Batch & Record Checks') }}
                                     </h3>
 
                                     {{-- MEASURED DOSE --}}
                                     <label class="block text-xs">
-                                        Measured Dose
+                                        {{ __('Measured Dose') }}
 
                                         <input required name="actual_dose" type="number" min="0" step="any"
                                             class="w-full p-2 mt-1 text-sm border rounded-lg">
@@ -533,29 +530,29 @@
 
                                     {{-- VISUAL CHECK --}}
                                     <label class="block text-xs">
-                                        Visual Check
+                                        {{ __('Visual Check') }}
 
                                         <select required name="visual_check"
                                             class="w-full p-2 mt-1 text-sm border rounded-lg">
                                             <option value="" disabled selected>
-                                                Select result
+                                                {{ __('Select result') }}
                                             </option>
-                                            <option value="pass">Pass</option>
-                                            <option value="fail">Fail</option>
+                                            <option value="pass">{{ __('Pass') }}</option>
+                                            <option value="fail">{{ __('Fail') }}</option>
                                         </select>
                                     </label>
 
                                     {{-- INDICATOR --}}
                                     <label class="block text-xs">
-                                        Indicator
+                                        {{ __('Indicator') }}
 
                                         <select required name="indicator_check"
                                             class="w-full p-2 mt-1 text-sm border rounded-lg">
                                             <option value="" disabled selected>
-                                                Select result
+                                                {{ __('Select result') }}
                                             </option>
-                                            <option value="changed">Changed</option>
-                                            <option value="no_change">Unchanged</option>
+                                            <option value="changed">{{ __('Changed') }}</option>
+                                            <option value="no_change">{{ __('Unchanged') }}</option>
                                         </select>
                                     </label>
 
@@ -564,7 +561,7 @@
                                         isDamaged: @js(old('is_damaged', ''))
                                     }" class="space-y-3">
                                         <label class="block text-xs font-medium text-slate-700">
-                                            Damage
+                                            {{ __('Damage') }}
 
                                             <select name="is_damaged" x-model="isDamaged"
                                                 @change="
@@ -575,9 +572,9 @@
                                             "
                                                 required
                                                 class="w-full p-2 mt-1 text-sm bg-white border rounded-lg border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
-                                                <option value="" disabled>Select result</option>
-                                                <option value="no">No</option>
-                                                <option value="yes">Yes</option>
+                                                <option value="" disabled>{{ __('Select result') }}</option>
+                                                <option value="no">{{ __('No') }}</option>
+                                                <option value="yes">{{ __('Yes') }}</option>
                                             </select>
                                         </label>
 
@@ -585,7 +582,7 @@
                                         <div x-cloak x-show="isDamaged === 'yes'" x-transition.opacity.duration.150ms
                                             class="space-y-3">
                                             <label class="block text-xs font-medium text-slate-700">
-                                                Damaged Quantity
+                                                {{ __('Damaged Quantity') }}
 
                                                 <input x-ref="damagedQty" name="damaged_qty" type="number"
                                                     min="1" max="{{ $batch->quantity }}"
@@ -596,10 +593,10 @@
                                             </label>
 
                                             <label class="block text-xs font-medium text-slate-700">
-                                                Damage Details
+                                                {{ __('Damage Details') }}
 
                                                 <textarea x-ref="damageDescription" name="damage_description" rows="3" maxlength="500"
-                                                    :required="isDamaged === 'yes'" :disabled="isDamaged !== 'yes'" placeholder="Describe the damage..."
+                                                    :required="isDamaged === 'yes'" :disabled="isDamaged !== 'yes'" placeholder="{{ __('Describe the damage...') }}"
                                                     class="w-full p-2 mt-1 text-sm bg-white border rounded-lg border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100">{{ old('damage_description') }}</textarea>
                                             </label>
                                         </div>
@@ -607,14 +604,14 @@
 
                                     {{-- QA NOTES --}}
                                     <label class="block text-xs">
-                                        Check Notes (optional)
+                                        {{ __('Check Notes (optional)') }}
 
                                         <textarea name="qa_notes" class="w-full p-2 mt-1 text-sm border rounded-lg" rows="2"></textarea>
                                     </label>
 
                                     <button type="submit"
                                         class="w-full px-4 py-3 text-sm font-semibold text-white rounded-xl bg-slate-950">
-                                        Save Results & Finish Batch
+                                        {{ __('Save Results & Finish Batch') }}
                                     </button>
                                 </form>
                             @endif
@@ -625,7 +622,7 @@
         </div>
 
         <p class="text-xs text-slate-500">
-            Completed stages are read-only. Continue with the next available step.
+            {{ __('Completed stages are read-only. Continue with the next available step.') }}
         </p>
     </div>
 @endsection

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Irradiation Process Report</title>
+    <title>{{ __('Irradiation Process Report') }}</title>
     <style>
         @page {
             margin: 30px 36px;
@@ -88,27 +88,25 @@
 
 <body>
     <div class="head">
-        <div class="tag">BEAMCUSTOM / PROCESS RECORD</div>
-        <h1>Irradiation Process Report</h1>
-        <div class="muted">Order {{ $booking->booking_code }} · Generated {{ now()->format('d M Y, H:i') }}
-            (Asia/Jakarta)</div>
+        <div class="tag">{{ __('BEAMCUSTOM / PROCESS RECORD') }}</div>
+        <h1>{{ __('Irradiation Process Report') }}</h1>
+        <div class="muted">{{ __('Order') }} {{ $booking->booking_code }} {{ __('· Generated') }} {{ now()->format('d M Y, H:i') }}
+            {{ __('(Asia/Jakarta)') }}</div>
     </div>
-    <div class="notice">This document summarizes recorded order, production and dosimetry data. It is not a certificate
-        of sterility, dosimetric compliance, or independent quality release. Review source records and facility-approved
-        SOP before releasing goods.</div>
-    <h2>1. Customer & Order Information</h2>
+    <div class="notice">{{ __('This document summarizes recorded order, production and dosimetry data. It is not a certificate of sterility, dosimetric compliance, or independent quality release. Review source records and facility-approved SOP before releasing goods.') }}</div>
+    <h2>{{ __('1. Customer & Order Information') }}</h2>
     <table class="grid noborder">
         <tr>
-            <td width="24%"><b>Company</b></td>
+            <td width="24%"><b>{{ __('Company') }}</b></td>
             <td>{{ $booking->customer?->company_name ?: 'Not recorded' }}</td>
-            <td width="22%"><b>Order status</b></td>
+            <td width="22%"><b>{{ __('Order status') }}</b></td>
             <td>{{ ucfirst($booking->status) }}</td>
         </tr>
         <tr>
-            <td><b>Customer contact</b></td>
+            <td><b>{{ __('Customer contact') }}</b></td>
             <td>{{ $booking->customer?->contacts->firstWhere('is_primary', true)?->name ?? ($booking->customer?->contacts->first()?->name ?? 'Not recorded') }}
             </td>
-            <td><b>Goods received</b></td>
+            <td><b>{{ __('Goods received') }}</b></td>
             <td>{{ $booking->arrival_time?->format('d M Y H:i') ?? 'Not recorded' }}</td>
         </tr>
         {{-- <tr>
@@ -118,15 +116,15 @@
             <td>{{ $booking->porter_name ?: 'Not recorded' }}</td>
         </tr> --}}
     </table>
-    <h2>2. Products & Requested Irradiation</h2>
+    <h2>{{ __('2. Products & Requested Irradiation') }}</h2>
     <table class="grid">
         <thead>
             <tr>
-                <th>Product</th>
-                <th>Quantity</th>
-                <th>Product type</th>
-                <th>Minimum dose (kGy)</th>
-                <th>Maximum dose (kGy)</th>
+                <th>{{ __('Product') }}</th>
+                <th>{{ __('Quantity') }}</th>
+                <th>{{ __('Product type') }}</th>
+                <th>{{ __('Minimum dose (kGy)') }}</th>
+                <th>{{ __('Maximum dose (kGy)') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -138,22 +136,22 @@
                     <td>{{ $product->dmin ?? '—' }}</td>
                     <td>{{ $product->dmax ?? '—' }}</td>
             </tr>@empty<tr>
-                    <td colspan="5">No product records</td>
+                    <td colspan="5">{{ __('No product records') }}</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
-    <h2>3. Production Batch Records</h2>
+    <h2>{{ __('3. Production Batch Records') }}</h2>
     <table class="grid">
         <thead>
             <tr>
-                <th>Batch</th>
-                <th>Quantity</th>
-                <th>Machine</th>
-                <th>Target dose (kGy)</th>
-                <th>Beam speed</th>
-                <th>Status</th>
-                <th>Finished</th>
+                <th>{{ __('Batch') }}</th>
+                <th>{{ __('Quantity') }}</th>
+                <th>{{ __('Machine') }}</th>
+                <th>{{ __('Target dose (kGy)') }}</th>
+                <th>{{ __('Beam speed') }}</th>
+                <th>{{ __('Status') }}</th>
+                <th>{{ __('Finished') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -167,19 +165,19 @@
                     <td>{{ ucfirst($batch->status) }}</td>
                     <td>{{ $batch->finished_at?->format('d M Y H:i') ?? '—' }}</td>
             </tr>@empty<tr>
-                    <td colspan="7">No batch records</td>
+                    <td colspan="7">{{ __('No batch records') }}</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
-    <h2>4. Dosimetry Measurements</h2>
+    <h2>{{ __('4. Dosimetry Measurements') }}</h2>
     <table class="grid">
         <thead>
             <tr>
-                <th>Dosimeter ID</th>
-                <th>Tablet</th>
-                <th>Absorbance</th>
-                <th>Measured dose (kGy)</th>
+                <th>{{ __('Dosimeter ID') }}</th>
+                <th>{{ __('Tablet') }}</th>
+                <th>{{ __('Absorbance') }}</th>
+                <th>{{ __('Measured dose (kGy)') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -190,24 +188,24 @@
                     <td>{{ $item->absorbance ?? '—' }}</td>
                     <td>{{ $item->dose_kgy ?? '—' }}</td>
             </tr>@empty<tr>
-                    <td colspan="4">No dosimetry measurements have been recorded.</td>
+                    <td colspan="4">{{ __('No dosimetry measurements have been recorded.') }}</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
     <table class="grid noborder" style="margin-top:8px">
         <tr>
-            <td><b>Minimum measured dose</b>:
+            <td><b>{{ __('Minimum measured dose') }}</b>:
                 {{ $doseStats['min'] === null ? 'Not available' : number_format($doseStats['min'], 3) . ' kGy' }}</td>
-            <td><b>Maximum measured dose</b>:
+            <td><b>{{ __('Maximum measured dose') }}</b>:
                 {{ $doseStats['max'] === null ? 'Not available' : number_format($doseStats['max'], 3) . ' kGy' }}</td>
-            <td><b>Average measured dose</b>:
+            <td><b>{{ __('Average measured dose') }}</b>:
                 {{ $doseStats['average'] === null ? 'Not available' : number_format($doseStats['average'], 3) . ' kGy' }}
             </td>
         </tr>
     </table>
 
-    <div class="footer">Automatically generated from BeamCustom at {{ now()->format('Y-m-d H:i:s') }}. Missing data is
+    <div class="footer">{{ __('Automatically generated from BeamCustom at') }} {{ now()->format('Y-m-d H:i:s') }}. Missing data is
         shown as not recorded; no values were inferred.</div>
 
 

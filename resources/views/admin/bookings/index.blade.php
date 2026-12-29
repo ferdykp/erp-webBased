@@ -1,5 +1,5 @@
 @extends('admin.layout.app')
-@section('title', 'Order Management')
+@section('title', __('Order Management'))
 @section('content')
     {{-- Data Sources (Keep hidden) --}}
     <div id="bookingDataSource" class="hidden">
@@ -94,9 +94,9 @@
                     'contact' => $contact?->name ?? 'Not registered',
                     'email' => $booking->customer?->email,
                     'status' => $booking->status,
-                    'created' => $booking->created_at?->format('d M Y H:i'),
+                    'created' => $booking->created_at?->translatedFormat('d M Y H:i'),
                     'arrival' => $booking->arrival_time
-                        ? \Carbon\Carbon::parse($booking->arrival_time)->format('d M Y H:i')
+                        ? \Carbon\Carbon::parse($booking->arrival_time)->translatedFormat('d M Y H:i')
                         : null,
                     'quantity' => $booking->products->sum('quantity'),
                     'productCount' => $booking->products->count(),
@@ -155,67 +155,41 @@
         }
     }">
 
-        <header class="page-heading-card flex flex-wrap items-start justify-between gap-4">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-[.15em] text-slate-500">Operations / Workspace</p>
-                <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Order Management</h1>
-                <p class="mt-1 text-sm text-slate-500">Manage customer orders and operational progress in one workspace.</p>
-            </div>
+        <x-page-header eyebrow="{{ __('Operations') }}" title="{{ __('Order Management') }}" description="{{ __('Manage customer orders and operational progress in one workspace.') }}">
             @if (auth('admin')->user()->role === 'superadmin')
-                <a href="{{ route('admin.bookings.create') }}"
-                    class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-600 shadow-sm rounded-xl hover:bg-blue-700">
-                    <i class="fa-solid fa-plus"></i> New Order
-                </a>
+                <x-button :href="route('admin.bookings.create')" icon="fa-plus">{{ __('New Order') }}</x-button>
             @endif
-        </header>
+        </x-page-header>
 
-        <section class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Order status summary">
+        <section class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="{{ __('Order views') }}">
             @foreach ($tabs as $key => $label)
-                <a href="{{ route('admin.bookings', ['view' => $key, 'search' => $search ?: null]) }}"
+                <a href="{{ route('admin.bookings', ['view' => $key, 'search' => $search ?: null, 'from' => request('from') ?: null, 'to' => request('to') ?: null]) }}"
                     class="rounded-2xl border p-4 transition hover:border-blue-300 {{ $view === $key ? 'border-blue-300 bg-blue-50/60' : 'border-slate-200 bg-white' }}"
                     @if ($view === $key) aria-current="page" @endif>
-                    <p class="text-xs font-medium text-slate-500">{{ $label }}</p>
+                    <p class="text-xs font-medium text-slate-500">{{ __($label) }}</p>
                     <p class="mt-2 text-2xl font-bold tabular-nums text-slate-900">{{ $counts[$key] }}</p>
                 </a>
             @endforeach
         </section>
 
-        <section class="overflow-hidden bg-white border shadow-sm rounded-2xl border-slate-200">
-            <nav class="flex gap-1 px-4 pt-3 overflow-x-auto border-b border-slate-100" aria-label="Order filters">
-                @foreach ($tabs as $key => $label)
-                    <a href="{{ route('admin.bookings', ['view' => $key, 'search' => $search ?: null]) }}"
-                        class="whitespace-nowrap rounded-t-lg border-b-2 px-4 py-3 text-sm font-semibold transition {{ $view === $key ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-transparent bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900' }}"
-                        @if ($view === $key) aria-current="page" @endif>{{ $label }} <span
-                            class="ml-1 text-xs opacity-60">{{ $counts[$key] }}</span></a>
-                @endforeach
-            </nav>
+        <section class="bg-white border shadow-sm rounded-2xl border-slate-200">
             <div class="p-4 border-b border-slate-100">
-                <form method="GET" action="{{ route('admin.bookings') }}" class="flex flex-wrap gap-2">
-                    <input type="hidden" name="view" value="{{ $view }}">
-                    <label for="order-search" class="sr-only">Search orders</label>
-                    <div class="relative min-w-[200px] flex-1">
-                        <i
-                            class="absolute text-xs -translate-y-1/2 fa-solid fa-magnifying-glass left-4 top-1/2 text-slate-500"></i>
-                        <input id="order-search" name="search" type="search" value="{{ $search }}"
-                            placeholder="Search orders, customers or products"
-                            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 !pl-12 pr-4 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
-                    </div>
-                    <button type="submit"
-                        class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white">Search</button>
-                    @if ($search !== '')
-                        <a href="{{ route('admin.bookings', ['view' => $view]) }}"
-                            class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-600">Clear</a>
-                    @endif
-                </form>
+                <x-list-filters :action="route('admin.bookings')" :keep="['view']" search-id="order-search"
+                    placeholder="{{ __('Search orders, customers or products') }}" date-label="{{ __('Order date') }}" class="!border-0 !p-0 !shadow-none" />
             </div>
 
-            <div class="grid min-h-[540px] grid-cols-1 xl:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
-                <div class="min-w-0 border-r-0 border-slate-100 xl:border-r">
+            <div>
+                <div class="min-w-0">
                     <div class="flex items-center justify-between px-5 py-3 border-b border-slate-100">
-                        <h2 class="text-sm font-semibold text-slate-800">{{ $tabs[$view] }}</h2>
-                        <span class="text-xs text-slate-500">{{ $bookings->total() }} results</span>
+                        <h2 class="text-sm font-semibold text-slate-800">{{ __($tabs[$view]) }}</h2>
+                        <span class="text-xs text-slate-500">{{ $bookings->total() }} {{ __('results') }}</span>
                     </div>
-                    <div class="max-h-[780px] space-y-0 overflow-y-auto">
+                    <div data-list-scroll>
+                        <table class="app-data-table" data-list-table>
+                            <thead>
+                                <tr><th>{{ __('Order') }}</th><th>{{ __('Customer') }}</th><th>{{ __('Product') }}</th><th>{{ __('Date') }}</th><th>{{ __('Status') }}</th><th class="text-right">{{ __('Actions') }}</th></tr>
+                            </thead>
+                            <tbody>
                         @forelse($bookings as $booking)
                             @php
                                 $contact =
@@ -223,149 +197,97 @@
                                     $booking->customer?->contacts->first()?->name;
                                 $customer = $booking->customer?->company_name ?: ($contact ?: 'Customer');
                             @endphp
-                            <div class="m-3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 transition-colors hover:border-slate-300 hover:bg-slate-100/80"
-                                :class="selectedId === {{ $booking->id }} ? 'border-blue-200 bg-blue-50/80' : ''">
-                                <button type="button" @click="select({{ $booking->id }})"
-                                    class="w-full bg-transparent px-4 py-4 text-left focus-visible:outline-blue-600 sm:px-5"
-                                    aria-label="Preview order {{ $booking->booking_code }}">
-                                    <div class="flex flex-wrap items-start justify-between gap-3">
-                                        <div class="min-w-0 space-y-1">
-                                            <p class="text-sm font-bold text-slate-900">{{ $booking->booking_code }}</p>
-                                            <p class="text-sm font-medium truncate text-slate-700">{{ $customer }}</p>
-                                            <p class="text-xs truncate text-slate-500">Contact:
-                                                {{ $contact ?: 'Not registered' }}</p>
-                                            <p class="text-xs text-slate-500">
-                                                {{ $booking->products->first()?->product_name ?? 'No product' }} ·
-                                                {{ $booking->created_at->format('d M Y') }}</p>
-                                        </div>
-                                        <div class="flex flex-col items-end gap-1.5">
-
-                                            <x-status-badge :status="$booking->status" :received="$booking->arrival_time !== null ||
-                                                $booking->placementDetails->isNotEmpty()" />
-
-                                            @if (\App\Services\WorkflowState::handedOver($booking))
-                                                <span
-                                                    class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700"><i
-                                                        class="fa-solid fa-circle-check"></i> Goods Handed Over</span>
-                                            @elseif ($booking->arrival_time !== null || $booking->placementDetails->isNotEmpty())
-                                                <span
-                                                    class="inline-flex items-center gap-1.5
-                   text-xs font-medium text-emerald-700">
-
-                                                    <i class="fa-solid fa-check-circle"></i>
-                                                    Goods Received
-                                                </span>
-                                            @elseif ($booking->status === 'pending')
-                                                <span class="text-xs font-medium text-amber-600">
-                                                    Awaiting Goods
-                                                </span>
-                                            @endif
-
-                                        </div>
-
-                                    </div>
-                                </button>
-                                <div class="flex flex-wrap items-center gap-2 border-t border-slate-200/80 px-4 py-3 sm:px-5">
-                                    <a href="{{ route('admin.workspace.show', ['booking' => $booking->id]) }}"
-                                        class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 hover:bg-slate-200">Open
-                                        Workflow</a>
-
-                                    @php
-                                        $hasReceivingRecord =
-                                            $booking->arrival_time !== null || $booking->placementDetails->isNotEmpty();
-
-                                        $isReceivingAvailable = \App\Services\WorkflowState::canReceive($booking);
-                                    @endphp
-
-                                    @if ($canReceive)
-                                        @if ($isReceivingAvailable)
-                                            <a href="{{ route('admin.smart.receive', $booking->id) }}"
-                                                class="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700">
-
-                                                <i class="fa-solid fa-box-open"></i>
-                                                Receive Goods
-                                            </a>
+                            <tr class="cursor-pointer" :class="selectedId === {{ $booking->id }} ? '!bg-blue-50' : ''"
+                                @click="if (!$event.target.closest('a, button, form')) select({{ $booking->id }})">
+                                <td>
+                                    <button type="button" @click="select({{ $booking->id }})" data-compact
+                                        class="border-0 bg-transparent p-0 text-left font-bold text-slate-900 shadow-none hover:text-blue-700 hover:underline"
+                                        aria-label="Preview order {{ $booking->booking_code }}">{{ $booking->booking_code }}</button>
+                                </td>
+                                <td>
+                                    <p class="font-medium text-slate-800">{{ $customer }}</p>
+                                    <p class="text-xs text-slate-500">{{ $contact ?: 'No contact' }}</p>
+                                </td>
+                                <td>{{ $booking->products->first()?->product_name ?? 'No product' }}</td>
+                                <td class="whitespace-nowrap">{{ $booking->created_at->translatedFormat('d M Y') }}</td>
+                                <td>
+                                    <div class="flex flex-col items-start gap-1.5">
+                                        <x-status-badge :status="$booking->status" :received="$booking->arrival_time !== null || $booking->placementDetails->isNotEmpty()" />
+                                        @if (\App\Services\WorkflowState::handedOver($booking))
+                                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ __('Goods Handed Over') }}</span>
+                                        @elseif ($booking->arrival_time !== null || $booking->placementDetails->isNotEmpty())
+                                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700"><i class="fa-solid fa-check-circle" aria-hidden="true"></i> {{ __('Goods Received') }}</span>
                                         @endif
-                                    @endif
-
-                                    @if ($canManage && \App\Services\WorkflowState::canPlan($booking))
-                                        <a href="{{ route('admin.smart.batch-plan', $booking) }}"
-                                            class="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700"><i
-                                                class="fa-solid fa-gears"></i> Process</a>
-                                    @endif
-                                    @if (
-                                        $booking->status === 'completed' &&
-                                            !\App\Services\WorkflowState::handedOver($booking) &&
-                                            in_array(auth('admin')->user()->role, ['superadmin', 'manager', 'cargo_admin']))
-                                        <a href="{{ route('admin.dispatch.show', $booking) }}"
-                                            class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800">Goods
-                                            Handover</a>
-                                    @endif
-                                    {{-- @if ($booking->status === 'completed')
-                                        <a href="{{ route('admin.orders.report.pdf', $booking->id) }}" target="_blank"
-                                            rel="noopener"
-                                            class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">Download
-                                            Process Report (PDF)</a>
-                                    @endif --}}
-
-                                    @if ($booking->status === 'completed')
-                                        <button type="button" onclick="printReport({{ $booking->id }})"
-                                            class="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold border rounded-lg border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">
-
-                                            <i class="fa-solid fa-print"></i>
-                                            Print / Save PDF
-                                        </button>
-                                    @endif
-
-                                    @if ($booking->arrival_time && $canManage)
-                                        <a target="_blank" rel="noopener"
-                                            href="{{ route('admin.bookings.invoice', $booking->id) }}"
-                                            class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">Invoice</a>
-                                    @endif
-                                    @if ($canManage && \App\Services\WorkflowState::canEdit($booking))
-                                        <a href="{{ route('admin.bookings.edit', $booking->id) }}"
-                                            class="rounded-lg px-2 py-1.5 text-xs text-slate-500 hover:text-blue-600">Edit</a>
-                                    @endif
-                                    @if (auth('admin')->user()->role === 'superadmin' && \App\Services\WorkflowState::canArchive($booking))
-                                        <button type="button"
-                                            onclick="confirmDelete({{ $booking->id }}, @js($booking->booking_code), @js($booking->palletContents->map(fn($row) => ['unit' => $row->unit, 'quantity' => (int) $row->quantity, 'line' => $row->pallet?->line, 'slot' => $row->pallet?->slot_section])->values()->all()))"
-                                            class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">
-                                            <i class="mr-1 fa-solid fa-trash-can"></i> Move to Trash
-                                        </button>
-                                    @endif
-                                </div>
-                            </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @php
+                                        $role = auth('admin')->user()->role;
+                                        $canHandover = $booking->status === 'completed' && !\App\Services\WorkflowState::handedOver($booking) && in_array($role, ['superadmin', 'manager', 'cargo_admin']);
+                                        $primary = match (true) {
+                                            $canReceive && \App\Services\WorkflowState::canReceive($booking) => ['Receive Goods', 'fa-box-open', route('admin.smart.receive', $booking->id)],
+                                            $canManage && \App\Services\WorkflowState::canPlan($booking) => ['Process', 'fa-gears', route('admin.smart.batch-plan', $booking)],
+                                            $canHandover => ['Goods Handover', 'fa-truck-ramp-box', route('admin.dispatch.show', $booking)],
+                                            default => ['Open Workflow', 'fa-arrow-up-right-from-square', route('admin.workspace.show', ['booking' => $booking->id])],
+                                        };
+                                    @endphp
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="{{ $primary[2] }}"
+                                            class="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-xs font-semibold {{ $primary[0] === 'Open Workflow' ? 'border border-slate-200 text-slate-700 hover:bg-slate-100' : 'bg-blue-600 text-white hover:bg-blue-700' }}">
+                                            <i class="fa-solid {{ $primary[1] }}" aria-hidden="true"></i> {{ $primary[0] }}
+                                        </a>
+                                        <x-row-menu label="More actions for {{ $booking->booking_code }}">
+                                                <button type="button" role="menuitem" class="row-menu-item" @click="select({{ $booking->id }})"><i class="fa-solid fa-eye" aria-hidden="true"></i> {{ __('Quick view') }}</button>
+                                                @if ($primary[0] !== 'Open Workflow')
+                                                    <a role="menuitem" class="row-menu-item" href="{{ route('admin.workspace.show', ['booking' => $booking->id]) }}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ __('Open Workflow') }}</a>
+                                                @endif
+                                                @if ($canHandover && $primary[0] !== 'Goods Handover')
+                                                    <a role="menuitem" class="row-menu-item" href="{{ route('admin.dispatch.show', $booking) }}"><i class="fa-solid fa-truck-ramp-box" aria-hidden="true"></i> {{ __('Goods Handover') }}</a>
+                                                @endif
+                                                @if ($booking->status === 'completed')
+                                                    <button type="button" role="menuitem" class="row-menu-item" onclick="printReport({{ $booking->id }})"><i class="fa-solid fa-print" aria-hidden="true"></i> {{ __('Print / Save PDF') }}</button>
+                                                @endif
+                                                @if ($booking->arrival_time && $canManage)
+                                                    <a role="menuitem" class="row-menu-item" target="_blank" rel="noopener" href="{{ route('admin.bookings.invoice', $booking->id) }}"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> {{ __('Invoice') }}</a>
+                                                @endif
+                                                @if ($canManage && \App\Services\WorkflowState::canEdit($booking))
+                                                    <a role="menuitem" class="row-menu-item" href="{{ route('admin.bookings.edit', $booking->id) }}"><i class="fa-solid fa-pen" aria-hidden="true"></i> {{ __('Edit') }}</a>
+                                                @endif
+                                                @if ($role === 'superadmin' && \App\Services\WorkflowState::canArchive($booking))
+                                                    <div class="row-menu-divider"></div>
+                                                    <button type="button" role="menuitem" class="row-menu-item is-danger"
+                                                        onclick="confirmDelete({{ $booking->id }}, @js($booking->booking_code), @js($booking->palletContents->map(fn($row) => ['unit' => $row->unit, 'quantity' => (int) $row->quantity, 'line' => $row->pallet?->line, 'slot' => $row->pallet?->slot_section])->values()->all()))">
+                                                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i> {{ __('Move to Trash') }}
+                                                    </button>
+                                                @endif
+                                        </x-row-menu>
+                                    </div>
+                                </td>
+                            </tr>
                         @empty
-                            <div class="px-6 py-16 text-center"><i
-                                    class="text-2xl fa-solid fa-box-open text-slate-300"></i>
-                                <h3 class="mt-3 font-semibold text-slate-800">No orders found</h3>
-                                <p class="mt-1 text-sm text-slate-500">Try a different search or filter.</p>
-                            </div>
+                            <tr><td colspan="6" class="py-16 text-center">
+                                <i class="text-2xl fa-solid fa-box-open text-slate-300" aria-hidden="true"></i>
+                                <h3 class="mt-3 font-semibold text-slate-800">{{ __('No orders found') }}</h3>
+                                <p class="mt-1 text-sm text-slate-500">{{ __('Try a different search or filter.') }}</p>
+                            </td></tr>
                         @endforelse
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="px-5 py-4 border-t border-slate-100">{{ $bookings->links() }}</div>
+                    @if ($bookings->hasPages())
+                        <div class="px-5 py-4 border-t border-slate-100">{{ $bookings->links() }}</div>
+                    @endif
                 </div>
 
 
-                <aside class="self-start min-w-0 bg-white xl:sticky xl:top-4" aria-label="Order Details">
-
-                    {{-- Empty state --}}
-                    <div x-cloak x-show="!selected"
-                        class="flex min-h-[480px] flex-col items-center justify-center px-6 text-center">
-
-                        <div class="flex items-center justify-center h-14 w-14 rounded-2xl bg-slate-100">
-                            <i class="text-xl fa-solid fa-file-lines text-slate-500"></i>
-                        </div>
-
-                        <h3 class="mt-5 text-base font-semibold text-slate-900">
-                            Select an order
-                        </h3>
-
-                        <p class="max-w-xs mt-2 text-sm leading-6 text-slate-500">
-                            Choose an order to view its specifications, production progress,
-                            and operational details.
-                        </p>
-                    </div>
+                <div x-cloak x-show="selected" x-transition.opacity @click="selectedId = null"
+                    class="fixed inset-0 z-[70] bg-slate-950/40 backdrop-blur-[1px]"></div>
+                <aside x-cloak x-show="selected" role="dialog" aria-modal="true" aria-label="{{ __('Order details') }}"
+                    x-transition:enter="transition ease-out duration-200" x-transition:enter-start="translate-x-full"
+                    x-transition:leave="transition ease-in duration-150" x-transition:leave-end="translate-x-full"
+                    x-effect="selected && $nextTick(() => $refs.closeDetails?.focus())"
+                    @keydown.escape.window="selectedId = null"
+                    class="fixed inset-y-0 right-0 z-[80] flex w-full max-w-[520px] flex-col overflow-y-auto bg-white shadow-2xl">
 
                     {{-- Selected order --}}
                     <div x-cloak x-show="selected">
@@ -375,8 +297,8 @@
 
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
-                                    <p class="text-xs font-semibold uppercase tracking-widest text-slate-500">
-                                        Order Details
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                        {{ __('Order Details') }}
                                     </p>
 
                                     <h2 class="mt-1 text-xl font-bold tracking-tight break-all text-slate-900"
@@ -387,9 +309,9 @@
                                     </p>
                                 </div>
 
-                                <button type="button" @click="selectedId = null"
+                                <button type="button" @click="selectedId = null" x-ref="closeDetails"
                                     class="flex items-center justify-center border rounded-lg h-9 w-9 shrink-0 border-slate-200 text-slate-500 hover:bg-slate-50"
-                                    aria-label="Close order details">
+                                    aria-label="{{ __('Close order details') }}">
 
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
@@ -403,21 +325,21 @@
 
                                 <span x-show="selected?.handedOver"
                                     class="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-                                    Goods Handed Over
+                                    {{ __('Goods Handed Over') }}
                                 </span>
                             </div>
 
                             {{-- Summary --}}
                             <div class="grid grid-cols-2 gap-3 mt-5">
                                 <div class="p-3 border rounded-xl border-slate-200">
-                                    <p class="text-xs text-slate-500">Total Quantity</p>
+                                    <p class="text-xs text-slate-500">{{ __('Total Quantity') }}</p>
                                     <p class="mt-1 text-xl font-bold tabular-nums text-slate-900"
                                         x-text="number(selected?.quantity, 0)">
                                     </p>
                                 </div>
 
                                 <div class="p-3 border rounded-xl border-slate-200">
-                                    <p class="text-xs text-slate-500">Production Batches</p>
+                                    <p class="text-xs text-slate-500">{{ __('Production Batches') }}</p>
 
                                     <p class="mt-1 text-xl font-bold tabular-nums text-slate-900">
                                         <span x-text="selected?.finishedCount"></span>
@@ -430,7 +352,7 @@
 
                         {{-- Tabs --}}
                         <div class="px-4 border-b border-slate-100">
-                            <nav class="flex gap-1 overflow-x-auto" aria-label="Order detail sections">
+                            <nav class="flex gap-1 overflow-x-auto" aria-label="{{ __('Order detail sections') }}">
 
                                 <template
                                     x-for="tab in [
@@ -459,25 +381,25 @@
 
                                 <section class="space-y-3">
                                     <h3 class="text-sm font-bold text-slate-900">
-                                        Customer Information
+                                        {{ __('Customer Information') }}
                                     </h3>
 
                                     <div class="p-4 border rounded-xl border-slate-200">
                                         <dl class="space-y-4 text-sm">
                                             <div>
-                                                <dt class="text-xs text-slate-500">Company</dt>
+                                                <dt class="text-xs text-slate-500">{{ __('Company') }}</dt>
                                                 <dd class="mt-1 font-semibold text-slate-800" x-text="selected?.customer">
                                                 </dd>
                                             </div>
 
                                             <div>
-                                                <dt class="text-xs text-slate-500">Contact Person</dt>
+                                                <dt class="text-xs text-slate-500">{{ __('Contact Person') }}</dt>
                                                 <dd class="mt-1 text-slate-700" x-text="selected?.contact">
                                                 </dd>
                                             </div>
 
                                             <div>
-                                                <dt class="text-xs text-slate-500">Email</dt>
+                                                <dt class="text-xs text-slate-500">{{ __('Email') }}</dt>
                                                 <dd class="mt-1 break-all text-slate-700"
                                                     x-text="display(selected?.email)">
                                                 </dd>
@@ -488,27 +410,27 @@
 
                                 <section class="space-y-3">
                                     <h3 class="text-sm font-bold text-slate-900">
-                                        Order Information
+                                        {{ __('Order Information') }}
                                     </h3>
 
                                     <div class="p-4 border rounded-xl border-slate-200">
                                         <dl class="space-y-4 text-sm">
                                             <div class="flex justify-between gap-3">
-                                                <dt class="text-slate-500">Booking Date</dt>
+                                                <dt class="text-slate-500">{{ __('Booking Date') }}</dt>
                                                 <dd class="font-medium text-right text-slate-800"
                                                     x-text="display(selected?.created)">
                                                 </dd>
                                             </div>
 
                                             <div class="flex justify-between gap-3">
-                                                <dt class="text-slate-500">Check-in</dt>
+                                                <dt class="text-slate-500">{{ __('Check-in') }}</dt>
                                                 <dd class="font-medium text-right text-slate-800"
                                                     x-text="display(selected?.arrival, ' ')">
                                                 </dd>
                                             </div>
 
                                             <div class="flex justify-between gap-3">
-                                                <dt class="text-slate-500">Products</dt>
+                                                <dt class="text-slate-500">{{ __('Products') }}</dt>
                                                 <dd class="font-medium text-slate-800" x-text="selected?.productCount">
                                                 </dd>
                                             </div>
@@ -518,7 +440,7 @@
 
                                 <section class="space-y-3">
                                     <h3 class="text-sm font-bold text-slate-900">
-                                        Workflow Progress
+                                        {{ __('Workflow Progress') }}
                                     </h3>
 
                                     <div class="p-4 border rounded-xl border-slate-200">
@@ -535,7 +457,7 @@
 
                                                 <div>
                                                     <p class="text-sm font-semibold text-slate-800">
-                                                        Goods Receiving
+                                                        {{ __('Goods Receiving') }}
                                                     </p>
 
                                                     <p class="mt-0.5 text-xs text-slate-500"
@@ -557,14 +479,14 @@
 
                                                 <div>
                                                     <p class="text-sm font-semibold text-slate-800">
-                                                        Production
+                                                        {{ __('Production') }}
                                                     </p>
 
                                                     <p class="mt-0.5 text-xs text-slate-500">
                                                         <span x-text="selected?.finishedCount"></span>
-                                                        of
+                                                        {{ __('of') }}
                                                         <span x-text="selected?.batchCount"></span>
-                                                        batches finished
+                                                        {{ __('batches finished') }}
                                                     </p>
                                                 </div>
                                             </div>
@@ -580,7 +502,7 @@
 
                                                 <div>
                                                     <p class="text-sm font-semibold text-slate-800">
-                                                        Goods Handover
+                                                        {{ __('Goods Handover') }}
                                                     </p>
 
                                                     <p class="mt-0.5 text-xs text-slate-500"
@@ -601,7 +523,7 @@
 
                                 <div class="flex items-center justify-between">
                                     <h3 class="text-sm font-bold text-slate-900">
-                                        Product Specifications
+                                        {{ __('Product Specifications') }}
                                     </h3>
 
                                     <span class="text-xs text-slate-500" x-text="selected?.productCount + ' products'">
@@ -628,7 +550,7 @@
 
                                             <div class="grid grid-cols-2 gap-3">
                                                 <div>
-                                                    <p class="text-xs text-slate-500">Quantity</p>
+                                                    <p class="text-xs text-slate-500">{{ __('Quantity') }}</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900">
                                                         <span x-text="number(product.quantity, 0)"></span>
                                                         <span x-text="product.unit || ''"></span>
@@ -636,21 +558,21 @@
                                                 </div>
 
                                                 <div>
-                                                    <p class="text-xs text-slate-500">Temperature</p>
+                                                    <p class="text-xs text-slate-500">{{ __('Temperature') }}</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900"
                                                         x-text="display(product.temperature)">
                                                     </p>
                                                 </div>
 
                                                 <div>
-                                                    <p class="text-xs text-slate-500">Minimum Dose</p>
+                                                    <p class="text-xs text-slate-500">{{ __('Minimum Dose') }}</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900"
                                                         x-text="product.dmin == null ? '—' : number(product.dmin, 4) + ' kGy'">
                                                     </p>
                                                 </div>
 
                                                 <div>
-                                                    <p class="text-xs text-slate-500">Maximum Dose</p>
+                                                    <p class="text-xs text-slate-500">{{ __('Maximum Dose') }}</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900"
                                                         x-text="product.dmax == null ? '—' : number(product.dmax, 4) + ' kGy'">
                                                     </p>
@@ -658,7 +580,7 @@
                                             </div>
 
                                             <div class="pt-3 border-t border-slate-100">
-                                                <p class="text-xs text-slate-500">Dimensions</p>
+                                                <p class="text-xs text-slate-500">{{ __('Dimensions') }}</p>
                                                 <p class="mt-1 text-sm font-medium text-slate-800"
                                                     x-text="product.dimension ? product.dimension + ' cm' : '—'">
                                                 </p>
@@ -666,19 +588,19 @@
 
                                             <div class="pt-3 border-t border-slate-100">
                                                 <h5 class="mb-3 text-xs font-semibold text-slate-700">
-                                                    Volume
+                                                    {{ __('Volume') }}
                                                 </h5>
 
                                                 <div class="grid grid-cols-2 gap-3">
                                                     <div>
-                                                        <p class="text-xs text-slate-500">Per Piece</p>
+                                                        <p class="text-xs text-slate-500">{{ __('Per Piece') }}</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="product.volumePcs == null ? '—' : number(product.volumePcs, 4) + ' cm³'">
                                                         </p>
                                                     </div>
 
                                                     <div>
-                                                        <p class="text-xs text-slate-500">Total</p>
+                                                        <p class="text-xs text-slate-500">{{ __('Total') }}</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="product.volumeTotal == null ? '—' : number(product.volumeTotal, 4) + ' cm³'">
                                                         </p>
@@ -688,24 +610,24 @@
 
                                             <div class="pt-3 border-t border-slate-100">
                                                 <h5 class="mb-3 text-xs font-semibold text-slate-700">
-                                                    Weight
+                                                    {{ __('Weight') }}
                                                 </h5>
 
                                                 <div class="grid grid-cols-2 gap-4">
                                                     <div class="space-y-3">
                                                         <p class="text-xs font-semibold text-slate-600">
-                                                            Net Weight
+                                                            {{ __('Net Weight') }}
                                                         </p>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-500">Per Piece</p>
+                                                            <p class="text-xs text-slate-500">{{ __('Per Piece') }}</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.netPcs == null ? '—' : number(product.netPcs, 4) + ' kg'">
                                                             </p>
                                                         </div>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-500">Total</p>
+                                                            <p class="text-xs text-slate-500">{{ __('Total') }}</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.netTotal == null ? '—' : number(product.netTotal, 4) + ' kg'">
                                                             </p>
@@ -714,18 +636,18 @@
 
                                                     <div class="space-y-3">
                                                         <p class="text-xs font-semibold text-slate-600">
-                                                            Gross Weight
+                                                            {{ __('Gross Weight') }}
                                                         </p>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-500">Per Piece</p>
+                                                            <p class="text-xs text-slate-500">{{ __('Per Piece') }}</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.grossPcs == null ? '—' : number(product.grossPcs, 4) + ' kg'">
                                                             </p>
                                                         </div>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-500">Total</p>
+                                                            <p class="text-xs text-slate-500">{{ __('Total') }}</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.grossTotal == null ? '—' : number(product.grossTotal, 4) + ' kg'">
                                                             </p>
@@ -736,19 +658,19 @@
 
                                             <div class="pt-3 border-t border-slate-100">
                                                 <h5 class="mb-3 text-xs font-semibold text-slate-700">
-                                                    Density
+                                                    {{ __('Density') }}
                                                 </h5>
 
                                                 <div class="grid grid-cols-2 gap-3">
                                                     <div>
-                                                        <p class="text-xs text-slate-500">Net</p>
+                                                        <p class="text-xs text-slate-500">{{ __('Net') }}</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="number(product.densityNet, 6)">
                                                         </p>
                                                     </div>
 
                                                     <div>
-                                                        <p class="text-xs text-slate-500">Gross</p>
+                                                        <p class="text-xs text-slate-500">{{ __('Gross') }}</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="number(product.densityGross, 6)">
                                                         </p>
@@ -762,7 +684,7 @@
 
                                 <p x-show="!selected?.products?.length"
                                     class="p-6 text-sm text-center border border-dashed rounded-xl border-slate-200 text-slate-500">
-                                    No product specifications available.
+                                    {{ __('No product specifications available.') }}
                                 </p>
                             </div>
 
@@ -771,7 +693,7 @@
 
                                 <div class="flex items-center justify-between">
                                     <h3 class="text-sm font-bold text-slate-900">
-                                        Production Batches
+                                        {{ __('Production Batches') }}
                                     </h3>
 
                                     <span class="text-xs text-slate-500" x-text="selected?.batchCount + ' batches'">
@@ -793,33 +715,33 @@
 
                                         <div class="grid grid-cols-2 gap-4 mt-4">
                                             <div>
-                                                <p class="text-xs text-slate-500">Quantity</p>
+                                                <p class="text-xs text-slate-500">{{ __('Quantity') }}</p>
                                                 <p class="mt-1 text-sm font-semibold" x-text="number(batch.quantity, 0)">
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p class="text-xs text-slate-500">Frequency</p>
+                                                <p class="text-xs text-slate-500">{{ __('Frequency') }}</p>
                                                 <p class="mt-1 text-sm font-semibold"
                                                     x-text="batch.frequency == null ? '—' : number(batch.frequency, 4) + ' Hz'">
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p class="text-xs text-slate-500">Beam Speed</p>
+                                                <p class="text-xs text-slate-500">{{ __('Beam Speed') }}</p>
                                                 <p class="mt-1 text-sm font-semibold"
                                                     x-text="batch.beamSpeed == null ? '—' : number(batch.beamSpeed, 4) + ' m/s'">
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p class="text-xs text-slate-500">Scan Gear</p>
+                                                <p class="text-xs text-slate-500">{{ __('Scan Gear') }}</p>
                                                 <p class="mt-1 text-sm font-semibold" x-text="number(batch.scanGear, 4)">
                                                 </p>
                                             </div>
 
                                             <div class="col-span-2">
-                                                <p class="text-xs text-slate-500">Loading Mode</p>
+                                                <p class="text-xs text-slate-500">{{ __('Loading Mode') }}</p>
                                                 <p class="mt-1 text-sm font-semibold" x-text="display(batch.loadingMode)">
                                                 </p>
                                             </div>
@@ -829,7 +751,7 @@
 
                                 <p x-show="!selected?.batches?.length"
                                     class="p-6 text-sm text-center border border-dashed rounded-xl border-slate-200 text-slate-500">
-                                    No production batches have been planned.
+                                    {{ __('No production batches have been planned.') }}
                                 </p>
                             </div>
 
@@ -840,7 +762,7 @@
                             <a :href="selected?.workspace"
                                 class="flex items-center justify-center w-full gap-2 px-4 py-3 text-sm font-semibold text-white transition bg-blue-600 rounded-xl hover:bg-blue-700">
 
-                                Open Order Workspace
+                                {{ __('Open Order Workspace') }}
                                 <i class="text-xs fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
@@ -853,17 +775,17 @@
     </div>
 
     {{-- DELETE MODAL --}}
-    <div data-ui-modal role="dialog" aria-modal="true" aria-label="Confirm Deletion" tabindex="-1" id="deleteModal"
+    <div data-ui-modal role="dialog" aria-modal="true" aria-label="{{ __('Confirm Deletion') }}" tabindex="-1" id="deleteModal"
         class="fixed inset-0 z-[9999] flex items-center justify-center hidden px-4">
         <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
         <div
-            class="relative w-full max-w-sm p-8 transition-all scale-95 opacity-0 bg-white shadow-2xl rounded-[2.5rem] modal-card">
+            class="relative w-full max-w-sm p-8 transition-all scale-95 opacity-0 bg-white shadow-2xl rounded-2xl modal-card">
             <div class="flex flex-col items-center text-center">
                 <div class="flex items-center justify-center w-16 h-16 mb-6 rounded-2xl bg-rose-50 text-rose-500">
                     <i class="text-2xl fa-solid fa-triangle-exclamation"></i>
                 </div>
-                <h3 class="mb-2 text-xl font-black text-slate-800">Move Order to Trash?</h3>
-                <p class="mb-3 text-xs font-medium leading-relaxed text-slate-600">Order <span id="deleteBookingCode" class="font-bold text-slate-800"></span> and its history will move to Trash.</p>
+                <h3 class="mb-2 text-xl font-bold text-slate-800">{{ __('Move Order to Trash?') }}</h3>
+                <p class="mb-3 text-xs font-medium leading-relaxed text-slate-600">{{ __('Order') }} <span id="deleteBookingCode" class="font-bold text-slate-800"></span> {{ __('and its history will move to Trash.') }}</p>
                 <div class="mb-8 w-full rounded-xl border border-amber-200 bg-amber-50 p-3 text-left text-xs leading-relaxed text-amber-900">
                     <p id="deleteWarehouseImpact" class="font-semibold"></p>
                     <p class="mt-2">Physical goods are not moved. This order's stock will be removed from warehouse records and slot counts recalculated; other orders' stock is kept. If the order is restored, its stock will be returned to its original location where possible.</p>
@@ -873,11 +795,10 @@
                         @csrf
                         @method('DELETE')
                         <button type="submit"
-                            class="w-full py-4 text-xs font-black tracking-widest text-white uppercase shadow-lg bg-rose-600 rounded-2xl active:scale-95 shadow-rose-100">Yes,
-                            Move to Trash</button>
+                            class="w-full py-4 text-xs font-bold tracking-wide text-white uppercase shadow-lg bg-rose-600 rounded-2xl active:scale-95 shadow-rose-100">{{ __('Yes, Move to Trash') }}</button>
                     </form>
                     <button type="button" data-modal-dismiss onclick="closeDeleteModal()"
-                        class="w-full py-4 text-xs font-black tracking-widest uppercase text-slate-500 bg-slate-50 rounded-2xl active:scale-95">Cancel</button>
+                        class="w-full py-4 text-xs font-bold tracking-wide uppercase text-slate-500 bg-slate-50 rounded-2xl active:scale-95">{{ __('Cancel') }}</button>
                 </div>
             </div>
         </div>
@@ -897,15 +818,15 @@
             const totals = {};
             const locations = new Set();
             (stockRows || []).forEach(row => {
-                const unit = row.unit || 'unknown unit';
+                const unit = row.unit || @js(__('unknown unit'));
                 totals[unit] = (totals[unit] || 0) + Number(row.quantity || 0);
                 if (row.line && row.slot) locations.add(`L${row.line}-S${row.slot}`);
             });
             const quantityText = Object.keys(totals).length
                 ? Object.entries(totals).map(([unit, quantity]) => `${quantity} ${unit}`).join(', ')
-                : 'No active stock recorded';
-            const locationText = locations.size ? ` Location: ${Array.from(locations).join(', ')}.` : '';
-            document.getElementById('deleteWarehouseImpact').textContent = `Warehouse impact: ${quantityText} will be removed from active inventory.${locationText}`;
+                : @js(__('No active stock recorded'));
+            const locationText = locations.size ? ' ' + @js(__('Location: :list.')).replace(':list', Array.from(locations).join(', ')) : '';
+            document.getElementById('deleteWarehouseImpact').textContent = @js(__('Warehouse impact: :items will be removed from active inventory.')).replace(':items', quantityText) + locationText;
             document.getElementById('deleteForm').action = @json(route('admin.bookings.destroy', ['id' => '__ID__'])).replace('__ID__',
                 encodeURIComponent(id));
             document.getElementById('deleteBookingCode').innerText = code;

@@ -25,7 +25,7 @@ class EnsureCustomerAccount
 
             return redirect()
                 ->route('customer.login')
-                ->withErrors(['email' => 'Sign in with a customer account to continue.']);
+                ->withErrors(['email' => __('Sign in with a customer account to continue.')]);
         }
 
         return $next($request);

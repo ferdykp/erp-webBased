@@ -1,42 +1,29 @@
 @extends('admin.layout.app')
 
-@section('title', 'Customer Monitoring')
+@section('title', __('Order Analytics'))
 
 @section('content')
     <div class="w-full pb-10 space-y-6 md:space-y-8" x-data="{ openModal: false, selectedCustomer: {} }">
 
-        {{-- HEADER SECTION --}}
-        <div class="page-heading-card flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div>
-                <h2 class="text-2xl font-black tracking-tight text-center md:text-3xl text-slate-800 lg:text-left">Customer
-                    Monitoring</h2>
-                <p class="text-xs font-medium text-center md:text-sm text-slate-500 lg:text-left">Nuctech ERP - Business
-                    Management System</p>
-            </div>
+        <x-page-header eyebrow="{{ __('Management') }}" title="{{ __('Order Analytics') }}" description="{{ __('Order history and volume per customer.') }}" />
 
-            <form action="{{ route('admin.business.index') }}" method="GET" class="relative w-full group lg:w-auto">
-                <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search company or PIC..."
-                    class="w-full rounded-2xl border border-slate-200 bg-white py-3.5 !pl-14 pr-4 text-sm shadow-sm outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 lg:w-80">
-                <i
-                    class="absolute transition-colors -translate-y-1/2 fa-solid fa-magnifying-glass left-5 top-1/2 text-slate-500 group-focus-within:text-indigo-500"></i>
-            </form>
-        </div>
+        <x-list-filters placeholder="{{ __('Search company, PIC, email or phone') }}" date-label="{{ __('Registered') }}"
+            :statuses="['active' => 'Active', 'inactive' => 'Inactive']" />
 
-        {{-- TABLE CARD --}}
-        <div class="bg-white border border-slate-100 rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-sm">
-            <div class="overflow-x-auto overflow-y-hidden">
-                <table class="app-data-table w-full text-left border-collapse min-w-[700px]">
+        <div data-list-shell>
+            <div data-list-scroll>
+                <table class="app-data-table" data-list-table>
                     <thead
-                        class="bg-slate-50/50 text-xs font-black uppercase text-slate-500 tracking-widest border-b border-slate-50">
+                        class="bg-slate-50/50 text-xs font-bold uppercase text-slate-500 tracking-wide border-b border-slate-50">
                         <tr>
-                            <th class="px-6 py-5 md:px-8">Company Info</th>
-                            <th class="px-6 py-5">PIC Detail</th>
-                            <th class="px-6 py-5 text-center">Status</th>
-                            <th class="px-6 py-5 text-right md:px-8">Action</th>
+                            <th class="px-6 py-5 md:px-8">{{ __('Company Info') }}</th>
+                            <th class="px-6 py-5">{{ __('PIC Detail') }}</th>
+                            <th class="px-6 py-5 text-center">{{ __('Status') }}</th>
+                            <th class="px-6 py-5 text-right md:px-8">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-50">
-                        @foreach ($customers as $customer)
+                        @forelse ($customers as $customer)
                             <tr class="transition-colors hover:bg-slate-50/80 group">
                                 <td class="px-6 py-5 md:px-8">
                                     <div class="flex flex-col">
@@ -56,23 +43,25 @@
                                 </td>
                                 <td class="px-6 py-5 text-center">
                                     <span
-                                        class="{{ $customer->status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600' }} px-3 py-1 rounded-lg text-xs font-black uppercase tracking-tight">
+                                        class="{{ $customer->status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600' }} px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-tight">
                                         {{ $customer->status ?? 'pending' }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-5 text-right md:px-8">
                                     <button @click="openModal = true; selectedCustomer = {{ json_encode($customer) }}"
-                                        class="px-4 py-2 text-xs font-black uppercase tracking-widest transition-all bg-white border shadow-sm border-slate-200 hover:border-indigo-500 hover:text-indigo-600 rounded-xl active:scale-95">
-                                        Detail
+                                        class="px-4 py-2 text-xs font-bold uppercase tracking-wide transition-all bg-white border shadow-sm border-slate-200 hover:border-blue-500 hover:text-blue-600 rounded-xl active:scale-95">
+                                        {{ __('Detail') }}
                                     </button>
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr><td colspan="4" class="py-16 text-center text-slate-500">{{ __('No customers match these filters.') }}</td></tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
 
-            <div class="p-6 border-t border-slate-50 bg-slate-50/30">
+            <div data-list-footer>
                 {{ $customers->links() }}
             </div>
         </div>
@@ -87,25 +76,25 @@
                 x-transition:enter="transition ease-out duration-200 transform"
                 x-transition:enter-start="translate-y-full sm:translate-y-0 sm:scale-95"
                 x-transition:enter-end="translate-y-0 sm:scale-100"
-                class="bg-slate-50 w-full max-w-5xl h-[90vh] sm:h-auto max-h-[95vh] overflow-y-auto rounded-t-[2.5rem] sm:rounded-[3rem] shadow-2xl border-t sm:border border-white">
+                class="bg-slate-50 w-full max-w-5xl h-[90vh] sm:h-auto max-h-[95vh] overflow-y-auto rounded-t-[2.5rem] sm:rounded-2xl shadow-2xl border-t sm:border border-white">
 
                 {{-- MODAL HEADER --}}
                 <div
                     class="sticky top-0 z-20 flex items-center justify-between p-6 border-b md:p-8 bg-white/80 backdrop-blur-md border-slate-100">
                     <div class="flex items-center gap-3 text-left md:gap-4">
                         <div
-                            class="flex items-center justify-center w-10 h-10 text-white bg-indigo-500 shadow-lg md:w-12 md:h-12 rounded-2xl">
+                            class="flex items-center justify-center w-10 h-10 text-white bg-blue-500 shadow-lg md:w-12 md:h-12 rounded-2xl">
                             <i class="text-lg md:text-xl fa-building fa-solid"></i>
                         </div>
                         <div>
-                            <h3 class="text-lg font-black leading-tight md:text-xl text-slate-800"
+                            <h3 class="text-lg font-bold leading-tight md:text-xl text-slate-800"
                                 x-text="selectedCustomer.company_name"></h3>
-                            <p class="text-xs md:text-xs font-bold text-slate-500 uppercase tracking-widest"
+                            <p class="text-xs md:text-xs font-bold text-slate-500 uppercase tracking-wide"
                                 x-text="'ID: #' + selectedCustomer.id"></p>
                         </div>
                     </div>
                     <button @click="openModal = false"
-                        class="flex items-center justify-center w-10 h-10 transition-all rounded-full hover:bg-rose-50 hover:text-rose-500 text-slate-300" aria-label="Close">
+                        class="flex items-center justify-center w-10 h-10 transition-all rounded-full hover:bg-rose-50 hover:text-rose-500 text-slate-300" aria-label="{{ __('Close') }}">
                         <i class="text-xl fa-solid fa-circle-xmark"></i>
                     </button>
                 </div>
@@ -114,40 +103,37 @@
                 <div class="p-6 space-y-6 md:p-8 md:space-y-8">
                     <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                         <div
-                            class="lg:col-span-2 bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6">
+                            class="lg:col-span-2 bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6">
                             <h4
-                                class="text-xs font-black text-indigo-500 uppercase tracking-widest flex items-center gap-2">
-                                <span class="w-2 h-2 bg-indigo-500 rounded-full"></span> Company Profile
+                                class="text-xs font-bold text-blue-500 uppercase tracking-wide flex items-center gap-2">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full"></span> {{ __('Company Profile') }}
                             </h4>
                             <div class="grid grid-cols-1 gap-6 text-left sm:grid-cols-2">
                                 <div class="space-y-1">
                                     <label
-                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">PIC
-                                        Name</label>
+                                        class="text-xs text-slate-500 font-bold uppercase block tracking-tighter">{{ __('PIC Name') }}</label>
                                     <p class="text-sm font-bold text-slate-700"
                                         x-text="selectedCustomer.contacts?.[0]?.name || '-'"></p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Email
-                                        Address</label>
+                                        class="text-xs text-slate-500 font-bold uppercase block tracking-tighter">{{ __('Email Address') }}</label>
                                     <p class="text-sm font-bold break-all text-slate-700" x-text="selectedCustomer.email">
                                     </p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Phone
-                                        Number</label>
+                                        class="text-xs text-slate-500 font-bold uppercase block tracking-tighter">{{ __('Phone Number') }}</label>
                                     <p class="text-sm font-bold text-slate-700"
                                         x-text="selectedCustomer.contacts?.[0]?.phone || '-'"></p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Status</label>
+                                        class="text-xs text-slate-500 font-bold uppercase block tracking-tighter">{{ __('Status') }}</label>
                                     <span
                                         :class="selectedCustomer.profile_completed ? 'text-emerald-600 bg-emerald-50' :
                                             'text-amber-600 bg-amber-50'"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black uppercase">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold uppercase">
                                         <i :class="selectedCustomer.profile_completed ? 'fa-circle-check' : 'fa-circle-exclamation'"
                                             class="fa-solid"></i>
                                         <span
@@ -158,10 +144,10 @@
                         </div>
 
                         <div
-                            class="bg-indigo-600 p-6 md:p-8 rounded-[2rem] shadow-xl shadow-indigo-100 text-white relative overflow-hidden flex flex-col justify-between min-h-[160px]">
+                            class="bg-blue-600 p-6 md:p-8 rounded-2xl shadow-xl shadow-blue-100 text-white relative overflow-hidden flex flex-col justify-between min-h-[160px]">
                             <div class="relative z-10">
-                                <h4 class="text-xs font-black text-indigo-200 uppercase tracking-[0.2em] mb-4">
-                                    Registered Office</h4>
+                                <h4 class="text-xs font-bold text-blue-200 uppercase tracking-wide mb-4">
+                                    {{ __('Registered Office') }}</h4>
                                 <p class="text-sm italic font-medium leading-relaxed"
                                     x-text="selectedCustomer.address || 'No address provided yet.'"></p>
                             </div>
@@ -171,20 +157,20 @@
                     </section>
 
                     {{-- PRODUCT TABLE INSIDE MODAL --}}
-                    <section class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm">
+                    <section class="bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm">
                         <h4
-                            class="text-xs font-black text-emerald-500 uppercase tracking-widest mb-6 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Product History
+                            class="text-xs font-bold text-emerald-500 uppercase tracking-wide mb-6 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> {{ __('Product History') }}
                         </h4>
 
                         <div class="-mx-6 overflow-x-auto md:mx-0">
                             <table class="app-data-table w-full text-sm text-left min-w-[600px]">
-                                <thead class="text-xs font-black uppercase text-slate-500 border-b border-slate-50">
+                                <thead class="text-xs font-bold uppercase text-slate-500 border-b border-slate-50">
                                     <tr>
-                                        <th class="px-6 py-4">Product Info</th>
-                                        <th class="px-4 py-4 text-center">Qty</th>
-                                        <th class="px-4 py-4 text-center">Status</th>
-                                        <th class="px-6 py-4 text-right">Dosage Request</th>
+                                        <th class="px-6 py-4">{{ __('Product Info') }}</th>
+                                        <th class="px-4 py-4 text-center">{{ __('Qty') }}</th>
+                                        <th class="px-4 py-4 text-center">{{ __('Status') }}</th>
+                                        <th class="px-6 py-4 text-right">{{ __('Dosage Request') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-50">
@@ -199,7 +185,7 @@
                                                 </td>
                                                 <td class="px-4 py-4 text-center">
                                                     <span
-                                                        class="px-2.5 py-1 bg-slate-100 rounded-lg font-black text-slate-600 text-xs"
+                                                        class="px-2.5 py-1 bg-slate-100 rounded-lg font-bold text-slate-600 text-xs"
                                                         x-text="window.formatSmartNumber(product.quantity, 0, '0') + ' ' + (product.unit || 'Box')"></span>
                                                 </td>
                                                 <td class="px-4 py-4 text-center">
@@ -211,16 +197,16 @@
                                                     <div class="flex flex-col items-end gap-1.5">
                                                         <div class="flex items-center gap-2">
                                                             <span
-                                                                class="text-xs font-black text-slate-300 uppercase italic">Min</span>
+                                                                class="text-xs font-bold text-slate-300 uppercase italic">{{ __('Min') }}</span>
                                                             <span
-                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-black text-slate-700 min-w-[55px] text-center"
+                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-bold text-slate-700 min-w-[55px] text-center"
                                                                 x-text="window.formatSmartNumber(product.dmin, 4, '0') + ' kGy'"></span>
                                                         </div>
                                                         <div class="flex items-center gap-2">
                                                             <span
-                                                                class="text-xs font-black text-slate-300 uppercase italic">Max</span>
+                                                                class="text-xs font-bold text-slate-300 uppercase italic">{{ __('Max') }}</span>
                                                             <span
-                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-black text-slate-700 min-w-[55px] text-center"
+                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-bold text-slate-700 min-w-[55px] text-center"
                                                                 x-text="window.formatSmartNumber(product.dmax, 4, '0') + ' kGy'"></span>
                                                         </div>
                                                     </div>

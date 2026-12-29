@@ -12,10 +12,10 @@
             {{-- HEADER --}}
             <div class="mb-8 text-center">
                 <h2 class="text-2xl font-bold text-slate-800">
-                    Create Account
+                    {{ __('Create Account') }}
                 </h2>
                 <p class="mt-1 text-sm text-slate-500">
-                    Register to start booking services
+                    {{ __('Register to start booking services') }}
                 </p>
             </div>
 
@@ -28,7 +28,7 @@
                 {{-- Full Name --}}
                 <div>
                     <label class="block mb-2 text-sm font-medium text-slate-700">
-                        Full Name
+                        {{ __('Full Name') }}
                     </label>
                     <input type="text" name="name" value="{{ old('name') }}" required
                         class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
@@ -38,7 +38,7 @@
                 {{-- Email --}}
                 <div>
                     <label class="block mb-2 text-sm font-medium text-slate-700">
-                        Email Address
+                        {{ __('Email Address') }}
                     </label>
                     <input type="email" name="email" value="{{ old('email') }}" required
                         class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
@@ -48,28 +48,28 @@
                 {{-- Password --}}
                 <div>
                     <label class="block mb-2 text-sm font-medium text-slate-700">
-                        Password
+                        {{ __('Password') }}
                     </label>
                     <input type="password" name="password" required minlength="12"
                         class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
-                        placeholder="Minimum 12 characters">
+                        placeholder="{{ __('Minimum 12 characters') }}">
                 </div>
 
                 {{-- Confirm Password --}}
                 <div>
                     <label class="block mb-2 text-sm font-medium text-slate-700">
-                        Confirm Password
+                        {{ __('Confirm Password') }}
                     </label>
                     <input type="password" name="password_confirmation" required minlength="12"
                         class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
-                        placeholder="Re-enter password">
+                        placeholder="{{ __('Re-enter password') }}">
                 </div>
 
                 {{-- BUTTON --}}
                 <div class="pt-2">
                     <button type="submit"
                         class="w-full py-3 font-semibold text-white transition shadow-lg rounded-xl bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900">
-                        Register
+                        {{ __('Register') }}
                     </button>
                 </div>
 
@@ -77,9 +77,9 @@
 
             {{-- FOOTER --}}
             <p class="mt-6 text-sm text-center text-slate-500">
-                Already have an account?
+                {{ __('Already have an account?') }}
                 <a href="{{ route('customer.login') }}" class="font-semibold text-blue-600 hover:underline">
-                    Login here
+                    {{ __('Login here') }}
                 </a>
             </p>
 

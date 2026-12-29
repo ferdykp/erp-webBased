@@ -45,7 +45,7 @@ class CustomerAuthController extends Controller
 
         if (!Auth::guard('customer')->attempt(collect($customerCredentials)->except('remember')->all(), $request->boolean('remember'))) {
             return back()
-                ->withErrors(['email' => 'Unable to sign in with these credentials.'])
+                ->withErrors(['email' => __('Unable to sign in with these credentials.')])
                 ->onlyInput('email');
         }
 
@@ -59,7 +59,7 @@ class CustomerAuthController extends Controller
             $request->session()->regenerateToken();
 
             return back()
-                ->withErrors(['email' => 'This account cannot access the customer portal.'])
+                ->withErrors(['email' => __('This account cannot access the customer portal.')])
                 ->onlyInput('email');
         }
 
@@ -110,13 +110,13 @@ class CustomerAuthController extends Controller
 
             DB::commit();
 
-            return redirect()->route('customer.login')->with('success', 'Registration successful.');
+            return redirect()->route('customer.login')->with('success', __('Registration successful.'));
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Customer registration failed', ['exception' => $e]);
 
             return back()
-                ->withErrors(['error' => 'Registration could not be completed. Please try again.'])
+                ->withErrors(['error' => __('Registration could not be completed. Please try again.')])
                 ->withInput($request->except(['password', 'password_confirmation']));
         }
     }

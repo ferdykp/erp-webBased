@@ -1,19 +1,19 @@
 <div data-ui-modal role="dialog" aria-modal="true" tabindex="-1" id="warehouseModal"
     class="fixed inset-0 z-[150] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 md:p-6">
     <div
-        class="bg-white w-full max-w-5xl rounded-[2rem] md:rounded-[3.5rem] shadow-2xl relative max-h-[95vh] flex flex-col overflow-hidden">
+        class="bg-white w-full max-w-5xl rounded-2xl md:rounded-[3.5rem] shadow-2xl relative max-h-[95vh] flex flex-col overflow-hidden">
 
         {{-- Header & Progress Indicator --}}
         <div class="px-6 py-6 border-b md:px-12 md:pt-12 md:pb-6 border-slate-50">
             <div class="flex flex-col gap-4 mb-6 md:flex-row md:items-center md:justify-between md:mb-8">
                 <div>
-                    <h3 class="text-xl font-black md:text-3xl text-slate-800">Check-in Process</h3>
-                    <p class="text-xs md:text-xs font-medium tracking-widest uppercase text-slate-500">
-                        Code: <span id="display_booking_code" class="text-blue-600"></span>
+                    <h3 class="text-xl font-bold md:text-3xl text-slate-800">{{ __('Check-in Process') }}</h3>
+                    <p class="text-xs md:text-xs font-medium tracking-wide uppercase text-slate-500">
+                        {{ __('Code:') }} <span id="display_booking_code" class="text-blue-600"></span>
                     </p>
                 </div>
                 <button type="button" data-modal-dismiss onclick="closeWarehouseModal()"
-                    class="absolute p-3 transition-all top-6 right-6 md:static bg-slate-50 hover:bg-red-50 rounded-2xl group" aria-label="Close">
+                    class="absolute p-3 transition-all top-6 right-6 md:static bg-slate-50 hover:bg-red-50 rounded-2xl group" aria-label="{{ __('Close') }}">
                     <i class="fa-solid fa-xmark text-slate-500 group-hover:text-red-500"></i>
                 </button>
             </div>
@@ -29,7 +29,7 @@
                             {{ $step[1] }}
                         </div>
                         <span
-                            class="text-xs md:text-xs font-black uppercase text-slate-500">{{ $step[0] }}</span>
+                            class="text-xs md:text-xs font-bold uppercase text-slate-500">{{ $step[0] }}</span>
                     </div>
                     @if (!$loop->last)
                         <div class="flex-1 h-px mx-2 bg-slate-100 md:mx-4"></div>
@@ -50,8 +50,8 @@
 
                 {{-- STEP 1: VERIFICATION --}}
                 <div class="step-content" id="step1">
-                    <div class="p-6 md:p-10 bg-blue-50/40 border border-blue-100 rounded-[2rem] md:rounded-[3rem] mb-8">
-                        <h4 class="mb-6 text-sm font-black md:text-lg text-slate-800">Matched Actual Data</h4>
+                    <div class="p-6 md:p-10 bg-blue-50/40 border border-blue-100 rounded-2xl md:rounded-2xl mb-8">
+                        <h4 class="mb-6 text-sm font-bold md:text-lg text-slate-800">{{ __('Matched Actual Data') }}</h4>
                         <div class="mb-8 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-4 md:gap-6">
                             @php
                                 $infoFields = [
@@ -64,10 +64,10 @@
                             @foreach ($infoFields as $field)
                                 <div>
                                     <p
-                                        class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-widest mb-1">
+                                        class="text-xs md:text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">
                                         {{ $field[0] }}</p>
                                     <p id="{{ $field[1] }}"
-                                        class="text-xs font-black md:text-base {{ $field[2] }} truncate">-</p>
+                                        class="text-xs font-bold md:text-base {{ $field[2] }} truncate">-</p>
                                     @if (isset($field[3]))
                                         <span id="{{ $field[3] }}"
                                             class="text-xs font-bold text-slate-500"></span>
@@ -79,17 +79,17 @@
                         <div class="grid grid-cols-1 gap-4 pt-6 border-t border-blue-100/50 sm:grid-cols-2 md:gap-6">
                             <div>
                                 <p
-                                    class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-widest mb-1">
-                                    Dose Range</p>
-                                <p class="text-xs font-black md:text-sm text-emerald-600"><span id="check_dmin">-</span>
-                                    - <span id="check_dmax">-</span> kGy</p>
+                                    class="text-xs md:text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">
+                                    {{ __('Dose Range') }}</p>
+                                <p class="text-xs font-bold md:text-sm text-emerald-600"><span id="check_dmin">-</span>
+                                    - <span id="check_dmax">-</span> {{ __('kGy') }}</p>
                             </div>
                             <div>
                                 <p
-                                    class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-widest mb-1">
-                                    Dimension / Pack</p>
+                                    class="text-xs md:text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">
+                                    {{ __('Dimension / Pack') }}</p>
                                 <p class="text-xs font-bold md:text-sm text-slate-700"><span
-                                        id="check_dimension">-</span> Cm</p>
+                                        id="check_dimension">-</span> {{ __('Cm') }}</p>
                             </div>
                         </div>
                     </div>
@@ -143,7 +143,7 @@
                         @foreach ($inputs as $input)
                             <div class="space-y-1.5">
                                 <label
-                                    class="text-xs md:text-xs font-black text-gray-500 uppercase tracking-widest ml-1">{{ $input[1] }}</label>
+                                    class="text-xs md:text-xs font-bold text-gray-500 uppercase tracking-wide ml-1">{{ $input[1] }}</label>
                                 <div class="relative">
                                     <i
                                         class="absolute text-gray-500 -translate-y-1/2 left-4 top-1/2 fa-solid {{ $input[2] }} text-xs"></i>
@@ -164,9 +164,7 @@
                                 class="w-5 h-5 mt-0.5 text-blue-600 transition-all border-gray-200 rounded-lg focus:ring-blue-500">
                             <span
                                 class="text-xs md:text-xs font-bold leading-relaxed text-slate-600 group-hover:text-slate-800">
-                                I confirm that the physical data that arrives is in accordance with the technical
-                                specifications
-                                above.
+                                {{ __('I confirm that the physical data that arrives is in accordance with the technical specifications above.') }}
                             </span>
                         </label>
                     </div>
@@ -176,25 +174,24 @@
                 <div class="hidden step-content" id="step2">
                     <div class="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-2 md:gap-6">
                         <div class="space-y-2">
-                            <label class="text-xs font-black uppercase tracking-widest text-gray-500 ml-1">
-                                PIC Warehouse
+                            <label class="text-xs font-bold uppercase tracking-wide text-gray-500 ml-1">
+                                {{ __('PIC Warehouse') }}
                             </label>
                             <select name="pic_warehouse" required
                                 class="w-full px-5 py-3.5 text-sm font-bold border-none bg-slate-50 rounded-2xl focus:ring-2 focus:ring-blue-500 text-gray-700">
-                                <option value="">Choose PIC Warehouse</option>
+                                <option value="">{{ __('Choose PIC Warehouse') }}</option>
                                 @foreach ($warehousePics as $pic)
-                                    <option value="{{ $pic->name }}">{{ $pic->name }} (Shift:
+                                    <option value="{{ $pic->name }}">{{ $pic->name }} {{ __('(Shift:') }}
                                         {{ $pic->shift ?? '-' }})</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="space-y-2">
-                            <label class="text-xs font-black uppercase tracking-widest text-gray-500 ml-1">Porter
-                                Team</label>
+                            <label class="text-xs font-bold uppercase tracking-wide text-gray-500 ml-1">{{ __('Porter Team') }}</label>
                             <div id="porterContainer" class="space-y-2">
                                 <select name="porter_name"
                                     class="w-full px-5 py-3.5 text-sm font-bold border-none bg-slate-50 rounded-2xl focus:ring-2 focus:ring-blue-500">
-                                    <option value="">Choose Porter</option>
+                                    <option value="">{{ __('Choose Porter') }}</option>
                                     @foreach ($porters as $p)
                                         <option value="{{ $p->name }}">{{ $p->name }}</option>
                                     @endforeach
@@ -204,27 +201,24 @@
                     </div>
 
                     <div
-                        class="p-6 md:p-8 mb-8 border border-slate-100 bg-slate-50/50 rounded-[2rem] md:rounded-[2.5rem]">
-                        <h4 class="mb-6 text-xs md:text-sm font-black tracking-widest uppercase text-slate-500">
-                            Pallet Planning (Auto Calculation)</h4>
+                        class="p-6 md:p-8 mb-8 border border-slate-100 bg-slate-50/50 rounded-2xl md:rounded-2xl">
+                        <h4 class="mb-6 text-xs md:text-sm font-bold tracking-wide uppercase text-slate-500">
+                            {{ __('Pallet Planning (Auto Calculation)') }}</h4>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
                             <div class="space-y-1">
-                                <label class="text-xs md:text-xs font-black text-slate-500 uppercase ml-1">Qty
-                                    per Palet</label>
+                                <label class="text-xs md:text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Qty per Palet') }}</label>
                                 <input type="number" id="per_pallet" min="1"
                                     class="w-full px-5 py-3.5 text-sm font-bold bg-white border-none shadow-sm rounded-2xl focus:ring-2 focus:ring-blue-500">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-xs md:text-xs font-black text-slate-500 uppercase ml-1">Number
-                                    of Pallets</label>
+                                <label class="text-xs md:text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Number of Pallets') }}</label>
                                 <input type="number" id="pallet_count" min="1"
                                     class="w-full px-5 py-3.5 text-sm font-bold bg-white border-none shadow-sm rounded-2xl focus:ring-2 focus:ring-blue-500">
                             </div>
 
                             <div class="space-y-1">
                                 <label
-                                    class="text-xs md:text-xs font-black text-slate-500 uppercase ml-1">Remaining
-                                    Qty</label>
+                                    class="text-xs md:text-xs font-bold text-slate-500 uppercase ml-1">{{ __('Remaining Qty') }}</label>
                                 <input type="number" id="pallet_remainder" readonly
                                     class="w-full px-5 py-3.5 text-sm font-bold border-none bg-slate-100 rounded-2xl text-slate-500">
                             </div>
@@ -233,14 +227,14 @@
                         <div id="pallet_summary"
                             class="hidden p-5 mt-8 bg-white border shadow-sm border-emerald-100 rounded-3xl">
                             <h5
-                                class="text-xs md:text-xs font-black tracking-widest uppercase text-emerald-600 mb-4">
-                                Distribution Logic</h5>
+                                class="text-xs md:text-xs font-bold tracking-wide uppercase text-emerald-600 mb-4">
+                                {{ __('Distribution Logic') }}</h5>
                             <div class="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
                                 @foreach (['Total Qty' => 'sum_qty', 'Pallets' => 'sum_pallet', 'Isi/Pallet' => 'sum_per_pallet', 'Sisa' => 'sum_remainder'] as $label => $id)
                                     <div class="p-3 bg-slate-50 rounded-xl">
-                                        <p class="text-xs font-black text-slate-500 uppercase mb-0.5">
+                                        <p class="text-xs font-bold text-slate-500 uppercase mb-0.5">
                                             {{ $label }}</p>
-                                        <p id="{{ $id }}" class="text-xs font-black text-slate-800">0</p>
+                                        <p id="{{ $id }}" class="text-xs font-bold text-slate-800">0</p>
                                     </div>
                                 @endforeach
                             </div>
@@ -252,7 +246,7 @@
                 {{-- STEP 3: PLACEMENT --}}
                 {{-- <div class="hidden step-content" id="step3">
                     <div class="mb-6">
-                        <h4 class="text-xs font-black tracking-widest uppercase md:text-sm text-slate-800">Assign
+                        <h4 class="text-xs font-bold tracking-wide uppercase md:text-sm text-slate-800">Assign
                             Location</h4>
                         <p class="mt-1 text-xs md:text-xs font-bold text-slate-500">Determine the location of the
                             shelves for
@@ -265,17 +259,15 @@
                 <div class="hidden step-content" id="step3">
                     <div class="flex flex-col gap-4 mb-6 md:flex-row md:items-center md:justify-between">
                         <div>
-                            <h4 class="text-xs font-black tracking-widest uppercase md:text-sm text-slate-800">Assign
-                                Location</h4>
-                            <p class="mt-1 text-xs md:text-xs font-bold text-slate-500">Group placements
-                                palettes based on Line and Grid.</p>
+                            <h4 class="text-xs font-bold tracking-wide uppercase md:text-sm text-slate-800">{{ __('Assign Location') }}</h4>
+                            <p class="mt-1 text-xs md:text-xs font-bold text-slate-500">{{ __('Group placements palettes based on Line and Grid.') }}</p>
                         </div>
                         {{-- Info Status Alokasi Palet --}}
                         <div class="p-3 text-right border border-blue-100 bg-blue-50 rounded-2xl">
-                            <p class="text-xs font-black uppercase text-slate-500">Alocation Placement Status</p>
-                            <p class="text-xs font-black text-slate-700">
+                            <p class="text-xs font-bold uppercase text-slate-500">{{ __('Alocation Placement Status') }}</p>
+                            <p class="text-xs font-bold text-slate-700">
                                 <span id="allocated_pallets_display" class="text-blue-600">0</span> / <span
-                                    id="total_pallets_needed_display">0</span> Palet
+                                    id="total_pallets_needed_display">0</span> {{ __('Palet') }}
                             </p>
                         </div>
                     </div>
@@ -286,8 +278,8 @@
                     {{-- Tombol Tambah Baris Lokasi Baru --}}
                     <div class="mt-4">
                         <button type="button" onclick="addPlacementRowGroup()"
-                            class="px-4 py-2.5 text-xs font-black text-blue-600 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-all">
-                            <i class="mr-1 fa-solid fa-plus"></i> Add Location Placement
+                            class="px-4 py-2.5 text-xs font-bold text-blue-600 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-all">
+                            <i class="mr-1 fa-solid fa-plus"></i> {{ __('Add Location Placement') }}
                         </button>
                     </div>
                 </div>
@@ -296,16 +288,16 @@
             {{-- Navigation Buttons --}}
             <div class="flex flex-col gap-3 px-6 py-6 border-t md:px-12 bg-slate-50/50 sm:flex-row sm:gap-4 md:py-8">
                 <button type="button" id="prevBtn" onclick="changeStep(-1)"
-                    class="flex-1 order-2 py-4 text-xs md:text-xs font-black uppercase transition-all bg-white border sm:order-1 text-slate-500 border-slate-200 rounded-2xl md:rounded-3xl hover:bg-slate-100">
-                    <i class="mr-2 fa-solid fa-arrow-left"></i> Previous
+                    class="flex-1 order-2 py-4 text-xs md:text-xs font-bold uppercase transition-all bg-white border sm:order-1 text-slate-500 border-slate-200 rounded-2xl md:rounded-3xl hover:bg-slate-100">
+                    <i class="mr-2 fa-solid fa-arrow-left"></i> {{ __('Previous') }}
                 </button>
                 <button type="button" id="nextBtn" onclick="changeStep(1)"
-                    class="flex-[2] order-1 py-4 text-xs md:text-xs font-black text-white uppercase bg-blue-600 shadow-xl shadow-blue-100 sm:order-2 rounded-2xl md:rounded-3xl hover:bg-blue-700 transition-all">
-                    Continue <i class="ml-2 fa-solid fa-arrow-right"></i>
+                    class="flex-[2] order-1 py-4 text-xs md:text-xs font-bold text-white uppercase bg-blue-600 shadow-xl shadow-blue-100 sm:order-2 rounded-2xl md:rounded-3xl hover:bg-blue-700 transition-all">
+                    {{ __('Continue') }} <i class="ml-2 fa-solid fa-arrow-right"></i>
                 </button>
                 <button type="submit" id="finalSubmitBtn"
-                    class="flex-[2] order-1 hidden py-4 text-xs md:text-xs font-black text-white uppercase bg-emerald-500 sm:order-2 rounded-2xl md:rounded-3xl shadow-xl shadow-emerald-100">
-                    Confirm & Complete Check-in
+                    class="flex-[2] order-1 hidden py-4 text-xs md:text-xs font-bold text-white uppercase bg-emerald-500 sm:order-2 rounded-2xl md:rounded-3xl shadow-xl shadow-emerald-100">
+                    {{ __('Confirm & Complete Check-in') }}
                 </button>
             </div>
         </form>

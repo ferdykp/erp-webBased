@@ -4,6 +4,7 @@
 
 @section('content')
 
+    <x-page-header class="mx-auto mb-6 max-w-2xl" eyebrow="{{ __('Customer Portal') }}" title="{{ __('Complete Your Profile') }}" description="{{ __('Add your company and contact details once. They are needed before your first booking.') }}" />
     <section class="flex items-center justify-center min-h-screen px-4 py-12 bg-gradient-to-br from-slate-100 to-slate-200"
         x-data="{
             step: 1,
@@ -41,13 +42,13 @@
                                 <i class="text-xs fa-solid fa-check"></i>
                             </template>
                             <template x-if="step === 1">
-                                <span class="text-xs font-black">01</span>
+                                <span class="text-xs font-bold">01</span>
                             </template>
                         </div>
                         <div class="mt-3">
-                            <p class="text-xs font-black uppercase tracking-[0.2em]"
-                                :class="step >= 1 ? 'text-blue-600' : 'text-slate-500'">Step 1</p>
-                            <p class="text-sm font-bold text-slate-800">Company</p>
+                            <p class="text-xs font-bold uppercase tracking-wide"
+                                :class="step >= 1 ? 'text-blue-600' : 'text-slate-500'">{{ __('Step 1') }}</p>
+                            <p class="text-sm font-bold text-slate-800">{{ __('Company') }}</p>
                         </div>
                     </div>
 
@@ -56,12 +57,12 @@
                         <div :class="step >= 2 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' :
                             'bg-white border-slate-200 text-slate-500'"
                             class="flex items-center justify-center w-10 h-10 ml-auto transition-all duration-500 border-2 rounded-2xl">
-                            <span class="text-xs font-black">02</span>
+                            <span class="text-xs font-bold">02</span>
                         </div>
                         <div class="mt-3">
-                            <p class="text-xs font-black uppercase tracking-[0.2em]"
-                                :class="step >= 2 ? 'text-blue-600' : 'text-slate-500'">Step 2</p>
-                            <p class="text-sm font-bold text-slate-800">Contact</p>
+                            <p class="text-xs font-bold uppercase tracking-wide"
+                                :class="step >= 2 ? 'text-blue-600' : 'text-slate-500'">{{ __('Step 2') }}</p>
+                            <p class="text-sm font-bold text-slate-800">{{ __('Contact') }}</p>
                         </div>
                     </div>
                 </div>
@@ -78,15 +79,13 @@
                     class="space-y-6">
 
                     <div>
-                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Company
-                            Name</label>
+                        <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Company Name') }}</label>
                         <input type="text" name="company_name" required value="{{ old('company_name') }}"
                             placeholder="Enter legal company name"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                     </div>
                     <div>
-                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Company
-                            Company Email</label>
+                        <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Company Company Email') }}</label>
                         <input type="email" name="email" required value="{{ old('email') }}"
                             placeholder="example@company.com"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
@@ -99,14 +98,14 @@
                     <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Industry</label>
+                                class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Industry') }}</label>
                             <input type="text" name="industry" required value="{{ old('industry') }}"
                                 placeholder="e.g. Technology"
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">NPWP</label>
+                                class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('NPWP') }}</label>
                             <input type="text" name="npwp" value="{{ old('npwp') }}" placeholder="00.000..."
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
@@ -114,22 +113,20 @@
                     <div class="mt-4 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">City</label>
+                                class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('City') }}</label>
                             <input type="text" name="city" value="{{ old('city') }}" required
                                 class="w-full px-5 py-3.5 text-sm font-medium bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 outline-none">
                         </div>
                         <div class="col-span-1">
-                            <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Postal
-                                Code</label>
+                            <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Postal Code') }}</label>
                             <input type="text" name="postal_code" value="{{ old('postal_code') }}"
                                 class="w-full px-5 py-3.5 text-sm font-medium bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 outline-none">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Full
-                            Address</label>
-                        <textarea name="address_line" rows="3" required placeholder="Street, City, Province, and Postal Code"
+                        <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Full Address') }}</label>
+                        <textarea name="address_line" rows="3" required placeholder="{{ __('Street, City, Province, and Postal Code') }}"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">{{ old('address_line') }}</textarea>
                     </div>
                 </div>
@@ -140,15 +137,13 @@
                     class="space-y-6">
 
                     <div>
-                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">PIC Name
-                            (Full Name)</label>
+                        <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('PIC Name (Full Name)') }}</label>
                         <input type="text" name="pic_name" required value="{{ old('pic_name') }}"
                             placeholder="Person in charge name"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                     </div>
                     <div class="col-span-1">
-                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">PIC
-                            Email</label>
+                        <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('PIC Email') }}</label>
                         <input type="email" name="pic_email" value="{{ old('pic_email') }}" required
                             class="w-full px-5 py-3.5 text-sm font-medium bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 outline-none">
                     </div>
@@ -156,25 +151,23 @@
                     <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Phone/WhatsApp</label>
+                                class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Phone/WhatsApp') }}</label>
                             <input type="text" name="phone" required value="{{ old('phone') }}"
                                 placeholder="0812..."
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
                         <div class="col-span-1">
-                            <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">PIC
-                                Position</label>
-                            <input type="text" name="position" placeholder="e.g. Manager"
+                            <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('PIC Position') }}</label>
+                            <input type="text" name="position" placeholder="{{ __('e.g. Manager') }}"
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-100">
+                    <div class="p-5 rounded-2xl bg-blue-50 border border-blue-100">
                         <div class="flex gap-4">
-                            <i class="mt-1 text-indigo-500 fa-solid fa-circle-info"></i>
-                            <p class="text-xs leading-relaxed text-indigo-700/80">
-                                <strong>Note:</strong> Make sure the details are correct. They will be used
-                                for account verification and future business communication.
+                            <i class="mt-1 text-blue-500 fa-solid fa-circle-info"></i>
+                            <p class="text-xs leading-relaxed text-blue-700/80">
+                                <strong>{{ __('Note:') }}</strong> {{ __('Make sure the details are correct. They will be used for account verification and future business communication.') }}
                             </p>
                         </div>
                     </div>
@@ -186,19 +179,19 @@
                         class="flex items-center gap-2 px-6 py-3 text-sm font-bold transition-all text-slate-500 hover:text-slate-800 group">
                         <i
                             class="fa-solid fa-chevron-left text-xs group-hover:-translate-x-1 transition-transform"></i>
-                        Back
+                        {{ __('Back') }}
                     </button>
                     <div x-cloak x-show="step === 1"></div>
 
                     <div class="flex items-center gap-3">
                         <button type="button" x-cloak x-show="step < totalSteps" @click="validateAndNext()"
-                            class="px-10 py-4 text-xs font-black tracking-widest text-white uppercase transition-all shadow-xl bg-slate-900 rounded-2xl hover:bg-blue-600 hover:shadow-blue-200 active:scale-95">
-                            Next Step
+                            class="px-10 py-4 text-xs font-bold tracking-wide text-white uppercase transition-all shadow-xl bg-slate-900 rounded-2xl hover:bg-blue-600 hover:shadow-blue-200 active:scale-95">
+                            {{ __('Next Step') }}
                         </button>
 
                         <button type="submit" x-cloak x-show="step === totalSteps"
-                            class="px-10 py-4 text-xs font-black tracking-widest text-white uppercase transition-all bg-blue-600 shadow-xl rounded-2xl shadow-blue-200 hover:bg-blue-700 active:scale-95">
-                            Save & Complete
+                            class="px-10 py-4 text-xs font-bold tracking-wide text-white uppercase transition-all bg-blue-600 shadow-xl rounded-2xl shadow-blue-200 hover:bg-blue-700 active:scale-95">
+                            {{ __('Save & Complete') }}
                         </button>
                     </div>
                 </div>

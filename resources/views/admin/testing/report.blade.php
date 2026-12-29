@@ -55,11 +55,11 @@
 
                     <i class="fa-solid fa-arrow-left"></i>
 
-                    Product Testing
+                    {{ __('Product Testing') }}
 
                 </a>
 
-                <p class="mt-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-600">
+                <p class="mt-3 text-xs font-extrabold uppercase tracking-wide text-blue-600">
 
                     {{ $test->test_code }}
 
@@ -67,13 +67,13 @@
 
                 <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
 
-                    Product Test Report
+                    {{ __('Product Test Report') }}
 
                 </h1>
 
                 <p class="mt-2 text-sm leading-6 text-slate-500">
 
-                    Technical record, process parameters, dosimeter absorbance, and calculated dose.
+                    {{ __('Technical record, process parameters, dosimeter absorbance, and calculated dose.') }}
 
                 </p>
 
@@ -86,7 +86,7 @@
 
                     <i class="fa-solid fa-pen"></i>
 
-                    Edit Data
+                    {{ __('Edit Data') }}
 
                 </a>
 
@@ -95,7 +95,7 @@
 
                     <i class="fa-solid fa-sliders"></i>
 
-                    Process Parameter
+                    {{ __('Process Parameter') }}
 
                 </a>
 
@@ -104,7 +104,7 @@
 
                     <i class="fa-solid fa-print"></i>
 
-                    Print / Save PDF
+                    {{ __('Print / Save PDF') }}
 
                 </button>
 
@@ -123,7 +123,7 @@
             <div class="flex shrink-0 items-center gap-2.5 text-slate-700">
 
                 <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-500 bg-emerald-500 text-[11px] font-bold text-white">
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-500 bg-emerald-500 text-xs font-bold text-white">
 
                     <i class="fa-solid fa-check"></i>
 
@@ -131,12 +131,12 @@
 
                 <div>
 
-                    <b class="block text-[11px] font-bold text-slate-700">
-                        Test Data
+                    <b class="block text-xs font-bold text-slate-700">
+                        {{ __('Test Data') }}
                     </b>
 
-                    <small class="mt-0.5 hidden text-[9px] text-slate-400 sm:block">
-                        Saved
+                    <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
+                        {{ __('Saved') }}
                     </small>
 
                 </div>
@@ -148,7 +148,7 @@
             <div class="flex shrink-0 items-center gap-2.5 text-slate-700">
 
                 <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-500 bg-emerald-500 text-[11px] font-bold text-white">
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-500 bg-emerald-500 text-xs font-bold text-white">
 
                     <i class="fa-solid fa-check"></i>
 
@@ -156,12 +156,12 @@
 
                 <div>
 
-                    <b class="block text-[11px] font-bold text-slate-700">
-                        Process Parameter
+                    <b class="block text-xs font-bold text-slate-700">
+                        {{ __('Process Parameter') }}
                     </b>
 
-                    <small class="mt-0.5 hidden text-[9px] text-slate-400 sm:block">
-                        Completed
+                    <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
+                        {{ __('Completed') }}
                     </small>
 
                 </div>
@@ -173,7 +173,7 @@
             <div class="flex shrink-0 items-center gap-2.5 text-slate-900">
 
                 <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-600 bg-blue-600 text-[11px] font-bold text-white">
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-600 bg-blue-600 text-xs font-bold text-white">
 
                     3
 
@@ -181,12 +181,12 @@
 
                 <div>
 
-                    <b class="block text-[11px] font-bold text-slate-900">
-                        Report
+                    <b class="block text-xs font-bold text-slate-900">
+                        {{ __('Report') }}
                     </b>
 
-                    <small class="mt-0.5 hidden text-[9px] text-slate-400 sm:block">
-                        Result & dosimeter
+                    <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
+                        {{ __('Result & dosimeter') }}
                     </small>
 
                 </div>
@@ -204,24 +204,24 @@
 
             <div>
 
-                <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
-                    E-Beam Technical Report
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    {{ __('E-Beam Technical Report') }}
                 </p>
 
-                <h1 class="mt-1 text-2xl font-black">
-                    Product Testing / Qualification
+                <h1 class="mt-1 text-2xl font-bold">
+                    {{ __('Product Testing / Qualification') }}
                 </h1>
 
             </div>
 
             <div class="text-right">
 
-                <p class="font-black">
+                <p class="font-bold">
                     {{ $test->test_code }}
                 </p>
 
                 <p class="text-xs text-slate-500">
-                    {{ $test->processed_at?->format('d M Y H:i') ?: $test->updated_at->format('d M Y H:i') }}
+                    {{ $test->processed_at?->translatedFormat('d M Y H:i') ?: $test->updated_at->translatedFormat('d M Y H:i') }}
                 </p>
 
             </div>
@@ -244,8 +244,8 @@
 
                     <div>
 
-                        <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                            Test Information
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('Test Information') }}
                         </p>
 
                         <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
@@ -255,11 +255,11 @@
                     </div>
 
                     <span
-                        class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-bold text-emerald-700">
+                        class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
 
                         <i class="fa-solid fa-circle-check"></i>
 
-                        Completed
+                        {{ __('Completed') }}
 
                     </span>
 
@@ -270,7 +270,7 @@
                     @foreach ([['Test Code', $test->test_code], ['Requester', $test->requester_name ?: '-'], ['Institution / Company', $test->requester_organization ?: '-'], ['Contact', $test->requester_contact ?: '-'], ['Quantity', $test->quantity !== null ? \App\Support\NumberFormatter::integer($test->quantity) . ' ' . ($test->unit ?: '') : '-'], ['Reference Dose', ($test->dmin !== null ? $format($test->dmin) : '-') . ($test->dmax !== null ? ' – ' . $format($test->dmax) : '') . ($test->dmin !== null || $test->dmax !== null ? ' kGy' : '')], ['Dimension P × L × T', $test->dimension_label], ['Expected Temperature', $test->expected_temperature ?: '-'], ['Net Weight', $test->net_weight_kg !== null ? $format($test->net_weight_kg) . ' kg' : '-'], ['Gross Weight', $test->gross_weight_kg !== null ? $format($test->gross_weight_kg) . ' kg' : '-']] as [$label, $value])
                         <div class="py-3 border-b border-slate-100">
 
-                            <dt class="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                            <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
                                 {{ $label }}
                             </dt>
 
@@ -286,8 +286,8 @@
                 @if ($test->notes)
                     <div class="p-4 mt-5 border rounded-xl border-slate-200 bg-slate-50">
 
-                        <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                            Notes
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                            {{ __('Notes') }}
                         </span>
 
                         <p class="mt-1.5 whitespace-pre-line text-xs leading-5 text-slate-600">
@@ -309,12 +309,12 @@
 
                     <div>
 
-                        <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                            Irradiation Setup
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('Irradiation Setup') }}
                         </p>
 
                         <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                            Process Parameter
+                            {{ __('Process Parameter') }}
                         </h2>
 
                     </div>
@@ -329,10 +329,10 @@
 
                 <dl class="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
 
-                    @foreach ([['E-Beam Unit', $test->productionLine?->name ?: '-'], ['Beam Speed', $test->beam_speed !== null ? $format($test->beam_speed) . ' m/s' : '-'], ['Target Dose', $test->target_dose !== null ? $format($test->target_dose) . ' kGy' : 'Not specified'], ['Loading Mode', $test->loading_mode ? ucwords(str_replace('-', ' ', $test->loading_mode)) : '-'], ['Frequency', $test->freq !== null ? $format($test->freq) . ' Hz' : '-'], ['Scan Gear', $test->scan_gear !== null ? $format($test->scan_gear) : '-'], ['Processed At', $test->processed_at?->format('d M Y, H:i') ?: '-']] as [$label, $value])
+                    @foreach ([['E-Beam Unit', $test->productionLine?->name ?: '-'], ['Beam Speed', $test->beam_speed !== null ? $format($test->beam_speed) . ' m/s' : '-'], ['Target Dose', $test->target_dose !== null ? $format($test->target_dose) . ' kGy' : 'Not specified'], ['Loading Mode', $test->loading_mode ? ucwords(str_replace('-', ' ', $test->loading_mode)) : '-'], ['Frequency', $test->freq !== null ? $format($test->freq) . ' Hz' : '-'], ['Scan Gear', $test->scan_gear !== null ? $format($test->scan_gear) : '-'], ['Processed At', $test->processed_at?->translatedFormat('d M Y, H:i') ?: '-']] as [$label, $value])
                         <div class="py-3 border-b border-slate-100">
 
-                            <dt class="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                            <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">
                                 {{ $label }}
                             </dt>
 
@@ -348,8 +348,8 @@
                 @if ($test->process_notes)
                     <div class="p-4 mt-5 border rounded-xl border-slate-200 bg-slate-50">
 
-                        <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                            Process Notes
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                            {{ __('Process Notes') }}
                         </span>
 
                         <p class="mt-1.5 whitespace-pre-line text-xs leading-5 text-slate-600">
@@ -375,7 +375,7 @@
 
                 <div>
 
-                    <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
+                    <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
                         Dose Analysis
                     </p>
 
@@ -403,25 +403,25 @@
                 <div
                     class="flex flex-col items-center justify-center min-w-0 px-6 py-4 text-center border rounded-xl border-blue-100 bg-blue-50 sm:min-w-[190px]">
 
-                    <span class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-500">
+                    <span class="text-xs font-extrabold uppercase tracking-wide text-blue-500">
                         Dose Uniformity Ratio
                     </span>
 
                     @if ($doseDur !== null)
-                        <strong class="mt-1 text-2xl font-black tracking-tight text-blue-700">
+                        <strong class="mt-1 text-2xl font-bold tracking-tight text-blue-700">
                             {{ $format($doseDur, 4) }}
                         </strong>
 
-                        <span class="mt-1 text-[10px] font-medium text-blue-500">
+                        <span class="mt-1 text-xs font-medium text-blue-500">
                             DUR
                         </span>
                     @else
-                        <strong class="mt-1 text-2xl font-black tracking-tight text-slate-400">
+                        <strong class="mt-1 text-2xl font-bold tracking-tight text-slate-500">
                             —
                         </strong>
 
-                        <span class="mt-1 text-[10px] font-medium text-slate-400">
-                            Data tidak lengkap
+                        <span class="mt-1 text-xs font-medium text-slate-500">
+                            Incomplete data
                         </span>
                     @endif
 
@@ -436,7 +436,7 @@
 
                 <div class="p-4 border rounded-xl border-slate-200 bg-slate-50">
 
-                    <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                         Minimum Measured Dose
                     </span>
 
@@ -452,7 +452,7 @@
 
                 <div class="p-4 border rounded-xl border-slate-200 bg-slate-50">
 
-                    <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                         Maximum Measured Dose
                     </span>
 
@@ -468,7 +468,7 @@
 
                 <div class="p-4 border rounded-xl border-slate-200 bg-slate-50">
 
-                    <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                         Formula
                     </span>
 
@@ -483,7 +483,7 @@
 
                         </strong>
                     @else
-                        <strong class="block mt-1 text-sm font-bold text-slate-400">
+                        <strong class="block mt-1 text-sm font-bold text-slate-500">
                             —
                         </strong>
                     @endif
@@ -507,7 +507,7 @@
 
                         <div class="min-w-0">
 
-                            <p class="text-[9px] font-extrabold uppercase tracking-wider text-blue-600">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-blue-600">
                                 DUR Calculation
                             </p>
 
@@ -552,7 +552,7 @@
                     <div class="flex items-start gap-3">
 
                         <div
-                            class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-400 shrink-0">
+                            class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-500 shrink-0">
 
                             <i class="fa-solid fa-circle-info"></i>
 
@@ -560,15 +560,15 @@
 
                         <div>
 
-                            <p class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                                 DUR Calculation
                             </p>
 
                             <p class="mt-1 text-xs leading-5 text-slate-500">
 
-                                DUR belum dapat dihitung. Pastikan terdapat
+                                DUR cannot be calculated yet. Make sure a
                                 <strong>Minimum Measured Dose</strong>
-                                dan nilainya lebih besar dari 0.
+                                exists and is greater than 0.
 
                             </p>
 
@@ -594,21 +594,21 @@
 
                     <div>
 
-                        <p class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                             Calculation Source
                         </p>
 
                         <p class="mt-1 text-xs leading-5 text-slate-500">
 
-                            Nilai DUR dihitung langsung dari hasil pengukuran aktual.
+                            DUR is calculated directly from the actual measurements.
                             <strong class="text-slate-700">
                                 Reference Minimum Dose
                             </strong>
-                            dan
+                            and
                             <strong class="text-slate-700">
                                 Reference Maximum Dose
                             </strong>
-                            tidak digunakan dalam perhitungan DUR.
+                            are not used in the DUR calculation.
 
                         </p>
 
@@ -633,12 +633,12 @@
 
                     <div>
 
-                        <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                            Visual Documentation
+                        <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                            {{ __('Visual Documentation') }}
                         </p>
 
                         <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                            Sample Photo / Documentation
+                            {{ __('Sample Photo / Documentation') }}
                         </h2>
 
                     </div>
@@ -678,8 +678,8 @@
 
                     <div>
 
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            Minimum Measured Dose
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                            {{ __('Minimum Measured Dose') }}
                         </span>
 
                         <strong class="block mt-1 text-xl font-extrabold tracking-tight text-slate-900">
@@ -706,8 +706,8 @@
 
                     <div>
 
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            Dose Uniformity Ratio (DUR)
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                            {{ __('Dose Uniformity Ratio (DUR)') }}
                         </span>
 
                         <strong class="block mt-1 text-xl font-extrabold tracking-tight text-slate-900">
@@ -736,8 +736,8 @@
 
                     <div>
 
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            Maximum Measured Dose
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                            {{ __('Maximum Measured Dose') }}
                         </span>
 
                         <strong class="block mt-1 text-xl font-extrabold tracking-tight text-slate-900">
@@ -776,18 +776,17 @@
 
                 <div>
 
-                    <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
-                        Measurement Result
+                    <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+                        {{ __('Measurement Result') }}
                     </p>
 
                     <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                        Dosimeter & Absorbance
+                        {{ __('Dosimeter & Absorbance') }}
                     </h2>
 
                     <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500 print:hidden">
 
-                        Optional. Tambahkan hanya bila pengujian memakai dosimeter.
-                        Dose dihitung otomatis menggunakan kurva kalibrasi yang sama dengan modul Dosimeter.
+                        {{ __('Optional. Add only when the test uses dosimeters. Dose is calculated automatically with the same calibration curve as the Dosimeter module.') }}
 
                     </p>
 
@@ -798,7 +797,7 @@
 
                     <i class="fa-solid fa-plus"></i>
 
-                    Add Reading
+                    {{ __('Add Reading') }}
 
                 </button>
 
@@ -828,42 +827,42 @@
                                 <tr>
 
                                     <th
-                                        class="w-16 border-b border-slate-200 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">
+                                        class="w-16 border-b border-slate-200 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-500">
 
                                         #
 
                                     </th>
 
                                     <th
-                                        class="border-b border-slate-200 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">
+                                        class="border-b border-slate-200 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-500">
 
-                                        Dosimeter ID
-
-                                    </th>
-
-                                    <th
-                                        class="border-b border-slate-200 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">
-
-                                        Position
+                                        {{ __('Dosimeter ID') }}
 
                                     </th>
 
                                     <th
-                                        class="border-b border-slate-200 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">
+                                        class="border-b border-slate-200 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-500">
 
-                                        Absorbance
-
-                                    </th>
-
-                                    <th
-                                        class="border-b border-slate-200 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">
-
-                                        Calculated Dose (kGy)
+                                        {{ __('Position') }}
 
                                     </th>
 
                                     <th
-                                        class="w-16 border-b border-slate-200 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-400 print:hidden">
+                                        class="border-b border-slate-200 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+
+                                        {{ __('Absorbance') }}
+
+                                    </th>
+
+                                    <th
+                                        class="border-b border-slate-200 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+
+                                        {{ __('Calculated Dose (kGy)') }}
+
+                                    </th>
+
+                                    <th
+                                        class="w-16 border-b border-slate-200 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-500 print:hidden">
 
                                     </th>
 
@@ -890,7 +889,7 @@
                                             <input :name="`readings[${index}][dosimeter_number]`"
                                                 x-model="row.dosimeter_number"
                                                 class="w-full rounded-lg border border-transparent bg-slate-50 px-3 py-2.5 text-base font-medium text-slate-700 outline-none placeholder:text-slate-300 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-500/10 sm:text-xs print:hidden"
-                                                placeholder="ID / serial">
+                                                placeholder="{{ __('ID / serial') }}">
 
                                             <span class="hidden font-medium print:inline text-slate-800"
                                                 x-text="row.dosimeter_number || '-'">
@@ -906,7 +905,7 @@
 
                                             <input :name="`readings[${index}][position]`" x-model="row.position"
                                                 class="w-full rounded-lg border border-transparent bg-slate-50 px-3 py-2.5 text-base font-medium text-slate-700 outline-none placeholder:text-slate-300 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-500/10 sm:text-xs print:hidden"
-                                                placeholder="e.g. Front / Center">
+                                                placeholder="{{ __('e.g. Front / Center') }}">
 
                                             <span class="hidden font-medium print:inline text-slate-800"
                                                 x-text="row.position || '-'">
@@ -962,10 +961,9 @@
 
                                 <tr x-show="rows.length === 0">
 
-                                    <td colspan="6" class="px-4 py-10 text-sm text-center border-b-0 text-slate-400">
+                                    <td colspan="6" class="px-4 py-10 text-sm text-center border-b-0 text-slate-500">
 
-                                        No dosimeter reading.
-                                        This section is optional.
+                                        {{ __('No dosimeter reading. This section is optional.') }}
 
                                     </td>
 
@@ -985,7 +983,7 @@
 
                             <i class="fa-solid fa-floppy-disk"></i>
 
-                            Save Dosimeter Data
+                            {{ __('Save Dosimeter Data') }}
 
                         </button>
 
@@ -1003,9 +1001,9 @@
 
         <footer class="hidden pt-5 text-xs border-t mt-7 border-slate-200 text-slate-500 print:block">
 
-            Generated from Beam Admin · Product Testing module ·
+            {{ __('Generated from BeamCustom · Product Testing module ·') }}
 
-            {{ now()->format('d M Y H:i') }}
+            {{ now()->translatedFormat('d M Y H:i') }}
 
         </footer>
 

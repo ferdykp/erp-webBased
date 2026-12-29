@@ -2,19 +2,11 @@
 
 @section('content')
     <div class="w-full space-y-6">
-        {{-- HEADER SECTION --}}
-        <div class="flex flex-col gap-2 mb-4">
-            <h2 class="text-3xl font-black tracking-tight text-gray-900">
-                New <span class="text-blue-600">Booking</span>
-            </h2>
-            <p class="text-sm font-medium text-gray-400">
-                Silahkan lengkapi data barang yang akan disterilisasi menggunakan E-Beam.
-            </p>
-        </div>
+        <x-page-header eyebrow="{{ __('Customer Portal') }}" title="{{ __('New Booking') }}" description="{{ __('Fill in the details of the goods to be sterilized with E-Beam.') }}" />
 
-        <div class="bg-white shadow-sm border border-gray-100 rounded-[2rem] overflow-hidden">
+        <div class="bg-white shadow-sm border border-slate-100 rounded-2xl overflow-hidden">
             {{-- FORM HEADER --}}
-            <div class="px-8 py-8 border-b border-gray-50 bg-gradient-to-r from-gray-50 to-white">
+            <div class="px-8 py-8 border-b border-slate-50 bg-gradient-to-r from-slate-50 to-white">
                 <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                     <div class="flex items-center gap-4">
                         <div
@@ -22,8 +14,8 @@
                             <i class="text-xl text-white fa-solid fa-file-signature"></i>
                         </div>
                         <div>
-                            <h2 class="text-xl font-black tracking-tight text-gray-900">Isi Detail Produk</h2>
-                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-0.5">Product Information
+                            <h2 class="text-xl font-bold tracking-tight text-slate-900">{{ __('Product Details') }}</h2>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mt-0.5">{{ __('Product Information') }}
                             </p>
                         </div>
                     </div>
@@ -55,18 +47,16 @@
                     <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
                         {{-- PRODUCT NAME --}}
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Product
-                                Name</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Product Name') }}</label>
                             <input type="text" name="product_name" id="in_product_name" value="{{ old('product_name') }}"
-                                class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold focus:border-blue-500 outline-none transition-all"
+                                class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold focus:border-blue-500 outline-none transition-all"
                                 required>
                         </div>
                         {{-- PRODUCT TYPE --}}
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Product
-                                Type</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Product Type') }}</label>
                             <input type="text" name="product_type" id="in_product_type" value="{{ old('product_type') }}"
-                                class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold focus:border-blue-500 outline-none transition-all"
+                                class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold focus:border-blue-500 outline-none transition-all"
                                 required>
                         </div>
                     </div>
@@ -74,28 +64,26 @@
                     <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
                         {{-- GROSS WEIGHT --}}
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Gross Weight
-                                Per Pcs</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Gross Weight Per Pcs') }}</label>
                             <div class="relative">
                                 <input type="number" step="any" id="in_gross_pcs" name="gross_weight_per_pcs"
                                     value="{{ old('gross_weight_per_pcs') }}"
-                                    class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold outline-none"
+                                    class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none"
                                     required>
                                 <span
-                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-gray-400">KG</span>
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">{{ __('KG') }}</span>
                             </div>
                         </div>
                         {{-- NETT WEIGHT --}}
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Nett Weight
-                                Per Pcs</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Nett Weight Per Pcs') }}</label>
                             <div class="relative">
                                 <input type="number" step="any" id="in_net_pcs" name="net_weight_pcs"
                                     value="{{ old('net_weight_pcs') }}"
-                                    class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold outline-none"
+                                    class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none"
                                     required>
                                 <span
-                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-gray-400">KG</span>
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">{{ __('KG') }}</span>
                             </div>
                         </div>
                     </div>
@@ -103,97 +91,91 @@
                     <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
                         {{-- DOSE RANGE --}}
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Dose Range
-                                (kGy)</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Dose Range (kGy)') }}</label>
                             <div class="flex gap-4">
-                                <input type="number" step="any" name="dmin" id="in_dmin" placeholder="Min"
-                                    class="w-1/2 px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold outline-none">
-                                <input type="number" step="any" name="dmax" id="in_dmax" placeholder="Max"
-                                    class="w-1/2 px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold outline-none">
+                                <input type="number" step="any" name="dmin" id="in_dmin" placeholder="{{ __('Min') }}"
+                                    class="w-1/2 px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none">
+                                <input type="number" step="any" name="dmax" id="in_dmax" placeholder="{{ __('Max') }}"
+                                    class="w-1/2 px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none">
                             </div>
                         </div>
                         {{-- DIMENSION --}}
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Dimension (P
-                                x L x T) cm</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Dimension (P x L x T) cm') }}</label>
                             <div class="flex items-center space-x-2">
                                 <input type="number" id="in_length" name="dim_length" placeholder="P"
-                                    class="w-1/3 px-2 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl text-center font-bold outline-none">
+                                    class="w-1/3 px-2 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl text-center font-bold outline-none">
                                 <input type="number" id="in_width" name="dim_width" placeholder="L"
-                                    class="w-1/3 px-2 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl text-center font-bold outline-none">
+                                    class="w-1/3 px-2 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl text-center font-bold outline-none">
                                 <input type="number" id="in_height" name="dim_height" placeholder="T"
-                                    class="w-1/3 px-2 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl text-center font-bold outline-none">
+                                    class="w-1/3 px-2 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl text-center font-bold outline-none">
                             </div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Total
-                                Quantity</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Total Quantity') }}</label>
                             <input type="number" min="1" step="1" id="in_qty" name="quantity" value="{{ old('quantity') }}"
-                                class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold outline-none"
+                                class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none"
                                 required>
                         </div>
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Satuan
-                                (UOM)</label>
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Satuan (UOM)') }}</label>
                             <select name="unit" id="in_unit"
-                                class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold outline-none">
-                                <option value="box">Box / Dus</option>
-                                <option value="sack">Sack</option>
-                                <option value="drum">Drum</option>
+                                class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none">
+                                <option value="box">{{ __('Box / Dus') }}</option>
+                                <option value="sack">{{ __('Sack') }}</option>
+                                <option value="drum">{{ __('Drum') }}</option>
                             </select>
                         </div>
                         <div class="space-y-2">
-                            <label class="text-[11px] font-black text-gray-700 uppercase tracking-widest ml-1">Req. Temp
-                                (°C)</label>
-                            <input type="text" name="expect_temp" id="in_temp" placeholder="None"
-                                class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl font-bold outline-none">
+                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">{{ __('Req. Temp (°C)') }}</label>
+                            <input type="text" name="expect_temp" id="in_temp" placeholder="{{ __('None') }}"
+                                class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none">
                         </div>
                     </div>
 
                     {{-- LIVE CALCULATION RESULTS --}}
                     <div class="p-6 space-y-4 border border-blue-50 bg-blue-50/30 rounded-3xl">
-                        <h3 class="text-[11px] font-black text-blue-600 uppercase tracking-widest ml-1">Live Calculation
-                            Results</h3>
+                        <h3 class="text-xs font-bold text-blue-600 uppercase tracking-wide ml-1">{{ __('Live Calculation Results') }}</h3>
                         <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 md:gap-6 xl:grid-cols-6">
                             <div class="space-y-1">
-                                <span class="text-[9px] font-bold text-gray-400 uppercase">Vol/Pcs (cm³)</span>
-                                <p id="res_vol_pcs" class="text-lg font-black text-gray-800">0</p>
+                                <span class="text-xs font-bold text-slate-500 uppercase">{{ __('Vol/Pcs (cm³)') }}</span>
+                                <p id="res_vol_pcs" class="text-lg font-bold text-slate-800">0</p>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-[9px] font-bold text-gray-400 uppercase">Total Vol (cm³)</span>
-                                <p id="res_vol_total" class="text-lg font-black text-gray-800">0</p>
+                                <span class="text-xs font-bold text-slate-500 uppercase">{{ __('Total Vol (cm³)') }}</span>
+                                <p id="res_vol_total" class="text-lg font-bold text-slate-800">0</p>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-[9px] font-bold text-gray-400 uppercase">Total Nett (Kg)</span>
-                                <p id="res_net_total" class="text-lg font-black text-gray-800">0</p>
+                                <span class="text-xs font-bold text-slate-500 uppercase">{{ __('Total Nett (Kg)') }}</span>
+                                <p id="res_net_total" class="text-lg font-bold text-slate-800">0</p>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-[9px] font-bold text-gray-400 uppercase">Total Gross (Kg)</span>
-                                <p id="res_gross_total" class="text-lg font-black text-gray-800">0</p>
+                                <span class="text-xs font-bold text-slate-500 uppercase">{{ __('Total Gross (Kg)') }}</span>
+                                <p id="res_gross_total" class="text-lg font-bold text-slate-800">0</p>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-[9px] font-bold text-gray-400 uppercase">Density (Nett)</span>
-                                <p id="res_density_nett" class="text-lg font-black text-blue-600">0</p>
+                                <span class="text-xs font-bold text-slate-500 uppercase">{{ __('Density (Nett)') }}</span>
+                                <p id="res_density_nett" class="text-lg font-bold text-blue-600">0</p>
                             </div>
                             <div class="space-y-1">
-                                <span class="text-[9px] font-bold text-gray-400 uppercase">Density (Gross)</span>
-                                <p id="res_density_gross" class="text-lg font-black text-blue-600">0</p>
+                                <span class="text-xs font-bold text-slate-500 uppercase">{{ __('Density (Gross)') }}</span>
+                                <p id="res_density_gross" class="text-lg font-bold text-blue-600">0</p>
                             </div>
                         </div>
                     </div>
 
                     {{-- ACTION BUTTONS --}}
-                    <div class="flex items-center justify-between pt-8 border-t border-gray-50">
+                    <div class="flex items-center justify-between pt-8 border-t border-slate-50">
                         <a href="{{ route('customer.dashboard') }}"
-                            class="flex items-center gap-2 px-6 py-3 text-sm font-bold text-gray-400 transition-colors hover:text-gray-700">
-                            <i class="fa-solid fa-arrow-left"></i> Batal
+                            class="flex items-center gap-2 px-6 py-3 text-sm font-bold text-slate-500 transition-colors hover:text-slate-700">
+                            <i class="fa-solid fa-arrow-left"></i> {{ __('Cancel') }}
                         </a>
                         <button type="button" onclick="openVerifyModal()"
-                            class="px-10 py-4 text-sm font-black text-white transition-all bg-blue-600 shadow-xl rounded-2xl hover:bg-blue-700">
-                            Review Order <i class="ml-2 fa-solid fa-magnifying-glass"></i>
+                            class="px-10 py-4 text-sm font-bold text-white transition-all bg-blue-600 shadow-xl rounded-2xl hover:bg-blue-700">
+                            {{ __('Review Order') }} <i class="ml-2 fa-solid fa-magnifying-glass"></i>
                         </button>
                     </div>
                 </form>

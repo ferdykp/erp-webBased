@@ -1,5 +1,5 @@
-<div class="page-navigation-skeleton" role="status" aria-live="polite" aria-label="Memuat halaman">
-    <span class="sr-only">Memuat halaman…</span>
+<div class="page-navigation-skeleton" role="status" aria-live="polite" aria-label="{{ __('Memuat halaman') }}">
+    <span class="sr-only">{{ __('Memuat halaman…') }}</span>
     <div class="page-navigation-progress" aria-hidden="true"></div>
     <div class="page-skeleton-content" aria-hidden="true">
         <div class="page-skeleton-heading">

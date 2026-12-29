@@ -1,12 +1,12 @@
-<div class="overflow-x-auto">
-    <table class="app-data-table w-full text-left border-collapse min-w-[800px] lg:min-w-full">
+<div data-list-scroll>
+    <table class="app-data-table" data-list-table>
         <thead
-            class="bg-slate-50/50 text-xs font-black uppercase text-slate-500 tracking-widest border-b border-slate-50">
+            class="bg-slate-50/50 text-xs font-bold uppercase text-slate-500 tracking-wide border-b border-slate-50">
             <tr>
-                <th class="px-6 py-5 md:px-8">Company</th>
-                <th class="px-6 py-5">PIC Info</th>
-                <th class="px-6 py-5 text-center">Status</th>
-                <th class="px-6 py-5 text-right md:px-8">Action</th>
+                <th class="px-6 py-5 md:px-8">{{ __('Company') }}</th>
+                <th class="px-6 py-5">{{ __('PIC Info') }}</th>
+                <th class="px-6 py-5 text-center">{{ __('Status') }}</th>
+                <th class="px-6 py-5 text-right md:px-8">{{ __('Actions') }}</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-50">
@@ -30,38 +30,37 @@
                     </td>
                     <td class="px-6 py-5 text-center">
                         <span
-                            class="px-3 py-1 rounded-lg text-xs font-black uppercase {{ $customer->status == 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600' }}">
+                            class="px-3 py-1 rounded-lg text-xs font-bold uppercase {{ $customer->status == 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600' }}">
                             {{ $customer->status }}
                         </span>
                     </td>
                     <td class="px-6 py-5 text-right md:px-8">
-                        <div class="flex justify-end gap-2">
-                            <button aria-label="View {{ $customer->company_name }}" @click="openProfile = true; selectedCustomer = {{ json_encode($customer) }}"
-                                class="p-2.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
-                                <i class="fa-solid fa-eye"></i>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" @click="openProfile = true; selectedCustomer = {{ json_encode($customer) }}"
+                                class="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i> {{ __('View') }}
                             </button>
                             @if (in_array(auth('admin')->user()->role, ['superadmin']))
-                                <button aria-label="Edit {{ $customer->company_name }}" @click="selectedCustomer = {{ json_encode($customer) }}; selectedCustomer.address_line = selectedCustomer.addresses?.find(address => address.type === 'office')?.address_line ?? selectedCustomer.addresses?.[0]?.address_line ?? ''; openEdit = true"
-                                    class="p-2.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-xl transition-all">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </button>
-                                <button aria-label="Delete {{ $customer->company_name }}" @click="selectedCustomer = {{ json_encode($customer) }}; openDelete = true"
-                                    class="p-2.5 transition-all bg-white rounded-xl text-slate-500 border-slate-200 hover:text-rose-600 hover:border-rose-100 hover:bg-rose-50">
-                                    <i class="text-md fa-solid fa-trash-can"></i>
-                                </button>
+                                <x-row-menu label="More actions for {{ $customer->company_name }}">
+                                    <button type="button" role="menuitem" class="row-menu-item"
+                                        @click="selectedCustomer = {{ json_encode($customer) }}; selectedCustomer.address_line = selectedCustomer.addresses?.find(address => address.type === 'office')?.address_line ?? selectedCustomer.addresses?.[0]?.address_line ?? ''; openEdit = true"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{ __('Edit') }}</button>
+                                    <div class="row-menu-divider"></div>
+                                    <button type="button" role="menuitem" class="row-menu-item is-danger"
+                                        @click="selectedCustomer = {{ json_encode($customer) }}; openDelete = true"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> {{ __('Delete') }}</button>
+                                </x-row-menu>
                             @endif
                         </div>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="py-20 text-center text-slate-500">No customers found.</td>
+                    <td colspan="4" class="py-20 text-center text-slate-500">{{ __('No customers match these filters.') }}</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
 </div>
 
-<div class="p-6 bg-white border-t border-slate-50">
+<div data-list-footer>
     {{ $customers->links() }}
 </div>

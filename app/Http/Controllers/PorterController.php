@@ -3,13 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Porter;
+use App\Support\ListFilters;
 use Illuminate\Http\Request;
 
 class PorterController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $porters = Porter::latest()->paginate(10);
+        $query = ListFilters::search(Porter::latest(), ListFilters::term($request), ['name', 'phone']);
+        if (in_array($request->query('status'), ['active', 'inactive'], true)) {
+            $query->where('is_active', $request->query('status') === 'active');
+        }
+        $porters = $query->paginate(10)->withQueryString();
         return view('admin.porter.index', compact('porters'));
     }
 
@@ -32,7 +37,7 @@ class PorterController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.porter.index')->with('success', 'Porter added.');
+        return redirect()->route('admin.porter.index')->with('success', __('Porter added.'));
     }
 
     public function edit(Porter $porter)
@@ -54,23 +59,23 @@ class PorterController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.porter.index')->with('success', 'Porter updated.');
+        return redirect()->route('admin.porter.index')->with('success', __('Porter updated.'));
     }
 
     public function destroy(Porter $porter)
     {
         if (\App\Services\SuperadminAccess::overriding()) {
             app(\App\Services\AdminRecordHistory::class)->delete($porter);
-            return redirect()->route('admin.porter.index')->with('success','Record removed; its history was captured in the audit log.');
+            return redirect()->route('admin.porter.index')->with('success',__('Record removed; its history was captured in the audit log.'));
         }
 
         \Illuminate\Support\Facades\DB::transaction(function () use ($porter) {
             $porter = Porter::whereKey($porter->id)->lockForUpdate()->firstOrFail();
             if (\App\Models\Booking::where('porter_name', $porter->name)->exists() || \App\Models\BookingBatch::where('porter_name', $porter->name)->exists()) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['porter' => 'This porter is referenced by operational records. Deactivate the account instead.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['porter' => __('This porter is referenced by operational records. Deactivate the account instead.')]);
             }
             $porter->delete();
         });
-        return redirect()->route('admin.porter.index')->with('success', 'Porter moved to Trash.');
+        return redirect()->route('admin.porter.index')->with('success', __('Porter moved to Trash.'));
     }
 }

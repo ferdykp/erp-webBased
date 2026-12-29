@@ -356,3 +356,138 @@ body[data-app-ui] :is(button, a, [role="button"])[class*="hover:bg-gray-50"]:hov
         min-height: 2.75rem;
     }
 }
+
+/* Same look for every list table, overriding the per-page utility classes older pages carry. */
+table[data-list-table] {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: #334155;
+    font-size: 0.875rem;
+}
+table[data-list-table] thead { background-color: #f8fafc; }
+table[data-list-table] thead th {
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 0;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+table[data-list-table] tbody tr { background-color: #fff; border-bottom: 1px solid #f1f5f9; }
+table[data-list-table] tbody tr:hover { background-color: #f8fafc; }
+table[data-list-table] tbody td {
+    padding: 0.875rem 1rem;
+    border: 0;
+    border-radius: 0;
+    vertical-align: middle;
+}
+[data-list-shell] {
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+[data-list-shell] > [data-list-scroll] { overflow-x: auto; }
+[data-list-shell] > [data-list-footer] { padding: 0.875rem 1rem; border-top: 1px solid #f1f5f9; }
+html[data-list-view="card"] [data-list-shell] { background-color: #f8fafc; }
+
+/* List pages: one table markup, shown as a table or as cards (html[data-list-view], see list-view.js). */
+html[data-list-view="card"] table[data-list-table] {
+    display: block;
+    min-width: 0 !important;
+    width: 100%;
+    overflow: visible;
+}
+html[data-list-view="card"] table[data-list-table] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+html[data-list-view="card"] table[data-list-table] tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background-color: #f8fafc;
+}
+html[data-list-view="card"] table[data-list-table] tbody tr {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background-color: #fff;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+html[data-list-view="card"] table[data-list-table] tbody tr:last-child { border-bottom: 1px solid #e2e8f0; }
+html[data-list-view="card"] table[data-list-table] tbody tr:has(> [data-cell-role="full"]) { grid-column: 1 / -1; }
+html[data-list-view="card"] table[data-list-table] tbody td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    padding: 0.375rem 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+}
+html[data-list-view="card"] table[data-list-table] tbody td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+}
+html[data-list-view="card"] table[data-list-table] tbody td > * { min-width: 0; }
+html[data-list-view="card"] table[data-list-table] tbody td:empty { display: none; }
+html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="title"] {
+    order: -1;
+    justify-content: flex-start;
+    margin-bottom: 0.25rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-weight: 700;
+    text-align: left;
+}
+html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="actions"] {
+    order: 99;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f1f5f9;
+}
+html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="actions"] > * { flex-wrap: wrap; justify-content: flex-end; }
+html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="full"] { justify-content: center; text-align: center; }
+html[data-list-view="card"] table[data-list-table] tbody td:is([data-cell-role="title"], [data-cell-role="actions"], [data-cell-role="full"])::before { content: none; }
+@media (max-width: 639px) {
+    html[data-list-view="card"] body[data-app-ui] main table[data-list-table] { overflow-x: visible; }
+}
+
+.row-menu-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    color: #334155;
+    font-size: 0.875rem;
+    text-align: left;
+    white-space: nowrap;
+}
+.row-menu-item:hover { background-color: #f1f5f9; }
+.row-menu-item > i { width: 1rem; color: #94a3b8; text-align: center; }
+.row-menu-item.is-danger, .row-menu-item.is-danger > i { color: #b91c1c; }
+.row-menu-item.is-danger:hover { background-color: #fef2f2; }
+.row-menu-divider { margin: 0.25rem 0; border-top: 1px solid #f1f5f9; }

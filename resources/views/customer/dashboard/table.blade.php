@@ -1,16 +1,16 @@
-<div class="overflow-x-auto">
-    <table class="app-data-table w-full border-collapse">
+<div data-list-scroll>
+    <table class="app-data-table" data-list-table>
         <thead>
             <tr class="text-left border-b border-slate-50">
-                <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-widest">Ticket Information
+                <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Ticket Information') }}
                 </th>
-                <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-widest">Products & Details
+                <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Products & Details') }}
                 </th>
-                {{-- <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-widest text-center">Schedule
+                {{-- <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-center">Schedule
                 </th> --}}
-                <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-widest text-center">Status
+                <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-center">{{ __('Status') }}
                 </th>
-                <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-widest text-right">Actions
+                <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-right">{{ __('Actions') }}
                 </th>
             </tr>
         </thead>
@@ -22,11 +22,10 @@
                     <td class="px-8 py-6">
                         <div class="flex flex-col">
                             <span
-                                class="inline-block px-3 py-1 mb-1 text-sm font-black tracking-tight text-blue-600 rounded-lg bg-blue-50 w-fit">
+                                class="inline-block px-3 py-1 mb-1 text-sm font-bold tracking-tight text-blue-600 rounded-lg bg-blue-50 w-fit">
                                 #{{ $booking->booking_code }}
                             </span>
-                            <span class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Order ID:
-                                00{{ $booking->id }}</span>
+                            <span class="text-xs text-slate-500 font-bold uppercase tracking-tighter">{{ __('Order ID: 00') }}{{ $booking->id }}</span>
                         </div>
                     </td>
 
@@ -38,7 +37,7 @@
                                     <p class="text-sm font-bold leading-tight text-slate-800">
                                         {{ $product->product_name }}</p>
                                     <p class="text-xs text-slate-500 font-medium">{{ \App\Support\NumberFormatter::integer($product->quantity) }}
-                                        {{ $product->unit }} • Min Dose: {{ \App\Support\NumberFormatter::smart($product->dmin, 4) }}• Max Dose:
+                                        {{ $product->unit }} {{ __('• Min Dose:') }} {{ \App\Support\NumberFormatter::smart($product->dmin, 4) }}{{ __('• Max Dose:') }}
                                         {{ $product->dmax !== null ? \App\Support\NumberFormatter::smart($product->dmax, 4) : '-' }}</p>
                                 </div>
                             @endforeach
@@ -50,7 +49,7 @@
                         @if ($booking->slot)
                             <div class="text-center">
                                 <p class="text-sm font-bold text-slate-800">
-                                    {{ \Carbon\Carbon::parse($booking->slot->date)->format('d M Y') }}</p>
+                                    {{ \Carbon\Carbon::parse($booking->slot->date)->translatedFormat('d M Y') }}</p>
                                 <p class="text-xs text-slate-500 font-semibold">{{ $booking->slot->start_time }} -
                                     {{ $booking->slot->end_time }}</p>
                             </div>
@@ -61,30 +60,7 @@
 
                     {{-- STATUS --}}
                     <td class="px-8 py-6">
-                        @php
-                            $statusStyles = match ($booking->status) {
-                                'pending' => 'bg-amber-50 text-amber-600 border-amber-100',
-                                'approved' => 'bg-emerald-50 text-emerald-600 border-emerald-100',
-                                'processing' => 'bg-indigo-50 text-indigo-600 border-indigo-100',
-                                'completed' => 'bg-blue-50 text-blue-600 border-blue-100',
-                                default => 'bg-slate-50 text-slate-500 border-slate-100',
-                            };
-
-                            $statusLabel = match ($booking->status) {
-                                'pending' => 'Product Has Not Arrived',
-                                'approved' => 'Product Arrived',
-                                'processing' => 'Processing',
-                                'completed' => 'Completed',
-                                default => ucfirst($booking->status),
-                            };
-                        @endphp
-
-                        <div class="flex justify-center">
-                            <span
-                                class="px-4 py-1.5 text-xs font-black uppercase tracking-widest rounded-full border {{ $statusStyles }}">
-                                {{ $statusLabel }}
-                            </span>
-                        </div>
+                        <div class="flex justify-center"><x-customer-status :booking="$booking" progress /></div>
                     </td>
 
                     {{-- ACTION --}}
@@ -99,8 +75,8 @@
                 <tr>
                     <td colspan="5" class="py-20 text-center">
                         <div class="flex flex-col items-center">
-                            <i class="mb-4 text-5xl text-slate-100 fa-solid fa-inbox"></i>
-                            <p class="font-bold text-slate-500">No bookings found</p>
+                            <i class="mb-4 text-3xl text-slate-100 fa-solid fa-inbox"></i>
+                            <p class="font-bold text-slate-500">{{ __('No bookings found') }}</p>
                             <a href="{{ route('customer.booking.create') }}"
                                 class="mt-2 text-sm font-bold text-blue-600 hover:underline">Start your first booking
                                 &rarr;</a>
@@ -112,7 +88,7 @@
     </table>
 </div>
 
-<div class="px-6 py-4 border-t border-slate-50">
+<div data-list-footer>
     {{ $data->withQueryString()->links() }}
 </div>
 

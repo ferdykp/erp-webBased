@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -56,8 +58,8 @@ class UserCustomController extends Controller
             'phone' => $request->phone,
         ]);
 
-        // return back()->with('success', 'Profil berhasil diperbarui!');
-        return redirect()->route('customer.profile')->with('success', 'Profile Change');
+        // return back()->with('success', __('Profil berhasil diperbarui!'));
+        return redirect()->route('customer.profile')->with('success', __('Profile Change'));
     }
 
     public function edit()
@@ -82,10 +84,10 @@ class UserCustomController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return back()->with('success', 'Password changed.');
+        return back()->with('success', __('Password changed.'));
     }
 
-    public function history()
+    public function history(Request $request)
     {
         // Ambil user yang sedang login menggunakan auth standar
         $user = auth('customer')->user();
@@ -99,10 +101,11 @@ class UserCustomController extends Controller
             return redirect()->route('customer.profile.complete');
         }
 
-        $history = \App\Models\Booking::where('customer_id', $user->customer->id)
-            ->with(['products'])
-            ->latest()
-            ->paginate(10);
+        $query = \App\Models\Booking::where('customer_id', $user->customer->id)->with(['products', 'dispatchRecord'])->latest();
+        ListFilters::search($query, ListFilters::term($request), ['booking_code', 'products.product_name']);
+        ListFilters::exact($query, $request->query('status'), ['pending', 'approved', 'processing', 'completed']);
+        ListFilters::dates($query, $request);
+        $history = $query->paginate(10)->withQueryString();
 
         return view('customer.booking.history', compact('history', 'user'));
     }

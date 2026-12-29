@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use App\Services\SuperadminAccess;
 
 use App\Models\Booking;
@@ -94,6 +96,8 @@ class AdminBookingController extends Controller
 
         $query = $base->with(['customer.contacts', 'products', 'batches', 'pallets', 'placementDetails', 'dispatchRecord', 'palletContents.pallet']);
 
+        ListFilters::dates($query, $request);
+
         if ($view === 'incoming') {
 
             $query->whereIn('status', ['pending', 'approved'])->whereNull('arrival_time')->whereDoesntHave('placementDetails');
@@ -171,7 +175,7 @@ class AdminBookingController extends Controller
 
                 throw \Illuminate\Validation\ValidationException::withMessages([
 
-                    'status' => 'Use the authorized receiving, approval, production, quality or dispatch workflow to change this status.',
+                    'status' => __('Use the authorized receiving, approval, production, quality or dispatch workflow to change this status.'),
 
                 ]);
             }
@@ -184,7 +188,7 @@ class AdminBookingController extends Controller
 
                 throw \Illuminate\Validation\ValidationException::withMessages([
 
-                    'status' => 'Cancellation requires an authorized inventory and production reconciliation.',
+                    'status' => __('Cancellation requires an authorized inventory and production reconciliation.'),
 
                 ]);
             }
@@ -192,7 +196,7 @@ class AdminBookingController extends Controller
             $booking->update(['status' => $target]);
         }, 3);
 
-        return back()->with('success', 'Order status updated.');
+        return back()->with('success', __('Order status updated.'));
     }
 
     public function businessIndex(Request $request)
@@ -222,6 +226,12 @@ class AdminBookingController extends Controller
                 });
             })
 
+            ->tap(fn ($query) => ListFilters::dates($query, $request))
+            ->tap(fn ($query) => match ($request->query('status')) {
+                'active' => $query->where('status', 'active'),
+                'inactive' => $query->where('status', '!=', 'active'),
+                default => $query,
+            })
             ->latest()
 
             ->paginate(10)
@@ -339,7 +349,7 @@ class AdminBookingController extends Controller
 
         $line = strtoupper(trim($validated['line']));
         if ($line === '') {
-            throw \Illuminate\Validation\ValidationException::withMessages(['line' => 'Line is required.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['line' => __('Line is required.')]);
         }
 
         $created = DB::table('pallets')->insertOrIgnore([
@@ -407,9 +417,7 @@ class AdminBookingController extends Controller
 
         return back()->with(
             'success',
-            "Generation complete: {$result['created']} new locations, "
-                . "{$result['restored']} restored, "
-                . "{$result['existing']} already existed."
+            __('Generation complete: :created new locations, :restored restored, :existing already existed.', $result)
         );
     }
 
@@ -423,12 +431,12 @@ class AdminBookingController extends Controller
                 $pallet->delete();
             }, 3);
 
-            return back()->with('success', 'Pallet location deleted.');
+            return back()->with('success', __('Pallet location deleted.'));
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()->with('error', $e->validator->errors()->first());
         } catch (\Illuminate\Database\QueryException $e) {
             report($e);
-            return back()->with('error', 'This location is still referenced by other records and cannot be deleted.');
+            return back()->with('error', __('This location is still referenced by other records and cannot be deleted.'));
         }
     }
 
@@ -448,12 +456,12 @@ class AdminBookingController extends Controller
                 return $slots->count();
             }, 3);
 
-            return back()->with('success', "Line {$line} and {$count} slots deleted.");
+            return back()->with('success', __('Line :line and :count slots deleted.', ['line' => $line, 'count' => $count]));
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()->with('error', $e->validator->errors()->first());
         } catch (\Illuminate\Database\QueryException $e) {
             report($e);
-            return back()->with('error', 'This line is still referenced by other records and cannot be deleted.');
+            return back()->with('error', __('This line is still referenced by other records and cannot be deleted.'));
         }
     }
 
@@ -469,7 +477,7 @@ class AdminBookingController extends Controller
             ->where('status', 'placed')->exists()
         ) {
             throw \Illuminate\Validation\ValidationException::withMessages([
-                'location' => 'Lokasi masih berisi barang atau memiliki placement aktif. Selesaikan operasional terlebih dahulu.',
+                'location' => __('Lokasi masih berisi barang atau memiliki placement aktif. Selesaikan operasional terlebih dahulu.'),
             ]);
         }
     }
@@ -615,7 +623,7 @@ class AdminBookingController extends Controller
             }
         }
 
-        return redirect()->route('admin.bookings')->with('success', 'Order #' . $booking->booking_code . ' created.');
+        return redirect()->route('admin.bookings')->with('success', __('Order #:code created.', ['code' => $booking->booking_code]));
     }
 
     /**
@@ -630,7 +638,7 @@ class AdminBookingController extends Controller
 
         $booking = Booking::with('products')->findOrFail($id);
 
-        abort_unless(\App\Services\WorkflowState::canEdit($booking), 409, 'This order is locked because its workflow has advanced.');
+        abort_unless(\App\Services\WorkflowState::canEdit($booking), 409, __('This order is locked because its workflow has advanced.'));
 
         // Ambil data customer untuk dropdown
 
@@ -802,7 +810,7 @@ class AdminBookingController extends Controller
 
                 ->firstOrFail();
 
-            abort_unless(\App\Services\WorkflowState::canEdit($booking), 409, 'This order is locked because receiving has started.');
+            abort_unless(\App\Services\WorkflowState::canEdit($booking), 409, __('This order is locked because receiving has started.'));
 
             $product = BookingProduct::query()
 
@@ -873,7 +881,7 @@ class AdminBookingController extends Controller
 
                     if (! $same) {
 
-                        $errors[$field] = 'This field is locked after receiving or operations. Use the authorized correction workflow.';
+                        $errors[$field] = __('This field is locked after receiving or operations. Use the authorized correction workflow.');
                     }
                 }
 
@@ -885,7 +893,7 @@ class AdminBookingController extends Controller
 
                 ) {
 
-                    $errors['created_at'] = 'The booking date cannot be changed after receiving.';
+                    $errors['created_at'] = __('The booking date cannot be changed after receiving.');
                 }
 
                 if ($errors !== []) {
@@ -913,7 +921,7 @@ class AdminBookingController extends Controller
 
                     throw \Illuminate\Validation\ValidationException::withMessages([
 
-                        'payment_status' => 'No administrative changes were submitted.',
+                        'payment_status' => __('No administrative changes were submitted.'),
 
                     ]);
                 }
@@ -1151,7 +1159,7 @@ class AdminBookingController extends Controller
 
             ) {
 
-                throw \Illuminate\Validation\ValidationException::withMessages(['allocations' => 'The allocation has changed. Reload and check the ordered quantities.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['allocations' => __('The allocation has changed. Reload and check the ordered quantities.')]);
             }
 
             $allocations = [];
@@ -1162,7 +1170,7 @@ class AdminBookingController extends Controller
 
                 $slot = Pallet::where('line', $line)->where('slot_section', $data['petaks'][$i])->first();
 
-                if (!$slot) throw \Illuminate\Validation\ValidationException::withMessages(['lines' => 'The selected warehouse location does not exist.']);
+                if (!$slot) throw \Illuminate\Validation\ValidationException::withMessages(['lines' => __('The selected warehouse location does not exist.')]);
 
                 $qty = $manual ? intdiv((int) $product->quantity, $count) + ($i < $product->quantity % $count ? 1 : 0)
 
@@ -1178,7 +1186,7 @@ class AdminBookingController extends Controller
 
         return redirect()->route('admin.workspace.show', ['booking' => $bookingId, 'stage' => 'preparation'])
 
-            ->with('success', 'Goods received. The order is ready for production setup.');
+            ->with('success', __('Goods received. The order is ready for production setup.'));
     }
 
     public function productPhoto(int $id)
@@ -1230,7 +1238,7 @@ class AdminBookingController extends Controller
 
         // Gunakan relokasi resmi pada OperationsEnhancementController.
 
-        return back()->with('error', 'Use Warehouse → Goods Transfer to keep location and stock history.');
+        return back()->with('error', __('Use Warehouse → Goods Transfer to keep location and stock history.'));
     }
 
     public function finishIndex()
@@ -1306,7 +1314,7 @@ class AdminBookingController extends Controller
             }
         }, 3);
 
-        return back()->with('success', "{$added} new slots added to Line {$line}. Existing locations were not changed.");
+        return back()->with('success', __(':count new slots added to Line :line. Existing locations were not changed.', ['count' => $added, 'line' => $line]));
     }
 
     public function destroy(int $id)
@@ -1321,7 +1329,7 @@ class AdminBookingController extends Controller
 
             if (!\App\Services\WorkflowState::canArchive($booking)) {
 
-                throw \Illuminate\Validation\ValidationException::withMessages(['booking' => 'An order with production currently in progress cannot be moved to Trash.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['booking' => __('An order with production currently in progress cannot be moved to Trash.')]);
             }
 
             $warehouseManifest=\App\Services\WarehouseInventory::archiveBookingStock($booking);
@@ -1333,7 +1341,7 @@ class AdminBookingController extends Controller
             DB::table('trash_entries')->where('id',$entry->id)->update(['snapshot'=>json_encode($snapshot,JSON_THROW_ON_ERROR),'updated_at'=>now()]);
         }, 3);
 
-        return redirect()->route('admin.bookings')->with('success', 'Order moved to Trash. Its warehouse stock was removed from active inventory and can be restored with the order.');
+        return redirect()->route('admin.bookings')->with('success', __('Order moved to Trash. Its warehouse stock was removed from active inventory and can be restored with the order.'));
     }
 
     public function getBookingCodeByDate(Request $request)

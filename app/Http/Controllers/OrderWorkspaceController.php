@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+
 use App\Models\Booking;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -9,18 +10,10 @@ use App\Models\BookingBatch;
 
 class OrderWorkspaceController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): \Illuminate\Http\RedirectResponse
     {
-        $orders = Booking::query()->where('booking_type', 'regular')->with('customer')
-            ->when($request->filled('search'), function ($q) use ($request) {
-                $term = trim((string) $request->input('search'));
-                $q->where(function ($inner) use ($term) {
-                    $inner->where('booking_code', 'like', "%{$term}%")
-                        ->orWhereHas('customer', fn ($c) => $c->where('company_name', 'like', "%{$term}%"));
-                });
-            })->latest()->paginate(20)->withQueryString();
-
-        return view('admin.workspace.index', compact('orders'));
+        // Single order list lives at admin.bookings; keep this URL working for old links.
+        return redirect()->route('admin.bookings', $request->only(['search', 'from', 'to']));
     }
 
     public function show(Request $request, Booking $booking): View
@@ -35,11 +28,19 @@ class OrderWorkspaceController extends Controller
         $record = \App\Models\DosimeterRecord::with('details')->where('booking_id', $booking->id)->first();
         $hasDosimetry = $record && $record->tablet_quantity > 0 && $record->details->count() === (int) $record->tablet_quantity && !$record->details->contains(fn($d) => blank($d->dosimeter_number) || $d->absorbance === null || $d->dose_kgy === null);
         $nextStage = !$isReceived ? 'receiving' : ($remaining > 0 ? 'preparation' : (!$batchesFinished ? 'irradiation' : (!$hasDosimetry ? 'quality' : ($dispatch?->status === 'dispatched' ? 'summary' : 'handover'))));
+        $done = [
+            'receiving' => $isReceived,
+            'preparation' => $booking->batches->isNotEmpty() && $remaining <= 0,
+            'irradiation' => $batchesFinished,
+            'quality' => $hasDosimetry,
+            'documents' => $booking->status === 'completed',
+            'handover' => $dispatch?->status === 'dispatched',
+        ];
         $stage = $request->input('stage', 'summary');
         if (!in_array($stage, ['summary','receiving','preparation','irradiation','quality','documents', 'handover'], true)) {
             $stage = 'summary';
         }
-        return view('admin.workspace.show', compact('booking', 'stage', 'dispatch', 'hasDosimetry', 'isReceived', 'batchesFinished', 'nextStage'));
+        return view('admin.workspace.show', compact('booking', 'stage', 'dispatch', 'hasDosimetry', 'isReceived', 'batchesFinished', 'nextStage', 'done'));
     }
 
     public function productionBoard(Request $request): View
@@ -79,24 +80,7 @@ class OrderWorkspaceController extends Controller
     public function tasks(): View
     {
         $role = auth('admin')->user()->role;
-        $tasks = collect();
-        if (in_array($role, ['cargo_admin', 'superadmin'], true)) {
-            $tasks = $tasks->concat(Booking::with('customer')->where('status', 'pending')->whereNull('arrival_time')->latest()->limit(30)->get()
-                ->map(fn ($b) => ['booking' => $b, 'stage' => 'receiving', 'title' => 'Receive goods and assign warehouse locations', 'label' => 'Receiving']));
-        }
-        if (in_array($role, ['production', 'superadmin', 'manager'], true)) {
-            $tasks = $tasks->concat(Booking::with('customer')
-                ->where('booking_type', 'regular')
-                ->whereNotNull('arrival_time')
-                ->whereIn('status', ['pending', 'approved', 'processing'])
-                ->latest()->limit(50)->get()
-                ->map(fn ($b) => [
-                    'booking' => $b,
-                    'stage' => $b->batches()->exists() ? 'irradiation' : 'preparation',
-                    'title' => $b->batches()->exists() ? 'Continue irradiation work' : 'Create batches and set machine parameters',
-                    'label' => 'Production',
-                ]));
-        }
+        $tasks = \App\Services\WorkflowState::tasksFor($role);
         return view('admin.workspace.tasks', compact('tasks', 'role'));
     }
 }

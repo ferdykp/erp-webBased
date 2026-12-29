@@ -4,19 +4,19 @@
     $config = [
         'pending' => [
             'bg' => 'bg-amber-50',
-            'text' => 'text-amber-600',
+            'text' => 'text-amber-700',
             'dot' => 'bg-amber-500',
             'label' => $received ? 'Ready for Production' : 'Awaiting Goods',
         ],
         'approved' => [
             'bg' => 'bg-emerald-50',
-            'text' => 'text-emerald-600',
+            'text' => 'text-emerald-700',
             'dot' => 'bg-emerald-500',
             'label' => $received ? 'Ready for Production' : 'Awaiting Goods',
         ],
         'processing' => [
             'bg' => 'bg-blue-50',
-            'text' => 'text-blue-600',
+            'text' => 'text-blue-700',
             'dot' => 'bg-blue-500',
             'label' => 'Processing',
         ],
@@ -26,11 +26,11 @@
             'dot' => 'bg-slate-500',
             'label' => 'Completed',
         ],
-    ][$status] ?? ['bg' => 'bg-gray-50', 'text' => 'text-gray-600', 'dot' => 'bg-gray-500', 'label' => 'Unknown'];
+    ][$status] ?? ['bg' => 'bg-slate-100', 'text' => 'text-slate-700', 'dot' => 'bg-slate-500', 'label' => 'Unknown'];
 @endphp
 
 <span
-    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest {{ $config['bg'] }} {{ $config['text'] }}">
+    class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold {{ $config['bg'] }} {{ $config['text'] }}">
     <span class="w-1.5 h-1.5 rounded-full {{ $config['dot'] }} {{ $status == 'pending' ? 'animate-pulse' : '' }}"></span>
-    {{ $config['label'] }}
+    {{ __($config['label']) }}
 </span>

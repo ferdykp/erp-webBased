@@ -72,7 +72,7 @@ class OrderDispatchController extends Controller
             }
             if ($existingDispatch?->status === 'dispatched') {
                 throw ValidationException::withMessages([
-                    'dispatch' => 'This order has already been dispatched.',
+                    'dispatch' => __('This order has already been dispatched.'),
                 ]);
             }
 
@@ -83,7 +83,7 @@ class OrderDispatchController extends Controller
 
             if ($contents->isEmpty()) {
                 throw ValidationException::withMessages([
-                    'dispatch' => 'No stored goods found for this order.',
+                    'dispatch' => __('No stored goods found for this order.'),
                 ]);
             }
 
@@ -100,7 +100,7 @@ class OrderDispatchController extends Controller
             foreach ($locked->products as $product) {
                 $stored = $contents->where('booking_product_id', $product->id);
                 if ((int) $stored->sum('quantity') !== (int) $product->quantity || $stored->contains(fn($row) => $row->unit !== $product->unit)) {
-                    throw ValidationException::withMessages(['dispatch' => 'Stored product quantities or units do not match the order. Reconcile inventory first.']);
+                    throw ValidationException::withMessages(['dispatch' => __('Stored product quantities or units do not match the order. Reconcile inventory first.')]);
                 }
             }
             $expectedQty = (int) $locked->products()->sum('quantity');
@@ -109,7 +109,7 @@ class OrderDispatchController extends Controller
             if ($actualQty <= 0 || $actualQty !== $expectedQty) {
                 throw ValidationException::withMessages([
                     'dispatch' =>
-                    'Stored quantity does not match the order. ' .
+                    __('Stored quantity does not match the order. ') .
                         'Check inventory before dispatch.',
                 ]);
             }
@@ -134,7 +134,7 @@ class OrderDispatchController extends Controller
                 ) {
                     throw ValidationException::withMessages([
                         'dispatch' =>
-                        'Warehouse inventory is inconsistent. ' .
+                        __('Warehouse inventory is inconsistent. ') .
                             'Please check the affected slots.',
                     ]);
                 }
@@ -148,7 +148,7 @@ class OrderDispatchController extends Controller
 
                 foreach ($orderContents->groupBy('booking_product_id') as $productId => $rows) {
                     if ((int) $placements->where('status', 'placed')->where('booking_product_id', $productId)->sum('quantity') !== (int) $rows->sum('quantity')) {
-                        throw ValidationException::withMessages(['dispatch' => 'Product placement records need reconciliation before dispatch.']);
+                        throw ValidationException::withMessages(['dispatch' => __('Product placement records need reconciliation before dispatch.')]);
                     }
                 }
                 $placementQty = (int) $placements
@@ -160,7 +160,7 @@ class OrderDispatchController extends Controller
                 if ($placementQty !== $orderQty) {
                     throw ValidationException::withMessages([
                         'dispatch' =>
-                        'Stored goods do not match their placement records.',
+                        __('Stored goods do not match their placement records.'),
                     ]);
                 }
 
@@ -238,7 +238,7 @@ class OrderDispatchController extends Controller
 
         return redirect()
             ->route('admin.dispatch.show', $booking)
-            ->with('success', 'Goods dispatched successfully.');
+            ->with('success', __('Goods dispatched successfully.'));
     }
 
 
@@ -261,7 +261,7 @@ class OrderDispatchController extends Controller
             $booking->status !== 'completed'
         ) {
             throw ValidationException::withMessages([
-                'dispatch' => 'Complete production before dispatch.',
+                'dispatch' => __('Complete production before dispatch.'),
             ]);
         }
 
@@ -277,7 +277,7 @@ class OrderDispatchController extends Controller
 
         if ($batches->isEmpty()) {
             throw ValidationException::withMessages([
-                'dispatch' => 'No production batches found.',
+                'dispatch' => __('No production batches found.'),
             ]);
         }
 
@@ -285,14 +285,14 @@ class OrderDispatchController extends Controller
             fn($batch) => $batch->status !== 'done'
         )) {
             throw ValidationException::withMessages([
-                'dispatch' => 'All production batches must be completed.',
+                'dispatch' => __('All production batches must be completed.'),
             ]);
         }
 
         $orderedByUnit = $booking->products->groupBy('unit')->map(fn($rows) => (int) $rows->sum('quantity'))->sortKeys()->all();
         $batchedByUnit = $batches->groupBy('unit')->map(fn($rows) => (int) $rows->sum('quantity'))->sortKeys()->all();
         if ($orderedByUnit !== $batchedByUnit) {
-            throw ValidationException::withMessages(['dispatch' => 'Production batch quantities do not match the order by unit. Reconcile the production records before dispatch.']);
+            throw ValidationException::withMessages(['dispatch' => __('Production batch quantities do not match the order by unit. Reconcile the production records before dispatch.')]);
         }
 
         /*

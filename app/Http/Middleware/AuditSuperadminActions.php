@@ -14,7 +14,7 @@ class AuditSuperadminActions
     {
         if ($request->boolean('superadmin_override')) {
             abort_unless(SuperadminAccess::isSuperadmin(),403);
-            throw \Illuminate\Validation\ValidationException::withMessages(['workflow'=>'Workflow override is disabled. Completed stages cannot be reopened.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['workflow'=>__('Workflow override is disabled. Completed stages cannot be reopened.')]);
         }
         if (!auth('admin')->check() || $request->isMethodSafe() || $request->routeIs('admin.logout')) return $next($request);
         $actor = auth('admin')->id();

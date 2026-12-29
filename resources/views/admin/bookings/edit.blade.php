@@ -35,7 +35,7 @@
 
                 <div>
                     <h1 class="text-2xl font-bold tracking-tight text-slate-900">
-                        Edit Booking
+                        {{ __('Edit Booking') }}
                     </h1>
 
                     <p class="mt-1 text-sm text-slate-500">
@@ -50,13 +50,13 @@
                 <span
                     class="inline-flex items-center self-start gap-2 px-4 py-2 text-xs font-semibold border rounded-full border-amber-200 bg-amber-50 text-amber-800">
                     <i class="fa-solid fa-lock"></i>
-                    Operational Data Locked
+                    {{ __('Operational Data Locked') }}
                 </span>
             @else
                 <span
                     class="inline-flex items-center self-start gap-2 px-4 py-2 text-xs font-semibold border rounded-full border-emerald-200 bg-emerald-50 text-emerald-800">
                     <i class="fa-solid fa-pen-to-square"></i>
-                    Editable
+                    {{ __('Editable') }}
                 </span>
             @endif
         </div>
@@ -70,15 +70,11 @@
 
                     <div>
                         <h2 class="text-sm font-bold text-amber-950">
-                            This booking is already in operations
+                            {{ __('This booking is already in operations') }}
                         </h2>
 
                         <p class="mt-1 text-sm leading-relaxed text-amber-800">
-                            Customer, product, quantity, dimensions, weight,
-                            dose and booking date are locked to keep
-                            Warehouse, Production and Quality consistent.
-                            Payment details can still be updated by
-                            authorized users.
+                            {{ __('Customer, product, quantity, dimensions, weight, dose and booking date are locked to keep Warehouse, Production and Quality consistent. Payment details can still be updated by authorized users.') }}
                         </p>
                     </div>
                 </div>
@@ -96,11 +92,11 @@
                     <div class="flex items-center justify-between gap-3">
                         <div>
                             <h2 class="text-base font-bold text-slate-900">
-                                Booking Information
+                                {{ __('Booking Information') }}
                             </h2>
 
                             <p class="mt-1 text-xs text-slate-500">
-                                Operational details cannot be changed from this page.
+                                {{ __('Operational details cannot be changed from this page.') }}
                             </p>
                         </div>
 
@@ -111,42 +107,42 @@
                 <div class="grid gap-5 p-6 sm:grid-cols-2 lg:grid-cols-3">
 
                     <div>
-                        <p class="{{ $labelClass }}">Customer</p>
+                        <p class="{{ $labelClass }}">{{ __('Customer') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
                             {{ $booking->customer?->company_name ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Booking Date</p>
+                        <p class="{{ $labelClass }}">{{ __('Booking Date') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
-                            {{ $booking->created_at?->format('d M Y') ?? '-' }}
+                            {{ $booking->created_at?->translatedFormat('d M Y') ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Arrival Date</p>
+                        <p class="{{ $labelClass }}">{{ __('Arrival Date') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
-                            {{ $booking->arrival_time ? \Carbon\Carbon::parse($booking->arrival_time)->format('d M Y H:i') : 'Not received' }}
+                            {{ $booking->arrival_time ? \Carbon\Carbon::parse($booking->arrival_time)->translatedFormat('d M Y H:i') : 'Not received' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Product</p>
+                        <p class="{{ $labelClass }}">{{ __('Product') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
                             {{ $product?->product_name ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Product Type</p>
+                        <p class="{{ $labelClass }}">{{ __('Product Type') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
                             {{ $product?->product_type ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Quantity</p>
+                        <p class="{{ $labelClass }}">{{ __('Quantity') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
                             {{ number_format((int) ($product?->quantity ?? 0)) }}
                             {{ $product?->unit ?? '' }}
@@ -154,26 +150,26 @@
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Dose Range</p>
+                        <p class="{{ $labelClass }}">{{ __('Dose Range') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
                             {{ $product?->dmin ?? '-' }}
                             –
                             {{ $product?->dmax ?? '-' }}
-                            kGy
+                            {{ __('kGy') }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Dimensions</p>
+                        <p class="{{ $labelClass }}">{{ __('Dimensions') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
                             {{ $product?->dimension_pack ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="{{ $labelClass }}">Gross Weight / Pcs</p>
+                        <p class="{{ $labelClass }}">{{ __('Gross Weight / Pcs') }}</p>
                         <p class="text-sm font-semibold text-slate-900">
-                            {{ $product?->gross_weight_per_pcs ?? '-' }} kg
+                            {{ $product?->gross_weight_per_pcs ?? '-' }} {{ __('kg') }}
                         </p>
                     </div>
 
@@ -195,11 +191,11 @@
 
                         <div>
                             <h2 class="text-base font-bold text-slate-900">
-                                Financial Information
+                                {{ __('Financial Information') }}
                             </h2>
 
                             <p class="mt-1 text-xs text-slate-500">
-                                Update the price and payment status.
+                                {{ __('Update the price and payment status.') }}
                             </p>
                         </div>
                     </div>
@@ -209,17 +205,17 @@
 
                     <div>
                         <label for="payment_status" class="{{ $labelClass }}">
-                            Payment Status
+                            {{ __('Payment Status') }}
                         </label>
 
                         <select id="payment_status" name="payment_status" required class="{{ $inputClass }}">
 
                             <option value="unpaid" @selected(old('payment_status', $booking->payment_status) === 'unpaid')>
-                                Unpaid
+                                {{ __('Unpaid') }}
                             </option>
 
                             <option value="paid" @selected(old('payment_status', $booking->payment_status) === 'paid')>
-                                Paid
+                                {{ __('Paid') }}
                             </option>
 
                         </select>
@@ -231,7 +227,7 @@
 
                     <div>
                         <label for="total_price" class="{{ $labelClass }}">
-                            Total Price (IDR)
+                            {{ __('Total Price (IDR)') }}
                         </label>
 
                         <input type="number" id="total_price" name="total_price" min="0" step="0.01"
@@ -250,13 +246,13 @@
 
                     <a href="{{ route('admin.bookings') }}"
                         class="px-5 py-3 text-sm font-semibold text-center transition border rounded-xl border-slate-200 text-slate-600 hover:bg-slate-50">
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
 
                     <button type="submit"
                         class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-white transition bg-blue-600 rounded-xl hover:bg-blue-700">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        Save Financial Changes
+                        {{ __('Save Financial Changes') }}
                     </button>
 
                 </div>
@@ -277,7 +273,7 @@
                     <div class="px-6 py-5 border-b border-slate-100">
                         <h2 class="text-base font-bold text-slate-900">
                             <i class="mr-2 text-blue-600 fa-solid fa-building"></i>
-                            General Information
+                            {{ __('General Information') }}
                         </h2>
                     </div>
 
@@ -285,7 +281,7 @@
 
                         <div>
                             <label for="customer_id" class="{{ $labelClass }}">
-                                Customer
+                                {{ __('Customer') }}
                             </label>
 
                             <select name="customer_id" id="customer_id" required class="{{ $inputClass }}">
@@ -301,7 +297,7 @@
 
                         <div>
                             <label for="created_at" class="{{ $labelClass }}">
-                                Booking Date
+                                {{ __('Booking Date') }}
                             </label>
 
                             <input type="date" name="created_at" id="created_at"
@@ -311,7 +307,7 @@
 
                         <div class="sm:col-span-2">
                             <label class="{{ $labelClass }}">
-                                Booking Code
+                                {{ __('Booking Code') }}
                             </label>
 
                             <div
@@ -320,7 +316,7 @@
                             </div>
 
                             <p class="mt-2 text-xs text-slate-500">
-                                Booking code dikelola otomatis oleh sistem.
+                                {{ __('Booking code dikelola otomatis oleh sistem.') }}
                             </p>
                         </div>
 
@@ -333,7 +329,7 @@
                     <div class="px-6 py-5 border-b border-slate-100">
                         <h2 class="text-base font-bold text-slate-900">
                             <i class="mr-2 text-blue-600 fa-solid fa-box"></i>
-                            Product Information
+                            {{ __('Product Information') }}
                         </h2>
                     </div>
 
@@ -341,7 +337,7 @@
 
                         <div>
                             <label for="product_name" class="{{ $labelClass }}">
-                                Product Name
+                                {{ __('Product Name') }}
                             </label>
 
                             <input type="text" name="product_name" id="product_name"
@@ -351,7 +347,7 @@
 
                         <div>
                             <label for="product_type" class="{{ $labelClass }}">
-                                Product Type
+                                {{ __('Product Type') }}
                             </label>
 
                             <input type="text" name="product_type" id="product_type"
@@ -361,7 +357,7 @@
 
                         <div>
                             <label for="quantity" class="{{ $labelClass }}">
-                                Quantity
+                                {{ __('Quantity') }}
                             </label>
 
                             <input type="number" name="quantity" id="quantity" min="1" step="1"
@@ -370,7 +366,7 @@
 
                         <div>
                             <label for="unit" class="{{ $labelClass }}">
-                                Unit
+                                {{ __('Unit') }}
                             </label>
 
                             @php
@@ -386,22 +382,22 @@
                                 @endif
 
                                 <option value="box" @selected($selectedUnit === 'box')>
-                                    BOX / DUS
+                                    {{ __('BOX / DUS') }}
                                 </option>
 
                                 <option value="sack" @selected($selectedUnit === 'sack')>
-                                    SACK
+                                    {{ __('SACK') }}
                                 </option>
 
                                 <option value="drum" @selected($selectedUnit === 'drum')>
-                                    DRUM
+                                    {{ __('DRUM') }}
                                 </option>
                             </select>
                         </div>
 
                         <div>
                             <label for="dmin" class="{{ $labelClass }}">
-                                Minimum Dose (kGy)
+                                {{ __('Minimum Dose (kGy)') }}
                             </label>
 
                             <input type="number" name="dmin" id="dmin" min="0" step="any"
@@ -410,7 +406,7 @@
 
                         <div>
                             <label for="dmax" class="{{ $labelClass }}">
-                                Maximum Dose (kGy)
+                                {{ __('Maximum Dose (kGy)') }}
                             </label>
 
                             <input type="number" name="dmax" id="dmax" min="0" step="any"
@@ -419,7 +415,7 @@
 
                         <div class="sm:col-span-2">
                             <label class="{{ $labelClass }}">
-                                Dimensions (P × L × T) cm
+                                {{ __('Dimensions (P × L × T) cm') }}
                             </label>
 
                             <div class="grid grid-cols-3 gap-3">
@@ -445,7 +441,7 @@
 
                         <div>
                             <label for="net_weight_pcs" class="{{ $labelClass }}">
-                                Nett Weight / Pcs (kg)
+                                {{ __('Nett Weight / Pcs (kg)') }}
                             </label>
 
                             <input type="number" name="net_weight_pcs" id="net_weight_pcs" min="0"
@@ -455,7 +451,7 @@
 
                         <div>
                             <label for="gross_weight_per_pcs" class="{{ $labelClass }}">
-                                Gross Weight / Pcs (kg)
+                                {{ __('Gross Weight / Pcs (kg)') }}
                             </label>
 
                             <input type="number" name="gross_weight_per_pcs" id="gross_weight_per_pcs" min="0"
@@ -465,7 +461,7 @@
 
                         <div class="sm:col-span-2">
                             <label for="expect_temp" class="{{ $labelClass }}">
-                                Temperature Requirement
+                                {{ __('Temperature Requirement') }}
                             </label>
 
                             <input type="text" name="expect_temp" id="expect_temp"
@@ -483,7 +479,7 @@
                         <i class="text-blue-600 fa-solid fa-calculator"></i>
 
                         <h2 class="text-sm font-bold text-slate-900">
-                            Calculated Results
+                            {{ __('Calculated Results') }}
                         </h2>
                     </div>
 
@@ -511,7 +507,7 @@
                     <div class="px-6 py-5 border-b border-slate-100">
                         <h2 class="text-base font-bold text-slate-900">
                             <i class="mr-2 text-blue-600 fa-solid fa-wallet"></i>
-                            Financial Information
+                            {{ __('Financial Information') }}
                         </h2>
                     </div>
 
@@ -519,17 +515,17 @@
 
                         <div>
                             <label for="payment_status" class="{{ $labelClass }}">
-                                Payment Status
+                                {{ __('Payment Status') }}
                             </label>
 
                             <select name="payment_status" id="payment_status" class="{{ $inputClass }}">
 
                                 <option value="unpaid" @selected(old('payment_status', $booking->payment_status) === 'unpaid')>
-                                    Unpaid
+                                    {{ __('Unpaid') }}
                                 </option>
 
                                 <option value="paid" @selected(old('payment_status', $booking->payment_status) === 'paid')>
-                                    Paid
+                                    {{ __('Paid') }}
                                 </option>
 
                             </select>
@@ -537,7 +533,7 @@
 
                         <div>
                             <label for="total_price" class="{{ $labelClass }}">
-                                Total Price (IDR)
+                                {{ __('Total Price (IDR)') }}
                             </label>
 
                             <input type="number" name="total_price" id="total_price" min="0" step="0.01"
@@ -553,13 +549,13 @@
 
                     <a href="{{ route('admin.bookings') }}"
                         class="px-6 py-3 text-sm font-semibold text-center bg-white border rounded-xl border-slate-200 text-slate-600 hover:bg-slate-50">
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
 
                     <button type="submit"
                         class="inline-flex items-center justify-center gap-2 py-3 text-sm font-bold text-white transition bg-blue-600 rounded-xl px-7 hover:bg-blue-700">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        Save Booking Changes
+                        {{ __('Save Booking Changes') }}
                     </button>
 
                 </div>

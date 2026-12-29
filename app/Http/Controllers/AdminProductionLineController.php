@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProductionLine;
+use App\Support\ListFilters;
 use Illuminate\Http\Request;
 
 /**
@@ -30,9 +31,10 @@ class AdminProductionLineController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
-        $productionLines = ProductionLine::latest()->get();
+        $query = ListFilters::search(ProductionLine::latest(), ListFilters::term($request), ['name']);
+        $productionLines = ListFilters::dates($query, $request)->get();
 
         return view('admin.production-lines.index', compact('productionLines'));
     }
@@ -62,7 +64,7 @@ class AdminProductionLineController extends Controller
             'name' => $request->name,
         ]);
 
-        return back()->with('success', 'Production unit added.');
+        return back()->with('success', __('Production unit added.'));
     }
 
     /**
@@ -91,7 +93,7 @@ class AdminProductionLineController extends Controller
             'name' => $request->name,
         ]);
 
-        return back()->with('success', 'Production unit updated.');
+        return back()->with('success', __('Production unit updated.'));
     }
 
     /**
@@ -116,7 +118,7 @@ class AdminProductionLineController extends Controller
     {
         if (\App\Services\SuperadminAccess::overriding()) {
             app(\App\Services\AdminRecordHistory::class)->delete($productionLine);
-            return back()->with('success','Record removed; its history was captured in the audit log.');
+            return back()->with('success',__('Record removed; its history was captured in the audit log.'));
         }
 
         \Illuminate\Support\Facades\DB::transaction(function () use ($productionLine) {
@@ -125,11 +127,11 @@ class AdminProductionLineController extends Controller
                 || \App\Models\ProductTest::where('production_line_id', $line->id)->exists()
                 || \Illuminate\Support\Facades\DB::table('production_parameter_templates')->where('production_line_id', $line->id)->exists()
                 || \Illuminate\Support\Facades\DB::table('irradiation_sessions')->where('production_line_id', $line->id)->exists()) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['machine' => 'This production unit is referenced by operational records and cannot be deleted.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['machine' => __('This production unit is referenced by operational records and cannot be deleted.')]);
             }
             $line->delete();
         }, 3);
 
-        return back()->with('success', 'Production unit moved to Trash.');
+        return back()->with('success', __('Production unit moved to Trash.'));
     }
 }

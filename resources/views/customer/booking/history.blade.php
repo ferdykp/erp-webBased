@@ -3,42 +3,30 @@
 @section('content')
     <div class="mx-auto w-full max-w-none space-y-6">
 
-        {{-- HEADER SECTION --}}
-        <div class="flex flex-col justify-between gap-4 px-4 md:flex-row md:items-center">
-            <div>
-                <h3 class="text-2xl font-black tracking-tight text-slate-900">Booking History</h3>
-                <p class="mt-1 text-sm text-slate-500">Monitoring Status and Detail Progress of the Product</p>
-            </div>
+        <x-page-header eyebrow="{{ __('Customer Portal') }}" title="{{ __('Booking History') }}" description="{{ __('Monitoring Status and Detail Progress of the Product') }}" />
 
-            {{-- SEARCH/FILTER (Optional) --}}
-            <div class="relative">
-                <i class="absolute text-sm text-slate-500 -translate-y-1/2 fa-solid fa-magnifying-glass left-4 top-1/2"></i>
-                <input type="text" placeholder="Search Kode Booking..."
-                    class="w-full rounded-2xl border border-slate-100 bg-white py-3 !pl-12 pr-5 text-sm font-bold text-slate-700 shadow-sm outline-none transition-all focus:ring-4 focus:ring-blue-100 md:w-64">
-            </div>
-        </div>
+        <x-list-filters placeholder="{{ __('Search booking code or product') }}" date-label="{{ __('Booked') }}"
+            :statuses="\App\Models\Booking::CUSTOMER_STATUSES" />
 
-        {{-- TABLE CARD --}}
-        <div class="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="app-data-table w-full text-left border-collapse">
+        <div data-list-shell>
+            <div data-list-scroll>
+                <table class="app-data-table" data-list-table>
                     <thead>
                         <tr class="bg-slate-50/50">
-                            <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-[0.2em]">Info
-                                Booking</th>
-                            <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-[0.2em]"> PIC Name
+                            <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Info Booking') }}</th>
+                            <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide"> {{ __('PIC Name') }}
                             </th>
-                            {{-- <th class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-[0.2em]">Jadwal
+                            {{-- <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide">Jadwal
                                 Sterilisasi</th> --}}
                             <th
-                                class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-[0.2em] text-center">
-                                Item</th>
+                                class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-center">
+                                {{ __('Item') }}</th>
                             <th
-                                class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-[0.2em] text-center">
-                                Status</th>
+                                class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-center">
+                                {{ __('Status') }}</th>
                             <th
-                                class="px-8 py-5 text-xs font-black text-slate-500 uppercase tracking-[0.2em] text-right">
-                                Action</th>
+                                class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-right">
+                                {{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-50">
@@ -48,9 +36,9 @@
                                 <td class="px-8 py-6">
                                     <div class="flex flex-col">
                                         <span
-                                            class="text-xs font-black tracking-wider text-blue-600 uppercase">#{{ $item->booking_code }}</span>
+                                            class="text-xs font-bold tracking-wider text-blue-600 uppercase">#{{ $item->booking_code }}</span>
                                         <span
-                                            class="text-xs font-bold text-slate-500 mt-1 uppercase">{{ $item->created_at->format('d M Y, H:i') }}</span>
+                                            class="text-xs font-bold text-slate-500 mt-1 uppercase">{{ $item->created_at->translatedFormat('d M Y, H:i') }}</span>
                                     </div>
                                 </td>
                                 <td class="px-8 py-6 text-center">
@@ -61,7 +49,7 @@
                                                 {{ $item->customer?->contacts->first()?->name ?? '-' }}
                                             </span>
                                         @else
-                                            <span class="text-sm font-bold text-slate-500">No PIC Detail</span>
+                                            <span class="text-sm font-bold text-slate-500">{{ __('No PIC Detail') }}</span>
                                         @endif
                                     </div>
                                 </td>
@@ -78,36 +66,23 @@
                                                 </span>
                                             @endforeach <span
                                                 class="text-sm font-bold text-slate-700">{{ $item->products->count() }}
-                                                Product</span>
+                                                {{ __('Product') }}</span>
                                             <span
-                                                class="text-xs font-bold text-slate-500 uppercase tracking-tighter">E-Beam
-                                                Sterilization</span>
+                                                class="text-xs font-bold text-slate-500 uppercase tracking-tighter">{{ __('E-Beam Sterilization') }}</span>
                                         </div>
                                     </div>
                                 </td>
                                 {{-- <td class="px-8 py-6">
                                     <div class="flex flex-col">
                                         <span
-                                            class="text-sm font-bold text-slate-700">{{ \Carbon\Carbon::parse($item->slot->date)->format('d M Y') }}</span>
+                                            class="text-sm font-bold text-slate-700">{{ \Carbon\Carbon::parse($item->slot->date)->translatedFormat('d M Y') }}</span>
                                         <span
                                             class="text-xs font-bold text-blue-500 uppercase italic">{{ $item->slot->start_time }}
                                             - {{ $item->slot->end_time }}</span>
                                     </div>
                                 </td> --}}
                                 <td class="px-8 py-6 text-center">
-                                    @php
-                                        $statusClasses = [
-                                            'pending' => 'bg-amber-50 text-amber-600 border-amber-100',
-                                            'approved' => 'bg-blue-50 text-blue-600 border-blue-100',
-                                            'completed' => 'bg-emerald-50 text-emerald-600 border-emerald-100',
-                                            'rejected' => 'bg-red-50 text-red-600 border-red-100',
-                                        ];
-                                        $currentStatus = strtolower($item->status);
-                                    @endphp
-                                    <span
-                                        class="px-4 py-1.5 rounded-full border text-xs font-black uppercase tracking-widest {{ $statusClasses[$currentStatus] ?? 'bg-slate-50 text-slate-500' }}">
-                                        {{ $item->status }}
-                                    </span>
+                                    <x-customer-status :booking="$item" progress />
                                 </td>
                                 <td class="px-8 py-6 text-right">
                                     <div class="flex justify-end gap-2">
@@ -132,9 +107,9 @@
                                             class="flex items-center justify-center w-20 h-20 mb-4 rounded-full bg-slate-50">
                                             <i class="text-3xl text-slate-200 fa-solid fa-clock-rotate-left"></i>
                                         </div>
-                                        <p class="text-xs font-bold tracking-widest text-slate-500 uppercase">No bookings yet</p>
+                                        <p class="text-xs font-bold tracking-wide text-slate-500 uppercase">{{ __('No bookings yet') }}</p>
                                         {{-- <a href="{{ route('customer.booking.date') }}"
-                                            class="mt-4 text-sm font-black text-blue-600 hover:underline">Mulai Booking
+                                            class="mt-4 text-sm font-bold text-blue-600 hover:underline">Mulai Booking
                                             Sekarang &rarr;</a> --}}
                                     </div>
                                 </td>
@@ -146,7 +121,7 @@
 
             {{-- FOOTER / PAGINATION --}}
             @if ($history->hasPages())
-                <div class="px-8 py-6 border-t bg-slate-50/30 border-slate-50">
+                <div data-list-footer>
                     {{ $history->links() }}
                 </div>
             @endif

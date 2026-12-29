@@ -9,6 +9,31 @@ use Illuminate\Validation\ValidationException;
 /** Stage rules shared by UI and backend, including scoped historical corrections. */
 class WorkflowState
 {
+    /** Next operational step per order for a staff role (Action Items and the dashboard). */
+    public static function tasksFor(?string $role, int $limit = 50): \Illuminate\Support\Collection
+    {
+        $tasks = collect();
+        if (in_array($role, ['cargo_admin', 'superadmin'], true)) {
+            $tasks = $tasks->concat(Booking::with('customer')->where('status', 'pending')->whereNull('arrival_time')->latest()->limit(min($limit, 30))->get()
+                ->map(fn ($b) => ['booking' => $b, 'stage' => 'receiving', 'title' => 'Receive goods and assign warehouse locations', 'label' => 'Receiving']));
+        }
+        if (in_array($role, ['production', 'superadmin', 'manager'], true)) {
+            $tasks = $tasks->concat(Booking::with('customer')->withExists('batches')
+                ->where('booking_type', 'regular')
+                ->whereNotNull('arrival_time')
+                ->whereIn('status', ['pending', 'approved', 'processing'])
+                ->latest()->limit($limit)->get()
+                ->map(fn ($b) => [
+                    'booking' => $b,
+                    'stage' => $b->batches_exists ? 'irradiation' : 'preparation',
+                    'title' => $b->batches_exists ? 'Continue irradiation work' : 'Create batches and set machine parameters',
+                    'label' => 'Production',
+                ]));
+        }
+
+        return $tasks->take($limit)->values();
+    }
+
     public static function handedOver(Booking $booking): bool
     {
         if (DB::transactionLevel() > 0) return DB::table('order_dispatches')->where('booking_id',$booking->id)->where('status','dispatched')->lockForUpdate()->first() !== null;
@@ -57,7 +82,7 @@ class WorkflowState
         if (!$allowed) {
             $name=request()->route()?->getName() ?? '';
             $field=match(true) { str_contains($name,'dosimeter')=>'dosimetry', str_contains($name,'parameter')=>'parameters', str_contains($name,'dispatch')=>'dispatch', default=>'workflow' };
-            throw ValidationException::withMessages([$field=>'This stage is closed or not yet available. Refresh the order and continue from its current stage.']);
+            throw ValidationException::withMessages([$field=>__('This stage is closed or not yet available. Refresh the order and continue from its current stage.')]);
         }
     }
     public static function enforce(Request $request, array $roots): void

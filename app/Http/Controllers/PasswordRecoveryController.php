@@ -29,7 +29,7 @@ class PasswordRecoveryController extends Controller
         if ($user) {
             Password::broker($this->broker($portal))->sendResetLink($data);
         }
-        return back()->with('status', 'If the address is registered, a password recovery email will be sent.');
+        return back()->with('status', __('If the address is registered, a password recovery email will be sent.'));
     }
     public function resetForm(Request $request, string $token, string $portal)
     {
@@ -50,6 +50,6 @@ class PasswordRecoveryController extends Controller
         if ($status !== Password::PASSWORD_RESET) {
             return back()->withErrors(['email'=>__($status)])->onlyInput('email');
         }
-        return redirect()->route($portal.'.login')->with('status', 'Your password has been updated. You can now sign in.');
+        return redirect()->route($portal.'.login')->with('status', __('Your password has been updated. You can now sign in.'));
     }
 }

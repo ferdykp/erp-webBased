@@ -5,11 +5,13 @@ import receivingAssistant from "./receiving-assistant";
 import batchAssistant from "./batch-assistant";
 
 import customerWizard from "./customer-wizard";
+import { rowMenu } from "./list-view";
 
 window.Alpine = Alpine;
 Alpine.data("customerWizard", customerWizard);
 Alpine.data("receivingAssistant", receivingAssistant);
 Alpine.data("batchAssistant", batchAssistant);
+Alpine.data("rowMenu", rowMenu);
 
 // Give Alpine-controlled popovers, menus, and dropdowns a shared motion curve
 // when a component does not define its own transition.
@@ -36,6 +38,9 @@ initializeFormSubmissions();
 
 import { initializeFormLabels } from './form-labels';
 initializeFormLabels();
+
+import { initializeListView } from './list-view';
+initializeListView();
 
 const navigationPendingKey = 'beamCustom.navigationPending';
 const navigationRoot = document.documentElement;

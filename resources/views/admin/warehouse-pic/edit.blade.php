@@ -1,21 +1,11 @@
 @extends('admin.layout.app')
-@section('title', 'Modify Warehouse PIC')
+@section('title', __('Edit Warehouse PIC'))
 
 @section('content')
     <div class="mx-auto w-full max-w-3xl space-y-6 pb-16 xl:max-w-4xl 2xl:max-w-5xl 3xl:max-w-6xl">
 
-        {{-- BACK LINK & HEADER --}}
-        <div>
-            <a href="{{ route('admin.warehouse-pics.index') }}"
-                class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-blue-600 uppercase tracking-widest transition-colors mb-3">
-                <i class="fa-solid fa-arrow-left"></i> Back to PIC Directory
-            </a>
-            <h2 class="text-2xl font-black tracking-tight text-slate-800">
-                Modify <span class="text-blue-600">PIC Profile</span>
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Update duty schedules and contact access records for warehouse
-                personnel.</p>
-        </div>
+        <a href="{{ route('admin.warehouse-pics.index') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ __('Warehouse PICs') }}</a>
+        <x-page-header eyebrow="{{ __('Warehouse staff') }}" title="{{ __('Edit Warehouse PIC') }}" description="{{ __('Update duty schedules and contact access records for warehouse personnel.') }}" />
 
         {{-- FORM CARD --}}
         <div class="p-6 overflow-hidden bg-white border shadow-sm border-slate-200/70 rounded-2xl sm:p-8">
@@ -26,7 +16,7 @@
                 {{-- Input: Name --}}
                 <div class="space-y-1.5">
                     <label for="name" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        Full Name <span class="text-rose-500">*</span>
+                        {{ __('Full Name') }} <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
@@ -44,7 +34,7 @@
                 {{-- Input: Email --}}
                 <div class="space-y-1.5">
                     <label for="email" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        Email Address <span class="text-rose-500">*</span>
+                        {{ __('Email Address') }} <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
@@ -62,7 +52,7 @@
                 {{-- Input: Phone --}}
                 <div class="space-y-1.5">
                     <label for="phone" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        Phone Number
+                        {{ __('Phone Number') }}
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
@@ -80,7 +70,7 @@
                 {{-- Input: Shift Kerja (Select) --}}
                 <div class="space-y-1.5">
                     <label for="shift" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
-                        Operational Work Shift
+                        {{ __('Operational Work Shift') }}
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none z-10">
@@ -88,15 +78,13 @@
                         </span>
                         <select name="shift" id="shift"
                             class="w-full py-2 pr-4 text-xs font-semibold transition-all bg-white border appearance-none pl-9 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 shadow-2xs">
-                            <option value="" disabled>Select Duty Shift</option>
+                            <option value="" disabled>{{ __('Select Duty Shift') }}</option>
                             <option value="Morning"
-                                {{ old('shift', $warehousePic->shift) == 'Morning' ? 'selected' : '' }}>Morning (06:00 -
-                                14:00)</option>
+                                {{ old('shift', $warehousePic->shift) == 'Morning' ? 'selected' : '' }}>{{ __('Morning (06:00 - 14:00)') }}</option>
                             <option value="Afternoon"
-                                {{ old('shift', $warehousePic->shift) == 'Afternoon' ? 'selected' : '' }}>Afternoon (14:00
-                                - 22:00)</option>
+                                {{ old('shift', $warehousePic->shift) == 'Afternoon' ? 'selected' : '' }}>{{ __('Afternoon (14:00 - 22:00)') }}</option>
                             <option value="Night" {{ old('shift', $warehousePic->shift) == 'Night' ? 'selected' : '' }}>
-                                Night (22:00 - 06:00)</option>
+                                {{ __('Night (22:00 - 06:00)') }}</option>
                         </select>
                         <span
                             class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-500 text-xs">
@@ -118,11 +106,10 @@
                     </div>
                     <div>
                         <label for="is_active" class="block text-xs font-bold cursor-pointer select-none text-slate-700">
-                            Active Account Ledger
+                            {{ __('Active Account Ledger') }}
                         </label>
                         <p class="text-xs text-slate-500 leading-normal mt-0.5">
-                            Deactivate this profile if the supervisor is on medical leave, transitioning duties, or has
-                            revoked facility access.
+                            {{ __('Deactivate this profile if the supervisor is on medical leave, transitioning duties, or has revoked facility access.') }}
                         </p>
                     </div>
                 </div>
@@ -131,11 +118,11 @@
                 <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-100">
                     <a href="{{ route('admin.warehouse-pics.index') }}"
                         class="px-4 py-2 text-xs font-bold transition-colors bg-white border text-slate-600 border-slate-200 rounded-xl hover:bg-slate-50 shadow-2xs">
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
                     <button type="submit"
                         class="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] rounded-xl shadow-sm transition-all">
-                        Update PIC Profile
+                        {{ __('Update PIC Profile') }}
                     </button>
                 </div>
             </form>

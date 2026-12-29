@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 
-@section('title', 'Product Finish')
+@section('title', __('Product Finish'))
 
 @section('content')
 
@@ -10,14 +10,13 @@
         <div class="page-heading-card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <div
-                    class="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-semibold tracking-widest text-purple-600 uppercase border border-purple-100 rounded-full bg-purple-50">
-                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-                    Step 4 of 4
+                    class="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-semibold tracking-wide text-blue-600 uppercase border border-blue-100 rounded-full bg-blue-50">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                    {{ __('Step 4 of 4') }}
                 </div>
-                <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">Product Finish</h1>
+                <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">{{ __('Product Finish') }}</h1>
                 <p class="mt-1 text-sm text-gray-500">
-                    Batches with <span class="font-medium text-emerald-600">Finish</span> status that have passed Quality
-                    Control.
+                    {{ __('Batches with') }} <span class="font-medium text-emerald-600">{{ __('Finish') }}</span> {{ __('status that have passed Quality Control.') }}
                 </p>
             </div>
         </div>
@@ -51,8 +50,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-sm font-semibold text-gray-800">Completed Batch List</h2>
-                        <p class="text-xs text-gray-500">{{ count($doneRows) }} batch available</p>
+                        <h2 class="text-sm font-semibold text-gray-800">{{ __('Completed Batch List') }}</h2>
+                        <p class="text-xs text-gray-500">{{ count($doneRows) }} {{ __('batch available') }}</p>
                     </div>
                 </div>
             </div>
@@ -68,9 +67,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-semibold text-gray-600">No Batch Finished Yet</h3>
-                        <p class="max-w-xs mt-1 text-xs text-gray-500">Batches that have passed Quality Control will
-                            automatically appears here.</p>
+                        <h3 class="text-sm font-semibold text-gray-600">{{ __('No Batch Finished Yet') }}</h3>
+                        <p class="max-w-xs mt-1 text-xs text-gray-500">{{ __('Batches that have passed Quality Control will automatically appears here.') }}</p>
                     </div>
                 </div>
             @else
@@ -81,22 +79,22 @@
                             <tr class="border-b border-gray-50 bg-gray-50/60">
                                 <th
                                     class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Booking & Customer</th>
+                                    {{ __('Booking & Customer') }}</th>
                                 <th
                                     class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Product</th>
+                                    {{ __('Product') }}</th>
                                 <th
                                     class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Batch</th>
+                                    {{ __('Batch') }}</th>
                                 <th
                                     class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Target / Actual Dose</th>
+                                    {{ __('Target / Actual Dose') }}</th>
                                 <th
                                     class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    QA</th>
+                                    {{ __('QA') }}</th>
                                 <th
                                     class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    Action</th>
+                                    {{ __('Action') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-50">
@@ -138,7 +136,7 @@
                                         </p>
                                     </td>
                                     <td class="px-6 py-4 text-center align-middle">
-                                        <p class="text-sm font-semibold text-gray-800">Batch #{{ $batch->batch_number }}</p>
+                                        <p class="text-sm font-semibold text-gray-800">{{ __('Batch #') }}{{ $batch->batch_number }}</p>
                                         <p class="text-xs text-gray-500 mt-0.5">{{ \App\Support\NumberFormatter::integer($batch->quantity) }}
                                             {{ $batch->unit }}</p>
                                     </td>
@@ -149,20 +147,20 @@
                                             <span class="font-semibold text-emerald-600">A:
                                                 {{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}</span>
                                         </div>
-                                        <p class="text-xs text-gray-300 mt-0.5">kGy</p>
+                                        <p class="text-xs text-gray-300 mt-0.5">{{ __('kGy') }}</p>
                                     </td>
                                     <td class="px-6 py-4 text-center align-middle">
                                         @if ($qa && $qa->visual_check == 'pass')
                                             <span
                                                 class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full">
                                                 <span
-                                                    class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Passed
+                                                    class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>{{ __('Passed') }}
                                             </span>
                                         @else
                                             <span
                                                 class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full">
                                                 <span
-                                                    class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>Rejected
+                                                    class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>{{ __('Rejected') }}
                                             </span>
                                         @endif
                                     </td>
@@ -251,30 +249,30 @@
                                 @if ($qa && $qa->visual_check == 'pass')
                                     <span
                                         class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full flex-shrink-0">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Passed
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>{{ __('Passed') }}
                                     </span>
                                 @else
                                     <span
                                         class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full flex-shrink-0">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>Rejected
+                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>{{ __('Rejected') }}
                                     </span>
                                 @endif
                             </div>
 
                             <div class="grid grid-cols-3 gap-3 p-4 bg-gray-50 rounded-xl">
                                 <div>
-                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Product</p>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">{{ __('Product') }}</p>
                                     <p class="text-xs font-semibold text-gray-700 mt-0.5 truncate">
                                         {{ $product->product_name ?? '-' }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Batch</p>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">{{ __('Batch') }}</p>
                                     <p class="text-xs font-semibold text-gray-700 mt-0.5">#{{ $batch->batch_number }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Dose</p>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">{{ __('Dose') }}</p>
                                     <p class="text-xs font-semibold text-emerald-600 mt-0.5">{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}
-                                        kGy</p>
+                                        {{ __('kGy') }}</p>
                                 </div>
                             </div>
 
@@ -286,7 +284,7 @@
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-                                    </svg>Relokasi
+                                    </svg>{{ __('Relokasi') }}
                                 </button>
                                 <button onclick="openFinishDetailModal(this)" data-batch-id="{{ $batch->id }}"
                                     data-booking-id="{{ $booking->id }}"
@@ -314,7 +312,7 @@
                                     data-finished-at="{{ $batch->finished_at }}"
                                     data-total-duration="{{ $batch->total_duration }}"
                                     class="flex items-center justify-center flex-1 gap-2 px-4 text-xs font-medium transition-colors border rounded-lg h-9 text-emerald-700 bg-emerald-50 border-emerald-100 hover:bg-emerald-100">
-                                    Detail<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                    {{ __('Detail') }}<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -350,11 +348,11 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-semibold text-gray-800">Batch Final Review & Edit</h3>
+                        <h3 class="text-sm font-semibold text-gray-800">{{ __('Batch Final Review & Edit') }}</h3>
                         <div class="flex items-center gap-2 mt-0.5">
-                            <span id="finishBookingCode" class="text-xs font-semibold text-emerald-600">ORDER #---</span>
+                            <span id="finishBookingCode" class="text-xs font-semibold text-emerald-600">{{ __('ORDER #---') }}</span>
                             <span class="text-gray-200">·</span>
-                            <span id="finishBatchNo" class="text-xs text-gray-500">BATCH #--</span>
+                            <span id="finishBatchNo" class="text-xs text-gray-500">{{ __('BATCH #--') }}</span>
                         </div>
                     </div>
                 </div>
@@ -383,25 +381,22 @@
                             <div class="p-5 space-y-4 border border-emerald-100 bg-emerald-50/20 rounded-2xl">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <p class="text-xs font-bold tracking-wider uppercase text-emerald-800">Recorded Run Times and Duration</p>
+                                    <p class="text-xs font-bold tracking-wider uppercase text-emerald-800">{{ __('Recorded Run Times and Duration') }}</p>
                                 </div>
                                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                     <div>
-                                        <label class="text-xs font-semibold text-gray-500 block mb-1">Entry Time
-                                            (Offline / Start)</label>
+                                        <label class="text-xs font-semibold text-gray-500 block mb-1">{{ __('Entry Time (Offline / Start)') }}</label>
                                         <input type="datetime-local" id="editOfflineAt" readonly name="offline_at" step="1"
                                             class="w-full px-3 py-2 text-xs transition-all bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400">
                                     </div>
                                     <div>
-                                        <label class="text-xs font-semibold text-gray-500 block mb-1">Finish Time
-                                            (Finished / End)</label>
+                                        <label class="text-xs font-semibold text-gray-500 block mb-1">{{ __('Finish Time (Finished / End)') }}</label>
                                         <input type="datetime-local" id="editFinishedAt" readonly name="finished_at"
                                             step="1"
                                             class="w-full px-3 py-2 text-xs transition-all bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400">
                                     </div>
                                     <div>
-                                        <label class="text-xs font-bold text-emerald-700 block mb-1">Total Duration
-                                            (Minute)</label>
+                                        <label class="text-xs font-bold text-emerald-700 block mb-1">{{ __('Total Duration (Minute)') }}</label>
                                         <input type="number" id="editTotalDuration" name="total_duration" readonly
                                             min="0" required
                                             class="w-full px-3 py-2 text-xs font-bold transition-all bg-white border-2 rounded-lg outline-none border-emerald-200 text-emerald-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
@@ -414,42 +409,40 @@
                                 class="grid grid-cols-1 gap-4 p-5 border border-gray-100 min-[420px]:grid-cols-2 sm:grid-cols-4 bg-gray-50 rounded-xl">
                                 <div>
                                     <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                                        Customer</p>
+                                        {{ __('Customer') }}</p>
                                     <p id="finishCustomerName" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
                                     <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                                        Product</p>
+                                        {{ __('Product') }}</p>
                                     <p id="finishProductName" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
                                     <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                                        Quantity</p>
+                                        {{ __('Quantity') }}</p>
                                     <p id="finishBatchInfo" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Line
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">{{ __('Line') }}
                                     </p>
                                     <p id="finishLine" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
                                     <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                                        Frequency</p>
+                                        {{ __('Frequency') }}</p>
                                     <p id="finishFreq" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Beam
-                                        Speed</p>
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">{{ __('Beam Speed') }}</p>
                                     <p id="finishSpeed" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Scan
-                                        Gear</p>
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">{{ __('Scan Gear') }}</p>
                                     <p id="finishGear" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
                                     <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                                        Loading Mode</p>
+                                        {{ __('Loading Mode') }}</p>
                                     <p id="finishLoading" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                             </div>
@@ -462,36 +455,35 @@
                                         stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
-                                    </svg>Quality Control
+                                    </svg>{{ __('Quality Control') }}
                                 </p>
                                 <div class="grid grid-cols-3 gap-4">
                                     <div class="p-3 rounded-lg bg-gray-50">
                                         <p class="text-xs text-gray-500 uppercase font-medium tracking-wider mb-1">
-                                            Visual</p>
+                                            {{ __('Visual') }}</p>
                                         <p id="finishVisual" class="text-sm font-semibold text-gray-800">-</p>
                                     </div>
                                     <div class="p-3 rounded-lg bg-gray-50">
                                         <p class="text-xs text-gray-500 uppercase font-medium tracking-wider mb-1">
-                                            Indicator</p>
+                                            {{ __('Indicator') }}</p>
                                         <p id="finishIndicator" class="text-sm font-semibold text-gray-800">-</p>
                                     </div>
                                     <div class="p-3 rounded-lg bg-gray-50">
                                         <p class="text-xs text-gray-500 uppercase font-medium tracking-wider mb-1">
-                                            Damaged</p>
+                                            {{ __('Damaged') }}</p>
                                         <p id="finishDamaged" class="text-sm font-semibold text-red-600">-</p>
                                     </div>
                                 </div>
                                 <div id="damageDescWrapper"
                                     class="hidden p-3 mt-3 border border-red-100 rounded-lg bg-red-50">
-                                    <p class="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1">Detail
-                                        Damage</p>
+                                    <p class="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1">{{ __('Detail Damage') }}</p>
                                     <p id="finishDamageDesc" class="text-sm italic font-medium text-red-700">-</p>
                                 </div>
                             </div>
 
                             {{-- QA Notes --}}
                             <div class="p-4 border border-blue-100 bg-blue-50/60 rounded-xl">
-                                <p class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">QA Notes
+                                <p class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">{{ __('QA Notes') }}
                                 </p>
                                 <p id="finishQaNotes" class="text-sm italic text-gray-600">--</p>
                             </div>
@@ -502,16 +494,15 @@
                             {{-- Dose Card --}}
                             <div class="p-5 text-white bg-gray-900 rounded-xl">
                                 <div class="mb-4">
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Target
-                                        Dose</p>
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">{{ __('Target Dose') }}</p>
                                     <p id="finishTargetDose" class="text-xl font-semibold">-- <span
-                                            class="text-xs font-normal text-gray-500">kGy</span></p>
+                                            class="text-xs font-normal text-gray-500">{{ __('kGy') }}</span></p>
                                 </div>
                                 <div class="pt-4 border-t border-gray-800">
                                     <p class="text-xs font-semibold text-emerald-500 uppercase tracking-wider mb-1">
-                                        Actual Dose</p>
+                                        {{ __('Actual Dose') }}</p>
                                     <p id="finishActualDose" class="text-3xl font-bold text-emerald-400">-- <span
-                                            class="text-xs font-normal uppercase text-emerald-600">kGy</span></p>
+                                            class="text-xs font-normal uppercase text-emerald-600">{{ __('kGy') }}</span></p>
                                 </div>
                             </div>
 
@@ -530,7 +521,7 @@
                                     </div>
                                     <div class="w-full">
                                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                                            Billing Status</p>
+                                            {{ __('Billing Status') }}</p>
 
                                         {{-- Tampilan text jika sudah Paid --}}
                                         <h4 id="paymentStatusText" class="hidden text-sm font-bold text-gray-800 mt-0.5">-
@@ -542,9 +533,8 @@
                                                 onchange="triggerPaymentUpdate(this)"
                                                 class="w-full px-3 py-1.5 text-xs font-semibold text-center text-red-700 bg-red-50 border border-red-200 rounded-lg outline-none focus:ring-2 focus:ring-red-500/20 transition-all cursor-pointer appearance-none">
                                                 <option value="unpaid" class="font-semibold text-red-700 bg-white">
-                                                    AWAITING PAYMENT (UNPAID)</option>
-                                                <option value="paid" class="font-semibold bg-white text-emerald-700">✨
-                                                    MARK AS PAID (Paid)</option>
+                                                    {{ __('AWAITING PAYMENT (UNPAID)') }}</option>
+                                                <option value="paid" class="font-semibold bg-white text-emerald-700">{{ __('✨ MARK AS PAID (Paid)') }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -563,8 +553,8 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-semibold text-red-600">Certificate Locked</p>
-                                    <p class="text-xs text-red-400">Payment Unfinished.</p>
+                                    <p class="text-xs font-semibold text-red-600">{{ __('Certificate Locked') }}</p>
+                                    <p class="text-xs text-red-400">{{ __('Payment Unfinished.') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -574,11 +564,11 @@
                 {{-- Footer Modal Action --}}
                 <div
                     class="flex flex-col gap-3 px-6 py-5 border-t border-gray-100 sm:flex-row sm:items-center sm:justify-between bg-gray-50/60">
-                    <p class="text-xs text-gray-500">Actual times come from recorded irradiation runs. Completed history is locked.</p>
+                    <p class="text-xs text-gray-500">{{ __('Actual times come from recorded irradiation runs. Completed history is locked.') }}</p>
                     <div class="flex items-center gap-3">
                         <button data-modal-dismiss type="button" onclick="closeFinishDetailModal()"
                             class="px-5 text-xs font-medium text-gray-500 transition-colors rounded-lg h-9 hover:text-gray-800 hover:bg-gray-100">
-                            Cancel
+                            {{ __('Cancel') }}
                         </button>
 
                         {{-- Link Cetak Sertifikat --}}
@@ -588,7 +578,7 @@
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
-                            </svg>Print Certificate
+                            </svg>{{ __('Print Certificate') }}
                         </a>
                     </div>
                 </div>
@@ -602,8 +592,8 @@
         <div class="bg-white w-full max-w-3xl rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
             <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
                 <div>
-                    <h3 class="text-sm font-semibold text-gray-800">Pallet Management</h3>
-                    <p id="modal_batch_title" class="text-xs text-emerald-600 font-medium mt-0.5">BATCH #---</p>
+                    <h3 class="text-sm font-semibold text-gray-800">{{ __('Pallet Management') }}</h3>
+                    <p id="modal_batch_title" class="text-xs text-emerald-600 font-medium mt-0.5">{{ __('BATCH #---') }}</p>
                 </div>
                 <button type="button" data-modal-dismiss onclick="closeRelocationModal()"
                     class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors rounded-lg hover:bg-red-50 hover:text-red-500">
@@ -618,11 +608,11 @@
                 <div
                     class="flex flex-col w-full p-5 overflow-y-auto border-b border-gray-100 md:w-1/2 md:border-b-0 md:border-r bg-gray-50/50">
                     <div class="flex items-center justify-between mb-3 shrink-0">
-                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Choose Pallet</p>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Choose Pallet') }}</p>
                         {{-- Tombol Aksi Massal Baru --}}
                         <button type="button" id="btn_relocate_all"
                             class="text-xs font-bold text-blue-600 hover:text-blue-700 uppercase tracking-wider hidden">
-                            ⚡ Empty All
+                            {{ __('⚡ Empty All') }}
                         </button>
                     </div>
                     <div id="pallet_list_container" class="flex-1 space-y-2"></div>
@@ -640,8 +630,7 @@
                                     d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zm-7.518-.267A8.25 8.25 0 1120.25 10.5M8.288 14.212A5.25 5.25 0 1117.25 10.5" />
                             </svg>
                         </div>
-                        <p class="text-xs text-gray-500">Select a pallet from the left<br>or use the bulk feature to get
-                            started
+                        <p class="text-xs text-gray-500">{{ __('Select a pallet from the left') }}<br>{{ __('or use the bulk feature to get started') }}
                         </p>
                     </div>
 
@@ -654,37 +643,34 @@
 
                         <div id="selected_pallet_card" class="p-4 border bg-emerald-50 border-emerald-100 rounded-xl">
                             <p id="selected_card_label"
-                                class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-2">Pallet
-                                Chosen</p>
+                                class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-2">{{ __('Pallet Chosen') }}</p>
                             <div class="flex items-end justify-between">
                                 <div>
                                     <p id="selected_pallet_loc" class="text-sm font-semibold text-gray-800">-</p>
-                                    <p id="selected_pallet_loc_sub" class="text-xs text-gray-500 mt-0.5">Current
-                                        Location</p>
+                                    <p id="selected_pallet_loc_sub" class="text-xs text-gray-500 mt-0.5">{{ __('Current Location') }}</p>
                                 </div>
                                 <div class="text-right">
                                     <p id="selected_pallet_qty" class="text-sm font-semibold text-emerald-700">-</p>
-                                    <p class="text-xs text-gray-500 mt-0.5">Total</p>
+                                    <p class="text-xs text-gray-500 mt-0.5">{{ __('Total') }}</p>
                                 </div>
                             </div>
                         </div>
 
                         <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">New Place /
-                                Slot Empty</label>
+                            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('New Place / Slot Empty') }}</label>
                             <select name="new_pallet_id" required
                                 class="w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl bg-gray-50 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 outline-none transition-all">
-                                <option value="">-- Choose Target Slot --</option>
+                                <option value="">{{ __('-- Choose Target Slot --') }}</option>
                                 @foreach ($allLocations ?? [] as $loc)
-                                    <option value="{{ $loc->id }}">Line {{ $loc->line }} | Slot
-                                        {{ $loc->slot_section }} ({{ $loc->filled_boxes }} box)</option>
+                                    <option value="{{ $loc->id }}">{{ __('Line') }} {{ $loc->line }} {{ __('| Slot') }}
+                                        {{ $loc->slot_section }} ({{ $loc->filled_boxes }} {{ __('box)') }}</option>
                                 @endforeach
                             </select>
                         </div>
 
                         <button type="submit" id="btn_submit_relocation"
                             class="w-full h-10 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl transition-colors active:scale-[0.98]">
-                            Move Pallet
+                            {{ __('Move Pallet') }}
                         </button>
                     </form>
                 </div>
@@ -693,7 +679,7 @@
     </div>
 
     {{-- Form khusus untuk update status billing/payment agar terpisah --}}
-    <form id="updatePaymentForm" data-confirm-action="Confirm this order has been paid?" method="POST" class="hidden">
+    <form id="updatePaymentForm" data-confirm-action="{{ __('Confirm this order has been paid?') }}" method="POST" class="hidden">
         @csrf
         @method('PUT')
         <input type="hidden" name="payment_status" id="payment_status_input">
@@ -768,15 +754,15 @@
             document.getElementById('relocate_content_id').value = id;
             document.getElementById('relocate_is_bulk').value = "0";
 
-            document.getElementById('selected_card_label').innerText = "Selected Pallet";
+            document.getElementById('selected_card_label').innerText = @js(__('Selected Pallet'));
             document.getElementById('selected_card_label').className =
                 "text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-2";
             document.getElementById('selected_pallet_card').className =
                 "p-4 border bg-emerald-50 border-emerald-100 rounded-xl";
             document.getElementById('selected_pallet_loc').innerText = loc;
-            document.getElementById('selected_pallet_loc_sub').innerText = "Current Location";
+            document.getElementById('selected_pallet_loc_sub').innerText = @js(__('Current Location'));
             document.getElementById('selected_pallet_qty').innerText = qty + ' Boxes';
-            document.getElementById('btn_submit_relocation').innerText = "Move Stored Goods";
+            document.getElementById('btn_submit_relocation').innerText = @js(__('Move Stored Goods'));
             document.getElementById('btn_submit_relocation').className =
                 "w-full h-10 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl transition-colors active:scale-[0.98]";
         }
@@ -799,10 +785,10 @@
             document.getElementById('selected_card_label').className =
                 "text-xs font-semibold text-red-600 uppercase tracking-wider mb-2";
             document.getElementById('selected_pallet_card').className = "p-4 border bg-red-50 border-red-100 rounded-xl";
-            document.getElementById('selected_pallet_loc').innerText = "CLEAR & MARK AS SHIPPED";
-            document.getElementById('selected_pallet_loc_sub').innerText = "Source pallets: " + locations;
+            document.getElementById('selected_pallet_loc').innerText = @js(__('CLEAR & MARK AS SHIPPED'));
+            document.getElementById('selected_pallet_loc_sub').innerText = @js(__('Source pallets:') . ' ') + locations;
             document.getElementById('selected_pallet_qty').innerText = totalQty + ' Boxes';
-            document.getElementById('btn_submit_relocation').innerText = "Open Dispatch";
+            document.getElementById('btn_submit_relocation').innerText = @js(__('Open Dispatch'));
             document.getElementById('btn_submit_relocation').className =
                 "w-full h-10 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-xl transition-colors active:scale-[0.98]";
         }

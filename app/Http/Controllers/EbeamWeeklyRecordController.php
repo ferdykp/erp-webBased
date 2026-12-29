@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use App\Models\EbeamWeeklyRecord;
 use App\Models\ProductionLine;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -37,6 +39,8 @@ class EbeamWeeklyRecordController extends Controller
         $records = EbeamWeeklyRecord::with('productionLine')
             ->when($week, fn ($query) => $query->where('week_start', $week))
             ->when(!empty($filters['machine']), fn ($query) => $query->where('production_line_id', $filters['machine']))
+            ->tap(fn ($query) => ListFilters::search($query, ListFilters::term($request), ['productionLine.name']))
+            ->tap(fn ($query) => ListFilters::dates($query, $request, 'week_start'))
             ->orderByDesc('week_start')
             ->orderBy('production_line_id')
             ->paginate(15)
@@ -74,14 +78,14 @@ class EbeamWeeklyRecordController extends Controller
         } catch (QueryException $exception) {
             if ($this->isUniqueViolation($exception)) {
                 return back()->withInput()->withErrors([
-                    'production_line_id' => 'A weekly record for this machine and week already exists. Open the existing record to change it.',
+                    'production_line_id' => __('A weekly record for this machine and week already exists. Open the existing record to change it.'),
                 ]);
             }
             throw $exception;
         }
 
         return redirect()->route('admin.ebeam-weekly.index')
-            ->with('success', 'Weekly record saved.');
+            ->with('success', __('Weekly record saved.'));
     }
 
     public function edit(EbeamWeeklyRecord $record)
@@ -107,14 +111,14 @@ class EbeamWeeklyRecordController extends Controller
         } catch (QueryException $exception) {
             if ($this->isUniqueViolation($exception)) {
                 return back()->withInput()->withErrors([
-                    'production_line_id' => 'A weekly record for this machine and week already exists.',
+                    'production_line_id' => __('A weekly record for this machine and week already exists.'),
                 ]);
             }
             throw $exception;
         }
 
         return redirect()->route('admin.ebeam-weekly.index')
-            ->with('success', 'Weekly record updated.');
+            ->with('success', __('Weekly record updated.'));
     }
 
     public function download(EbeamWeeklyRecord $record)
@@ -142,7 +146,7 @@ class EbeamWeeklyRecordController extends Controller
         $record->delete();
 
         return redirect()->route('admin.ebeam-weekly.index')
-            ->with('success', 'Weekly Record moved to Trash. It can be restored by a superadmin.');
+            ->with('success', __('Weekly Record moved to Trash. It can be restored by a superadmin.'));
     }
 
     private function validated(Request $request, ?EbeamWeeklyRecord $record = null): array

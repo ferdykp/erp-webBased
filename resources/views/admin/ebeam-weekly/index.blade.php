@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 
-@section('title', 'Weekly Monitoring')
+@section('title', __('Weekly Monitoring'))
 
 @section('content')
 @php
@@ -8,42 +8,22 @@
     $canTrash = auth('admin')->user()?->role === 'superadmin';
 @endphp
 <div class="mx-auto max-w-7xl space-y-6">
-    <div class="page-heading-card flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">E-Beam Operations</p>
-            <h1 class="mt-2 text-2xl font-black tracking-tight text-slate-900">Weekly Monitoring</h1>
-            <p class="mt-1 text-sm text-slate-500">One weekly record per machine for each week.</p>
-        </div>
+    <x-page-header eyebrow="{{ __('E-Beam Operations') }}" title="{{ __('Weekly Monitoring') }}" description="{{ __('One weekly record per machine for each week.') }}">
         @if($canEdit)
-            <a href="{{ route('admin.ebeam-weekly.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700">
-                <i class="fa-solid fa-plus"></i> Buat Weekly Record
-            </a>
+            <x-button :href="route('admin.ebeam-weekly.create')" icon="fa-plus">{{ __('New Weekly Record') }}</x-button>
         @endif
-    </div>
+    </x-page-header>
 
-    <form method="GET" class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label class="text-xs font-bold text-slate-600">Week (pick any date in the week)
-            <input type="date" name="week" value="{{ request('week') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
-        </label>
-        <label class="text-xs font-bold text-slate-600">Machine
-            <select name="machine" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                <option value="">All machines</option>
-                @foreach($machines as $machine)
-                    <option value="{{ $machine->id }}" @selected(request('machine') == $machine->id)>{{ $machine->name }}</option>
-                @endforeach
-            </select>
-        </label>
-        <div class="flex gap-2">
-            <button class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Filter</button>
-            <a href="{{ route('admin.ebeam-weekly.index') }}" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-200 hover:text-slate-900">Reset</a>
-        </div>
-    </form>
+    <x-list-filters placeholder="{{ __('Search machine') }}" date-label="{{ __('Week') }}" :filter-keys="['machine', 'week']">
+        <x-list-filter-select name="machine" label="{{ __('Machine') }}" all="{{ __('All machines') }}"
+            :options="$machines->pluck('name', 'id')->all()" />
+    </x-list-filters>
 
-    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="overflow-x-auto">
-            <table class="app-data-table min-w-full divide-y divide-slate-200 text-left text-sm">
+    <div data-list-shell>
+        <div data-list-scroll>
+            <table class="app-data-table" data-list-table>
                 <thead class="bg-slate-50 text-xs font-extrabold uppercase tracking-wide text-slate-500">
-                    <tr><th class="px-5 py-3">Machine</th><th class="px-5 py-3">Week</th><th class="px-5 py-3">Weekly Record Date</th><th class="px-5 py-3 text-right">Actions</th></tr>
+                    <tr><th class="px-5 py-3">{{ __('Machine') }}</th><th class="px-5 py-3">{{ __('Week') }}</th><th class="px-5 py-3">{{ __('Weekly Record Date') }}</th><th class="px-5 py-3 text-right">{{ __('Actions') }}</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($records as $record)
@@ -52,25 +32,34 @@
                             <td class="px-5 py-4 text-slate-600">{{ $record->week_start->format('Y-m-d') }} – {{ $record->week_start->copy()->addDays(6)->format('Y-m-d') }}</td>
                             <td class="px-5 py-4 text-slate-600">{{ $record->record_date->format('Y-m-d') }}</td>
                             <td class="px-5 py-4">
-                                <div class="flex justify-end gap-2">
-                                    @if($canEdit)<a href="{{ route('admin.ebeam-weekly.edit', $record) }}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">Buka / Edit</a>@endif
-                                    <a href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition class="rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-eye mr-1"></i> Preview / Print</a>
-                                    <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100"><i class="fa-solid fa-download mr-1"></i> PDF</a>
-                                    @if($canTrash)
-                                        <form method="POST" action="{{ route('admin.ebeam-weekly.destroy', $record) }}" data-confirm-action="Move this Weekly Record to Trash? It can be restored later." data-record-name="{{ $record->getTrashLabel() }}">@csrf @method('DELETE')
-                                            <button type="submit" title="Move to Trash" class="rounded-lg border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50"><i class="fa-solid fa-trash-can mr-1"></i> Move to Trash</button>
-                                        </form>
+                                <div class="flex items-center justify-end gap-2">
+                                    @if($canEdit)
+                                        <a href="{{ route('admin.ebeam-weekly.edit', $record) }}" class="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white hover:bg-blue-700"><i class="fa-solid fa-pen" aria-hidden="true"></i> {{ __('Open / Edit') }}</a>
+                                    @else
+                                        <a href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition class="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-eye" aria-hidden="true"></i> {{ __('Preview / Print') }}</a>
                                     @endif
+                                    <x-row-menu label="More actions for {{ $record->productionLine?->name }} {{ $record->week_start->format('Y-m-d') }}">
+                                        @if($canEdit)
+                                            <a role="menuitem" class="row-menu-item" href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition><i class="fa-solid fa-eye" aria-hidden="true"></i> {{ __('Preview / Print') }}</a>
+                                        @endif
+                                        <a role="menuitem" class="row-menu-item" href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition><i class="fa-solid fa-download" aria-hidden="true"></i> {{ __('Download PDF') }}</a>
+                                        @if($canTrash)
+                                            <div class="row-menu-divider"></div>
+                                            <form method="POST" action="{{ route('admin.ebeam-weekly.destroy', $record) }}" data-confirm-action="{{ __('Move this Weekly Record to Trash? It can be restored later.') }}" data-record-name="{{ $record->getTrashLabel() }}">@csrf @method('DELETE')
+                                                <button type="submit" role="menuitem" class="row-menu-item is-danger"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> {{ __('Move to Trash') }}</button>
+                                            </form>
+                                        @endif
+                                    </x-row-menu>
                                 </div>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="px-5 py-12 text-center text-sm text-slate-500">No weekly records match this filter.</td></tr>
+                        <tr><td colspan="4" class="px-5 py-12 text-center text-sm text-slate-500">{{ __('No weekly records match this filter.') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        @if($records->hasPages())<div class="border-t border-slate-100 px-5 py-4">{{ $records->links() }}</div>@endif
+        @if($records->hasPages())<div data-list-footer>{{ $records->links() }}</div>@endif
     </div>
 </div>
 @endsection

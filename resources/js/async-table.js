@@ -19,7 +19,8 @@ export function initializeAsyncTables(root = document) {
             controller?.abort();
             controller = new AbortController();
             const target = new URL(url, window.location.href);
-            target.searchParams.set('search', input.value);
+            if (input.form) new FormData(input.form).forEach((value, key) => target.searchParams.set(key, value));
+            else target.searchParams.set('search', input.value);
             container.style.opacity = '0.5';
             container.setAttribute('aria-busy', 'true');
             error.classList.add('hidden');
@@ -35,7 +36,7 @@ export function initializeAsyncTables(root = document) {
                 container.innerHTML = html;
             } catch (failure) {
                 if (current === revision && failure.name !== 'AbortError') {
-                    error.textContent = 'Unable to load data. Try again or reload the page.';
+                    error.textContent = globalThis.appI18n?.loadFailed ?? 'Unable to load data. Try again or reload the page.';
                     error.classList.remove('hidden');
                 }
             } finally {

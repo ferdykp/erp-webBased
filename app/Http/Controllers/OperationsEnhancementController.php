@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ListFilters;
+
 use App\Services\SuperadminAccess;
 
 use App\Models\{Booking, BookingBatch, DosimeterRecord, Pallet, ProductionLine};
@@ -47,16 +49,16 @@ class OperationsEnhancementController extends Controller
             $record = DosimeterRecord::with('details')->where('booking_id', $booking->id)->first();
             if ($data['decision'] === 'reviewed') {
                 if ((!$record || $record->details->isEmpty() || $record->details->contains(fn($d) => $d->absorbance === null || blank($d->dosimeter_number))) && !SuperadminAccess::overriding()) {
-                    throw ValidationException::withMessages(['decision' => 'All required dosimeter identifiers and measurements must be recorded before review.']);
+                    throw ValidationException::withMessages(['decision' => __('All required dosimeter identifiers and measurements must be recorded before review.')]);
                 }
                 if (($booking->batches()->doesntExist() || $booking->batches()->where('status', '!=', 'done')->exists() || $booking->batches()->whereDoesntHave('qa')->exists()) && !SuperadminAccess::overriding()) {
-                    throw ValidationException::withMessages(['decision' => 'All batches must be finished with QA records before review.']);
+                    throw ValidationException::withMessages(['decision' => __('All batches must be finished with QA records before review.')]);
                 }
             }
             DB::table('quality_reviews')->insert(['booking_id' => $booking->id, 'decision' => $data['decision'], 'notes' => $data['notes'] ?? null, 'reviewed_by' => auth('admin')->id(), 'created_at' => now(), 'updated_at' => now()]);
             $this->audit('quality.review', 'booking', $booking->id, $data);
         });
-        return back()->with('success', 'Quality review recorded. This does not authorize product release.');
+        return back()->with('success', __('Quality review recorded. This does not authorize product release.'));
     }
 
     public function documents(Booking $booking)
@@ -89,7 +91,7 @@ class OperationsEnhancementController extends Controller
             $id = DB::table('order_document_drafts')->insertGetId(['booking_id' => $booking->id, 'document_type' => $data['document_type'], 'version' => $version, 'snapshot' => json_encode($snapshot), 'status' => 'draft', 'created_by' => auth('admin')->id(), 'created_at' => now(), 'updated_at' => now()]);
             $this->audit('document.draft_created', 'order_document_draft', $id, ['booking_id' => $booking->id, 'type' => $data['document_type'], 'version' => $version]);
         });
-        return back()->with('success', 'Versioned document draft created from recorded data. It is not an issued certificate.');
+        return back()->with('success', __('Versioned document draft created from recorded data. It is not an issued certificate.'));
     }
 
     public function templateIndex()
@@ -109,7 +111,7 @@ class OperationsEnhancementController extends Controller
             $id = DB::table('production_parameter_templates')->insertGetId($v + ['approval_status' => 'draft', 'created_by' => auth('admin')->id(), 'created_at' => now(), 'updated_at' => now()]);
             $this->audit('template.created', 'production_parameter_template', $id);
         });
-        return back()->with('success', 'Draft parameter template submitted for Manager review.');
+        return back()->with('success', __('Draft parameter template submitted for Manager review.'));
     }
 
     public function approveTemplate(Request $request, int $id)
@@ -119,11 +121,11 @@ class OperationsEnhancementController extends Controller
         DB::transaction(function () use ($id, $v) {
             $template = DB::table('production_parameter_templates')->where('id', $id)->lockForUpdate()->first();
             abort_unless($template, 404);
-            if (($template->approval_status !== 'draft') && !SuperadminAccess::overriding()) throw ValidationException::withMessages(['decision' => 'Only draft templates can be reviewed.']);
+            if (($template->approval_status !== 'draft') && !SuperadminAccess::overriding()) throw ValidationException::withMessages(['decision' => __('Only draft templates can be reviewed.')]);
             DB::table('production_parameter_templates')->where('id', $id)->update(['approval_status' => $v['decision'], 'approved_by' => auth('admin')->id(), 'approved_at' => now(), 'approval_notes' => $v['approval_notes'] ?? null, 'updated_at' => now()]);
             $this->audit('template.' . $v['decision'], 'production_parameter_template', $id);
         });
-        return back()->with('success', 'Template review saved. Operators must still verify parameters for each batch.');
+        return back()->with('success', __('Template review saved. Operators must still verify parameters for each batch.'));
     }
 
     public function applyTemplate(Request $request, BookingBatch $batch)
@@ -133,24 +135,24 @@ class OperationsEnhancementController extends Controller
         DB::transaction(function () use ($batch, $v) {
             $booking = Booking::whereKey($batch->booking_id)->lockForUpdate()->firstOrFail();
             $batch = BookingBatch::whereKey($batch->id)->lockForUpdate()->firstOrFail();
-            if ((!in_array($batch->status, ['pending', 'waiting'], true)) && !SuperadminAccess::overriding()) throw ValidationException::withMessages(['template_id' => 'Parameters can only be prepared for batches not yet started.']);
+            if ((!in_array($batch->status, ['pending', 'waiting'], true)) && !SuperadminAccess::overriding()) throw ValidationException::withMessages(['template_id' => __('Parameters can only be prepared for batches not yet started.')]);
             $t = DB::table('production_parameter_templates')->where('id', $v['template_id'])->when(!SuperadminAccess::overriding(), fn($q) => $q->where('approval_status', 'approved'))->first();
-            if (!$t) throw ValidationException::withMessages(['template_id' => 'Only Manager-approved templates can be applied.']);
+            if (!$t) throw ValidationException::withMessages(['template_id' => __('Only Manager-approved templates can be applied.')]);
             $products = $booking->products;
             if ($batch->booking_product_id !== null) $products = $products->where('id', $batch->booking_product_id);
-            elseif ($products->count() > 1) throw ValidationException::withMessages(['template_id' => 'Assign this batch to its product before applying a template.']);
-            if ($products->isEmpty()) throw ValidationException::withMessages(['template_id' => 'The booking has no verified products.']);
+            elseif ($products->count() > 1) throw ValidationException::withMessages(['template_id' => __('Assign this batch to its product before applying a template.')]);
+            if ($products->isEmpty()) throw ValidationException::withMessages(['template_id' => __('The booking has no verified products.')]);
             $mode = ['single-side' => 'single_side', 'double-side' => 'double_side'][$t->loading_mode] ?? $t->loading_mode;
-            if (!in_array($mode, ['single_side', 'double_side'], true)) throw ValidationException::withMessages(['template_id' => 'This template has an unsupported loading mode. Create a reviewed revision with Single Side or Double Side.']);
+            if (!in_array($mode, ['single_side', 'double_side'], true)) throw ValidationException::withMessages(['template_id' => __('This template has an unsupported loading mode. Create a reviewed revision with Single Side or Double Side.')]);
             foreach ($products as $product) {
                 if ($product->dmin !== null && (float)$t->target_dose < (float)$product->dmin || $product->dmax !== null && (float)$t->target_dose > (float)$product->dmax) {
-                    throw ValidationException::withMessages(['template_id' => 'Template target dose does not meet all booked product dose bounds.']);
+                    throw ValidationException::withMessages(['template_id' => __('Template target dose does not meet all booked product dose bounds.')]);
                 }
             }
             $batch->update(['production_line_id' => $t->production_line_id, 'target_dose' => $t->target_dose, 'beam_speed' => $t->beam_speed, 'loading_mode' => $mode, 'freq' => $t->freq, 'scan_gear' => $t->scan_gear, 'status' => SuperadminAccess::overriding() ? $batch->status : 'waiting']);
             $this->audit('template.applied_to_batch', 'booking_batch', $batch->id, ['template_id' => $t->id]);
         }, 3);
-        return back()->with('success', 'Approved parameter template copied to batch. Verify before start.');
+        return back()->with('success', __('Approved parameter template copied to batch. Verify before start.'));
     }
 
     public function warehouse()
@@ -179,7 +181,7 @@ class OperationsEnhancementController extends Controller
         DB::transaction(function () use ($pallet, $data) {
             $ids = collect([$pallet->id, (int) $data['destination_pallet_id']])->unique()->sort()->values();
             if ($ids->count() !== 2) {
-                throw ValidationException::withMessages(['destination_pallet_id' => 'Choose a different destination slot.']);
+                throw ValidationException::withMessages(['destination_pallet_id' => __('Choose a different destination slot.')]);
             }
 
             $rows = Pallet::whereIn('id', $ids)->orderBy('id')->lockForUpdate()->get()->keyBy('id');
@@ -191,7 +193,7 @@ class OperationsEnhancementController extends Controller
 
             if ($contents->isEmpty() || (int) $source->filled_boxes !== $movingQuantity
                 || (int) $destination->filled_boxes !== (int) $destinationContents->sum('quantity')) {
-                throw ValidationException::withMessages(['destination_pallet_id' => 'Source or destination inventory is inconsistent. Reconcile inventory before moving goods.']);
+                throw ValidationException::withMessages(['destination_pallet_id' => __('Source or destination inventory is inconsistent. Reconcile inventory before moving goods.')]);
             }
 
             $bookingIds = $contents->pluck('booking_id')->unique()->values();
@@ -204,7 +206,7 @@ class OperationsEnhancementController extends Controller
                     ->where('status', 'placed')
                     ->lockForUpdate()->get();
                 if ((int) $placements->sum('quantity') !== $fromContentQty) {
-                    throw ValidationException::withMessages(['destination_pallet_id' => 'Placement history does not match stored goods. Reconcile inventory first.']);
+                    throw ValidationException::withMessages(['destination_pallet_id' => __('Placement history does not match stored goods. Reconcile inventory first.')]);
                 }
                 DB::table('placement_details')->whereIn('id', $placements->pluck('id'))
                     ->update(['line' => $destination->line, 'slot_section' => $destination->slot_section, 'updated_at' => now()]);
@@ -241,13 +243,19 @@ class OperationsEnhancementController extends Controller
             ]);
         }, 3);
 
-        return back()->with('success', 'All slot contents moved. Movement history recorded.');
+        return back()->with('success', __('All slot contents moved. Movement history recorded.'));
     }
 
     public function auditIndex(Request $request)
     {
         $this->role(['superadmin', 'manager']);
-        $events = DB::table('operational_audit_events')->orderByDesc('id')->paginate(30);
-        return view('admin.enhancements.audit', compact('events'));
+        $query = DB::table('operational_audit_events')->orderByDesc('id');
+        ListFilters::search($query, ListFilters::term($request), ['action', 'subject_type', 'details']);
+        $subjects = DB::table('operational_audit_events')->distinct()->orderBy('subject_type')->pluck('subject_type')->filter()->values()->all();
+        ListFilters::exact($query, $request->query('subject'), $subjects, 'subject_type');
+        ListFilters::dates($query, $request);
+        $events = $query->paginate(30)->withQueryString();
+        $subjects = array_combine($subjects, $subjects);
+        return view('admin.enhancements.audit', compact('events', 'subjects'));
     }
 }

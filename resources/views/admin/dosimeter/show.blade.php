@@ -10,30 +10,28 @@
         <div class="flex items-center justify-between">
             <a href="{{ route('admin.dosimeter.index') }}"
                 class="flex items-center text-sm font-semibold text-gray-500 transition-colors hover:text-blue-600">
-                <i class="mr-2 fa-solid fa-arrow-left"></i> Back to List
+                <i class="mr-2 fa-solid fa-arrow-left"></i> {{ __('Back to List') }}
             </a>
             <span class="px-3 py-1 text-xs font-bold tracking-wider text-blue-600 uppercase rounded-full bg-blue-50">
-                Dosimeter Configuration
+                {{ __('Dosimeter Configuration') }}
             </span>
         </div>
 
         <div class="flex flex-wrap gap-3"><a
                 href="{{ route('admin.workspace.show', ['booking' => $booking, 'stage' => 'quality']) }}"
-                class="px-4 py-3 text-sm font-semibold bg-white border rounded-xl">Open Order Workflow</a><a
+                class="px-4 py-3 text-sm font-semibold bg-white border rounded-xl">{{ __('Open Order Workflow') }}</a><a
                 href="{{ route('admin.workspace.show', ['booking' => $booking, 'stage' => 'documents']) }}"
-                class="px-4 py-3 text-sm font-semibold text-white bg-blue-600 rounded-xl">Next: Order Documents</a></div>
+                class="px-4 py-3 text-sm font-semibold text-white bg-blue-600 rounded-xl">{{ __('Next: Order Documents') }}</a></div>
         @if ($evidenceLocked)
-            <p class="p-4 text-sm rounded-xl bg-slate-100">Measurements are locked until production is complete, and after
-                dispatch. Existing evidence remains available for viewing.</p>
+            <p class="p-4 text-sm rounded-xl bg-slate-100">{{ __('Measurements are locked until production is complete, and after dispatch. Existing evidence remains available for viewing.') }}</p>
         @endif
         <p id="dosimetry-error" role="alert"
             class="hidden p-4 text-sm text-red-800 border border-red-200 rounded-xl bg-red-50" tabindex="-1"></p>
         @if ($records->count() > 1)
-            <nav aria-label="Dosimetry sets" class="flex flex-wrap gap-2">
+            <nav aria-label="{{ __('Dosimetry sets') }}" class="flex flex-wrap gap-2">
                 @foreach ($records as $set)
                     <a href="{{ route('admin.dosimeter.show', ['booking_id' => $booking->id, 'record' => $set->id]) }}"
-                        class="rounded-xl border px-4 py-2 text-sm {{ $record?->id === $set->id ? 'bg-blue-600 text-white' : 'bg-white' }}">Dosimetry
-                        Set #{{ $set->id }} · {{ $set->tablet_quantity }} rows</a>
+                        class="rounded-xl border px-4 py-2 text-sm {{ $record?->id === $set->id ? 'bg-blue-600 text-white' : 'bg-white' }}">{{ __('Dosimetry Set #') }}{{ $set->id }} · {{ $set->tablet_quantity }} {{ __('rows') }}</a>
                 @endforeach
             </nav>
         @endif
@@ -41,23 +39,23 @@
         <div class="p-6 bg-white border border-gray-100 shadow-sm rounded-2xl">
             <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
                 <div>
-                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-1">Booking Code</p>
+                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-wide mb-1">{{ __('Booking Code') }}</p>
                     <h2 class="text-xl font-bold text-gray-800">{{ $booking->booking_code }}</h2>
                 </div>
                 <div>
-                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-1">Customer</p>
+                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-wide mb-1">{{ __('Customer') }}</p>
                     <p class="text-sm font-bold text-gray-700">
                         {{ $booking->customer->company_name ?? $booking->customer->name }}</p>
                 </div>
                 <div>
-                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-1">Product Name</p>
+                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-wide mb-1">{{ __('Product Name') }}</p>
                     <p class="text-sm font-bold text-gray-700">{{ $booking->products->first()?->product_name ?? '-' }}</p>
                 </div>
             </div>
         </div>
 
         {{-- Main Interaction Section --}}
-        <div class="bg-white border border-gray-100 shadow-md rounded-[2rem] overflow-hidden">
+        <div class="bg-white border border-gray-100 shadow-md rounded-2xl overflow-hidden">
 
             {{-- STEP 1: Tablet Quantity Configuration --}}
             @php
@@ -76,7 +74,7 @@
                     <input type="hidden" id="booking_id" value="{{ $booking->id }}">
                     <div class="max-w-xl">
                         <label for="tablet_quantity" class="block mb-2 text-sm font-bold text-gray-700">
-                            Step 1: Set Dosage Tablet Quantity
+                            {{ __('Step 1: Set Dosage Tablet Quantity') }}
                         </label>
                         <div class="flex gap-3">
                             <input type="number" id="tablet_quantity" min="1" max="50"
@@ -85,12 +83,11 @@
                                 required>
                             <button type="submit" @disabled($evidenceLocked)
                                 class="px-6 py-3 text-sm font-bold text-white transition-all bg-gray-900 shadow-lg hover:bg-black rounded-xl active:scale-95">
-                                Generate
+                                {{ __('Generate') }}
                             </button>
                         </div>
                         <p class="mt-2 text-xs text-gray-500 font-medium">
-                            <i class="mr-1 fa-solid fa-circle-info"></i> Changing quantity preserves existing measurements.
-                            Rows containing recorded data cannot be removed.
+                            <i class="mr-1 fa-solid fa-circle-info"></i> {{ __('Changing quantity preserves existing measurements. Rows containing recorded data cannot be removed.') }}
                         </p>
                     </div>
                 </form>
@@ -100,27 +97,26 @@
             <div id="absorbance-section" class="p-8 {{ $record ? '' : 'hidden' }}">
                 <div class="flex flex-col justify-between gap-4 mb-8 md:flex-row md:items-center">
                     <div>
-                        <h3 class="text-lg font-black tracking-tight text-gray-800">Step 2: Dosimeter Logs & Absorbance</h3>
-                        <p class="text-xs font-medium text-gray-500 mt-0.5">Precisely recorded spectrometer data, dosimeter
-                            numbers, and automatic calibrated polynomial calculations.</p>
+                        <h3 class="text-lg font-bold tracking-tight text-gray-800">{{ __('Step 2: Dosimeter Logs & Absorbance') }}</h3>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">{{ __('Precisely recorded spectrometer data, dosimeter numbers, and automatic calibrated polynomial calculations.') }}</p>
 
                         <div
                             class="mt-2 text-xs bg-amber-50 border border-amber-100 text-amber-800 px-3 py-1.5 rounded-lg font-mono inline-block">
-                            <span class="font-bold">Formula:</span> y = 13.099x³ + 8.7891x² + 57.786x - 2.423 <span
+                            <span class="font-bold">{{ __('Formula:') }}</span> y = 13.099x³ + 8.7891x² + 57.786x - 2.423 <span
                                 class="mx-1 text-gray-500">|</span> (x = Absorbance, y = Absorbed Dose)
                         </div>
                     </div>
 
                     <button type="button" id="btn-edit-mode"
                         class="self-start md:self-center px-4 py-2 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 transition-all rounded-xl {{ $hasData && !$evidenceLocked ? '' : 'hidden' }}">
-                        <i class="mr-1 fa-solid fa-pen-to-square"></i> Edit Values
+                        <i class="mr-1 fa-solid fa-pen-to-square"></i> {{ __('Edit Values') }}
                     </button>
                 </div>
 
                 {{-- TAMPILAN GAMBAR LOG --}}
                 <div
                     class="view-wrapper mb-6 p-5 bg-gray-50 border border-gray-100 rounded-2xl {{ $hasData && $firstDetailImage ? '' : 'hidden' }}">
-                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-widest mb-2">Attached Log Image
+                    <p class="text-xs font-extrabold text-gray-500 uppercase tracking-wide mb-2">{{ __('Attached Log Image') }}
                     </p>
                     @if ($firstDetailImage)
                         <a href="{{ route('admin.dosimeter.details.image', $firstDetail) }}" target="_blank" rel="noopener" class="inline-block">
@@ -141,8 +137,8 @@
                                 <div
                                     class="p-5 transition-all duration-300 bg-white border border-gray-100 shadow-sm group rounded-2xl">
                                     <div class="flex items-center justify-between gap-3 mb-4">
-                                        <span class="text-xs font-black text-gray-500 uppercase tracking-widest">
-                                            Tablet #{{ $detail->tablet_number }}
+                                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">
+                                            {{ __('Tablet #') }}{{ $detail->tablet_number }}
                                         </span>
 
                                         <div class="flex items-center gap-2">
@@ -168,14 +164,14 @@
 
 
                                     <div class="input-wrapper space-y-3 {{ $hasData ? 'hidden' : '' }}">
-                                        <label class="block text-xs font-semibold text-gray-500">Measured Batch
+                                        <label class="block text-xs font-semibold text-gray-500">{{ __('Measured Batch') }}
                                             <select name="batch_id[{{ $detail->tablet_number }}]"
                                                 class="w-full px-3 py-2 mt-1 text-sm border border-gray-200 rounded-xl">
                                                 <option value="">
                                                     {{ $booking->products->count() > 1 ? 'Unassigned (comparison warning)' : 'Order product (single-product order)' }}
                                                 </option>
                                                 @foreach ($booking->batches->where('status', 'done') as $batch)
-                                                    <option value="{{ $batch->id }}" @selected((int) $detail->booking_batch_id === $batch->id)>Batch
+                                                    <option value="{{ $batch->id }}" @selected((int) $detail->booking_batch_id === $batch->id)>{{ __('Batch') }}
                                                         {{ $batch->batch_number }} ·
                                                         {{ $booking->products->firstWhere('id', $batch->booking_product_id)?->product_name ?? 'Product needs verification' }}
                                                     </option>
@@ -184,8 +180,7 @@
                                         </label>
                                         <div>
                                             <label
-                                                class="block mb-1 text-xs font-bold text-gray-500 uppercase">Dosimeter
-                                                No.</label>
+                                                class="block mb-1 text-xs font-bold text-gray-500 uppercase">{{ __('Dosimeter No.') }}</label>
                                             <input type="text" name="dosimeter_number[{{ $detail->tablet_number }}]"
                                                 value="{{ $detail->dosimeter_number }}" placeholder="e.g. D-01" required
                                                 class="w-full px-3 py-2 text-sm font-bold transition-all border border-gray-200 outline-none rounded-xl bg-gray-50/30 focus:bg-white focus:ring-4 focus:ring-blue-50">
@@ -193,7 +188,7 @@
 
                                         <div>
                                             <label class="block mb-1 text-xs font-bold text-gray-500 uppercase">
-                                                Position
+                                                {{ __('Position') }}
                                             </label>
 
                                             <input type="text" name="position[{{ $detail->tablet_number }}]"
@@ -204,8 +199,7 @@
 
                                         <div>
                                             <label
-                                                class="block mb-1 text-xs font-bold text-gray-500 uppercase">Absorbance
-                                                Value</label>
+                                                class="block mb-1 text-xs font-bold text-gray-500 uppercase">{{ __('Absorbance Value') }}</label>
                                             <div class="relative">
                                                 <input type="number" step="0.0001" min="0" max="5"
                                                     name="absorbance[{{ $detail->tablet_number }}]"
@@ -214,19 +208,19 @@
                                                     class="w-full py-2 pl-3 pr-12 text-sm font-bold transition-all border border-gray-200 outline-none rounded-xl bg-gray-50/30 focus:bg-white focus:ring-4 focus:ring-blue-50">
                                                 <div
                                                     class="absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-bold text-gray-300">
-                                                    ABS</div>
+                                                    {{ __('ABS') }}</div>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="view-wrapper space-y-2 py-1 px-1 {{ $hasData ? '' : 'hidden' }}">
-                                        <p class="text-xs text-slate-500">Measured batch:
+                                        <p class="text-xs text-slate-500">{{ __('Measured batch:') }}
                                             {{ $detail->booking_batch_id ? $booking->batches->firstWhere('id', $detail->booking_batch_id)?->batch_number ?? 'Invalid reference' : ($booking->products->count() === 1 ? 'Order product' : 'Unassigned (comparison warning)') }}
                                         </p>
                                         <div>
                                             <div
                                                 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-0.5">
-                                                Dosimeter No.</div>
+                                                {{ __('Dosimeter No.') }}</div>
                                             <span
                                                 class="text-sm font-bold text-gray-800 label-dosimeter-value">{{ $detail->dosimeter_number ?? '-' }}</span>
                                         </div>
@@ -234,7 +228,7 @@
                                         <div>
                                             <div
                                                 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-0.5">
-                                                Position
+                                                {{ __('Position') }}
                                             </div>
 
                                             <span class="text-sm font-bold text-gray-800">
@@ -245,20 +239,20 @@
                                         <div class="pt-2">
                                             <div
                                                 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-0.5">
-                                                Absorbance</div>
+                                                {{ __('Absorbance') }}</div>
                                             <span
-                                                class="text-lg font-black text-gray-800 display-value">{{ $detail->absorbance !== null ? \App\Support\NumberFormatter::smart($detail->absorbance, 4) : '-' }}</span>
-                                            <span class="text-xs font-bold text-gray-500 ml-0.5">ABS</span>
+                                                class="text-lg font-bold text-gray-800 display-value">{{ $detail->absorbance !== null ? \App\Support\NumberFormatter::smart($detail->absorbance, 4) : '-' }}</span>
+                                            <span class="text-xs font-bold text-gray-500 ml-0.5">{{ __('ABS') }}</span>
                                         </div>
 
                                         @if ($detail->dose_kgy !== null)
                                             <div class="pt-3 mt-3 border-t border-gray-100 border-dashed">
                                                 <div
                                                     class="text-xs font-bold text-emerald-500 uppercase tracking-wider mb-0.5">
-                                                    Absorbed Dose</div>
+                                                    {{ __('Absorbed Dose') }}</div>
                                                 <span
-                                                    class="text-xl font-black text-emerald-600">{{ \App\Support\NumberFormatter::smart($detail->dose_kgy, 4) }}</span>
-                                                <span class="text-xs font-bold text-emerald-400 ml-0.5">kGy</span>
+                                                    class="text-xl font-bold text-emerald-600">{{ \App\Support\NumberFormatter::smart($detail->dose_kgy, 4) }}</span>
+                                                <span class="text-xs font-bold text-emerald-400 ml-0.5">{{ __('kGy') }}</span>
                                             </div>
                                         @endif
                                     </div>
@@ -270,28 +264,26 @@
                     {{-- SINGLE INPUT GAMBAR --}}
                     <div id="single-image-wrapper"
                         class="input-wrapper mb-6 p-5 border border-dashed border-gray-200 rounded-2xl bg-gray-50/50 {{ $hasData ? 'hidden' : '' }}">
-                        <label class="block mb-1.5 text-xs font-bold text-gray-700">Upload Attachment / Scan Image (Single
-                            File)</label>
+                        <label class="block mb-1.5 text-xs font-bold text-gray-700">{{ __('Upload Attachment / Scan Image (Single File)') }}</label>
                         <input type="file" name="global_image" accept="image/*"
                             class="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 transition-all">
-                        <p class="mt-1.5 text-xs text-gray-500 font-medium">Format: JPEG, PNG, JPG (Max. 2MB). This image
-                            is saved on the first tablet detail.</p>
+                        <p class="mt-1.5 text-xs text-gray-500 font-medium">{{ __('Format: JPEG, PNG, JPG (Max. 2MB). This image is saved on the first tablet detail.') }}</p>
                     </div>
 
                     {{-- Bagian Tombol Aksi Form --}}
                     <div id="form-actions"
                         class="flex flex-col items-center justify-between gap-4 pt-6 border-t md:flex-row border-gray-50 {{ $hasData ? 'hidden' : '' }}">
                         <p class="max-w-sm text-xs font-medium text-center text-gray-500 md:text-left">
-                            Make sure all values and dosimeter numbers are correct before saving.
+                            {{ __('Make sure all values and dosimeter numbers are correct before saving.') }}
                         </p>
                         <div class="flex w-full gap-3 md:w-auto">
                             <button type="button" id="btn-cancel-edit"
                                 class="hidden w-full px-6 py-4 text-sm font-bold text-gray-500 transition-all bg-gray-100 hover:bg-gray-200 rounded-2xl md:w-auto">
-                                Cancel
+                                {{ __('Cancel') }}
                             </button>
                             <button type="submit"
-                                class="w-full px-10 py-4 text-sm font-black text-white transition-all shadow-xl md:w-auto bg-emerald-500 hover:bg-emerald-600 rounded-2xl shadow-emerald-100 hover:shadow-emerald-200 active:scale-95">
-                                Save Data
+                                class="w-full px-10 py-4 text-sm font-bold text-white transition-all shadow-xl md:w-auto bg-emerald-500 hover:bg-emerald-600 rounded-2xl shadow-emerald-100 hover:shadow-emerald-200 active:scale-95">
+                                {{ __('Save Data') }}
                             </button>
                         </div>
                     </div>
@@ -312,20 +304,18 @@
             </div>
 
             <h3 id="deleteDosimeterTitle" class="text-xl font-bold text-slate-900">
-                Move Dosimeter Row to Trash?
+                {{ __('Move Dosimeter Row to Trash?') }}
             </h3>
 
             <p class="mt-2 text-sm leading-relaxed text-slate-500">
-                You are about to move to Trash
-                <span id="deleteTabletLabel" class="font-bold text-slate-900"></span>.
-                Remaining tablets will be renumbered automatically.
+                {{ __('You are about to move to Trash') }}
+                <span id="deleteTabletLabel" class="font-bold text-slate-900"></span>{{ __('. Remaining tablets will be renumbered automatically.') }}
             </p>
 
             <div class="p-3 mt-4 border border-amber-200 bg-amber-50 rounded-xl">
                 <p class="text-xs leading-relaxed text-amber-800">
                     <i class="mr-1 fa-solid fa-triangle-exclamation"></i>
-                    Measurement data will be removed from the active set.
-                    This action will be recorded in the audit history.
+                    {{ __('Measurement data will be removed from the active set. This action will be recorded in the audit history.') }}
                 </p>
             </div>
 
@@ -334,12 +324,12 @@
             <div class="flex gap-3 mt-6">
                 <button data-modal-dismiss type="button" onclick="closeDeleteDosimeterModal()"
                     class="flex-1 px-4 py-3 text-sm font-semibold bg-slate-100 text-slate-700 rounded-xl hover:bg-slate-200">
-                    Cancel
+                    {{ __('Cancel') }}
                 </button>
 
                 <button type="button" id="confirmDeleteDosimeterButton" onclick="submitDeleteDosimeter()"
                     class="flex-1 px-4 py-3 text-sm font-semibold text-white bg-red-600 rounded-xl hover:bg-red-700">
-                    Move to Trash
+                    {{ __('Move to Trash') }}
                 </button>
             </div>
         </div>
@@ -390,7 +380,7 @@
 
                 deletingDosimeter = true;
                 button.disabled = true;
-                button.textContent = 'Deleting...';
+                button.textContent = @js(__('Deleting...'));
 
                 const urlTemplate = @json(route('admin.dosimeter.details.destroy', ['detail' => '__DETAIL__']));
 
@@ -433,7 +423,7 @@
                 } finally {
                     deletingDosimeter = false;
                     button.disabled = false;
-                    button.textContent = 'Move to Trash';
+                    button.textContent = @js(__('Move to Trash'));
                 }
             }
 

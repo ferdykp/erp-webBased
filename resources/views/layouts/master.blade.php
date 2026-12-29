@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-slate-50">
 @include('layouts.head')
 @stack('head')
 
@@ -7,6 +7,7 @@
     @php $plainPage = request()->routeIs(['landing', 'customer.login', 'customer.register', 'admin.login']); @endphp
 
     @if($plainPage)
+        <x-locale-switch class="fixed right-4 top-4 z-50 shadow-sm" />
         @yield('content')
     @else
         <div class="flex min-h-[100dvh] bg-slate-50 lg:h-[100dvh] lg:overflow-hidden">
@@ -19,7 +20,7 @@
                         @yield('content')
                     </div>
                     <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
-                        &copy; {{ date('Y') }} BeamApp · Customer Portal
+                        &copy; {{ date('Y') }} {{ __('BeamCustom · Customer Portal') }}
                     </footer>
                 </main>
             </div>

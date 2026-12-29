@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Staff sign in · BeamCustom')
+@section('title', __('Staff sign in · BeamCustom'))
 
 @section('content')
     <main class="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-slate-100 px-4 py-8 sm:px-6 lg:px-8">
@@ -21,15 +21,15 @@
                 <div class="relative z-10 max-w-lg py-14">
                     <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-blue-100 backdrop-blur">
                         <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,0.8)]"></span>
-                        BEAMCUSTOM · OPERATIONS
+                        {{ __('BEAMCUSTOM · OPERATIONS') }}
                     </div>
-                    <h1 class="text-4xl font-semibold leading-[1.1] tracking-tight xl:text-5xl">Keep every operation<br><span class="text-blue-300">moving with clarity.</span></h1>
-                    <p class="mt-6 max-w-md text-base leading-7 text-slate-300">A secure workspace for the people who keep each order, production step, and handover on track.</p>
+                    <h1 class="text-4xl font-semibold leading-[1.1] tracking-tight xl:text-5xl">{{ __('Keep every operation') }}<br><span class="text-blue-300">{{ __('moving with clarity.') }}</span></h1>
+                    <p class="mt-6 max-w-md text-base leading-7 text-slate-300">{{ __('A secure workspace for the people who keep each order, production step, and handover on track.') }}</p>
                 </div>
 
                 <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-5 text-xs text-slate-400">
-                    <span>Staff workspace</span>
-                    <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-blue-300" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.1 7 10 4-1.9 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Protected sign in</span>
+                    <span>{{ __('Staff workspace') }}</span>
+                    <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-blue-300" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.1 7 10 4-1.9 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ __('Protected sign in') }}</span>
                 </div>
             </section>
 
@@ -39,15 +39,15 @@
                         <img src="{{ asset('img/logo-txt-removebg.png') }}" alt="BeamCustom" class="h-8 w-auto object-contain">
                     </a>
                     <div class="mb-8">
-                        <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Staff portal</p>
-                        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Welcome back</h2>
-                        <p class="mt-3 text-sm leading-6 text-slate-500">Sign in with your staff account to continue to your workspace.</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">{{ __('Staff portal') }}</p>
+                        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{{ __('Welcome back') }}</h2>
+                        <p class="mt-3 text-sm leading-6 text-slate-500">{{ __('Sign in with your staff account to continue to your workspace.') }}</p>
                     </div>
 
                     <form action="{{ route('admin.login') }}" method="POST" class="space-y-5">
                         @csrf
                         <div>
-                            <label for="admin_email" class="mb-2 block text-sm font-semibold text-slate-700">Work email</label>
+                            <label for="admin_email" class="mb-2 block text-sm font-semibold text-slate-700">{{ __('Work email') }}</label>
                             <input id="admin_email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="name@company.com"
                                 @class(['w-full rounded-xl border bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10', 'border-rose-400' => $errors->has('email'), 'border-slate-200' => !$errors->has('email')])>
                             @error('email')<p class="mt-2 text-sm font-medium text-rose-600" role="alert">{{ $message }}</p>@enderror
@@ -55,28 +55,28 @@
 
                         <div>
                             <div class="mb-2 flex items-center justify-between">
-                                <label for="admin_password" class="text-sm font-semibold text-slate-700">Password</label>
-                                <a href="{{ route('admin.password.request') }}" class="text-xs font-semibold text-blue-700 transition hover:text-blue-900 hover:underline">Forgot password?</a>
+                                <label for="admin_password" class="text-sm font-semibold text-slate-700">{{ __('Password') }}</label>
+                                <a href="{{ route('admin.password.request') }}" class="text-xs font-semibold text-blue-700 transition hover:text-blue-900 hover:underline">{{ __('Forgot password?') }}</a>
                             </div>
                             <div class="relative">
-                                <input id="admin_password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"
+                                <input id="admin_password" type="password" name="password" required autocomplete="current-password" placeholder="{{ __('Enter your password') }}"
                                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-16 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10">
-                                <button type="button" data-password-toggle="admin_password" aria-label="Show password" aria-pressed="false" class="absolute inset-y-0 right-3 my-auto rounded-lg px-2 text-xs font-semibold text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-blue-600">Show</button>
+                                <button type="button" data-password-toggle="admin_password" aria-label="{{ __('Show password') }}" aria-pressed="false" class="absolute inset-y-0 right-3 my-auto rounded-lg px-2 text-xs font-semibold text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-blue-600">{{ __('Show') }}</button>
                             </div>
                         </div>
 
                         <label class="flex cursor-pointer items-center gap-3 text-sm text-slate-600">
                             <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
-                            <span>Remember this device</span>
+                            <span>{{ __('Remember this device') }}</span>
                         </label>
 
                         <button type="submit" class="group flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition hover:bg-blue-700 focus-visible:outline-blue-600 active:scale-[0.99]">
-                            Sign in to workspace
+                            {{ __('Sign in to workspace') }}
                             <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </button>
                     </form>
 
-                    <p class="mt-8 border-t border-slate-100 pt-5 text-center text-xs leading-5 text-slate-500">Need help accessing your account?<br><span class="font-medium text-slate-500">Contact your system administrator.</span></p>
+                    <p class="mt-8 border-t border-slate-100 pt-5 text-center text-xs leading-5 text-slate-500">{{ __('Need help accessing your account?') }}<br><span class="font-medium text-slate-500">{{ __('Contact your system administrator.') }}</span></p>
                 </div>
             </section>
         </div>

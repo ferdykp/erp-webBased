@@ -61,7 +61,7 @@
                 class="pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg {{ $classes }}">
                 <i class="fa-solid {{ $icon }} mt-0.5 shrink-0" aria-hidden="true"></i>
                 <span class="min-w-0 flex-1 whitespace-pre-line break-words">{{ $notification['message'] }}</span>
-                <button type="button" @click="show = false" aria-label="Dismiss notification"
+                <button type="button" @click="show = false" aria-label="{{ __('Dismiss notification') }}"
                     class="shrink-0 rounded p-1 leading-none opacity-70 hover:opacity-100">✕</button>
             </div>
         @endforeach

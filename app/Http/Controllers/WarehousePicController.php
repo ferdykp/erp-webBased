@@ -3,13 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\WarehousePic;
+use App\Support\ListFilters;
 use Illuminate\Http\Request;
 
 class WarehousePicController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $pics = WarehousePic::latest()->paginate(10);
+        $query = ListFilters::search(WarehousePic::latest(), ListFilters::term($request), ['name', 'email', 'phone']);
+        if (in_array($request->query('status'), ['active', 'inactive'], true)) {
+            $query->where('is_active', $request->query('status') === 'active');
+        }
+        $pics = $query->paginate(10)->withQueryString();
         return view('admin.warehouse-pic.index', compact('pics'));
     }
 
@@ -36,7 +41,7 @@ class WarehousePicController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.warehouse-pics.index')->with('success', 'Warehouse PIC added.');
+        return redirect()->route('admin.warehouse-pics.index')->with('success', __('Warehouse PIC added.'));
     }
 
     public function edit(WarehousePic $warehousePic)
@@ -62,23 +67,23 @@ class WarehousePicController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.warehouse-pics.index')->with('success', 'Warehouse PIC updated.');
+        return redirect()->route('admin.warehouse-pics.index')->with('success', __('Warehouse PIC updated.'));
     }
 
     public function destroy(WarehousePic $warehousePic)
     {
         if (\App\Services\SuperadminAccess::overriding()) {
             app(\App\Services\AdminRecordHistory::class)->delete($warehousePic);
-            return redirect()->route('admin.warehouse-pics.index')->with('success','Record removed; its history was captured in the audit log.');
+            return redirect()->route('admin.warehouse-pics.index')->with('success',__('Record removed; its history was captured in the audit log.'));
         }
 
         \Illuminate\Support\Facades\DB::transaction(function () use ($warehousePic) {
             $warehousePic = WarehousePic::whereKey($warehousePic->id)->lockForUpdate()->firstOrFail();
             if (\App\Models\Booking::where('pic_warehouse', $warehousePic->name)->orWhere('pic_warehouse', (string) $warehousePic->id)->exists()) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['warehouse_pic' => 'This PIC is referenced by operational records. Deactivate the account instead.']);
+                throw \Illuminate\Validation\ValidationException::withMessages(['warehouse_pic' => __('This PIC is referenced by operational records. Deactivate the account instead.')]);
             }
             $warehousePic->delete();
         });
-        return redirect()->route('admin.warehouse-pics.index')->with('success', 'Warehouse PIC moved to Trash.');
+        return redirect()->route('admin.warehouse-pics.index')->with('success', __('Warehouse PIC moved to Trash.'));
     }
 }

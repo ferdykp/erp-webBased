@@ -1,30 +1,20 @@
 @extends('admin.layout.app')
 
-@section('title', 'Product Testing')
+@section('title', __('Product Testing'))
 
 @section('content')
     <div class="space-y-5 sm:space-y-6">
-        <div class="page-heading-card flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-600">Independent Technical
-                    Workflow</p>
-                <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Product Testing</h1>
-                <p class="max-w-3xl mt-2 text-sm leading-6 text-slate-500">Trial, research, dose finding and Operational
-                    Qualification. This module is separate from customer sterilization orders, so it does not use booking slots,
-                    warehouse check-in, pallets or porters.</p>
-            </div>
-            <a href="{{ route('admin.testing.create') }}"
-                class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700 active:scale-[0.99]"><i
-                    class="fa-solid fa-plus"></i> New Product Test</a>
-        </div>
+        <x-page-header eyebrow="{{ __('Independent technical workflow') }}" title="{{ __('Product Testing') }}"
+            description="{{ __('Trial, research, dose finding and Operational Qualification. Separate from customer orders, so no booking slots, warehouse check-in, pallets or porters.') }}">
+            <x-button :href="route('admin.testing.create')" icon="fa-plus">{{ __('New Product Test') }}</x-button>
+        </x-page-header>
 
         <section class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
             <div
                 class="flex items-center gap-4 p-4 bg-white border shadow-sm min-h-24 rounded-2xl border-slate-200/80 shadow-slate-200/30 sm:p-5">
                 <div class="flex items-center justify-center text-blue-600 h-11 w-11 shrink-0 rounded-xl bg-blue-50"><i
                         class="fa-solid fa-flask-vial"></i></div>
-                <div><span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Total
-                        Test</span><strong
+                <div><span class="block text-xs font-bold uppercase tracking-wider text-slate-500">{{ __('Total Test') }}</span><strong
                         class="block mt-1 text-xl font-extrabold tracking-tight text-slate-900">{{ number_format($stats['total']) }}</strong>
                 </div>
             </div>
@@ -32,8 +22,7 @@
                 class="flex items-center gap-4 p-4 bg-white border shadow-sm min-h-24 rounded-2xl border-slate-200/80 shadow-slate-200/30 sm:p-5">
                 <div class="flex items-center justify-center h-11 w-11 shrink-0 rounded-xl bg-amber-50 text-amber-600"><i
                         class="fa-solid fa-sliders"></i></div>
-                <div><span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Need Process
-                        Parameter</span><strong
+                <div><span class="block text-xs font-bold uppercase tracking-wider text-slate-500">{{ __('Need Process Parameter') }}</span><strong
                         class="block mt-1 text-xl font-extrabold tracking-tight text-slate-900">{{ number_format($stats['pending']) }}</strong>
                 </div>
             </div>
@@ -43,138 +32,108 @@
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
                 <div><span
-                        class="block text-xs font-bold uppercase tracking-wider text-slate-500">Completed</span><strong
+                        class="block text-xs font-bold uppercase tracking-wider text-slate-500">{{ __('Completed') }}</span><strong
                         class="block mt-1 text-xl font-extrabold tracking-tight text-slate-900">{{ number_format($stats['completed']) }}</strong>
                 </div>
             </div>
         </section>
 
-        <section class="p-4 bg-white border shadow-sm rounded-2xl border-slate-200/80 shadow-slate-200/30 sm:p-5">
-            <form method="GET" class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_220px_auto]">
-                <label class="relative">
-                    <i
-                        class="absolute text-xs -translate-y-1/2 fa-solid fa-magnifying-glass left-4 top-1/2 text-slate-500"></i>
-                    <input name="search" value="{{ $search }}"
-                        class="w-full min-w-0 rounded-xl border border-slate-200 bg-white py-3 !pl-12 pr-3.5 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                        placeholder="Search code, sample, requester, institution...">
-                </label>
-                <select name="status"
-                    class="w-full min-w-0 cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-3 pr-9 text-base font-medium text-slate-800 outline-none hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm">
-                    <option value="">All status</option>
-                    <option value="parameter_pending" @selected($status === 'parameter_pending')>Need Process Parameter</option>
-                    <option value="completed" @selected($status === 'completed')>Completed</option>
-                </select>
-                <div class="flex gap-2">
-                    <button
-                        class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700 active:scale-[0.99] md:flex-none"><i
-                            class="fa-solid fa-filter"></i> Filter</button>
-                    @if ($search || $status)
-                        <a href="{{ route('admin.testing.index') }}"
-                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.99]" aria-label="Reset filters"><i
-                                class="fa-solid fa-rotate-left"></i></a>
-                    @endif
-                </div>
-            </form>
-        </section>
+        <x-list-filters placeholder="{{ __('Search code, sample, requester or institution') }}" date-label="{{ __('Created') }}"
+            :statuses="['parameter_pending' => 'Need Process Parameter', 'completed' => 'Completed']" :filter-keys="['line']">
+            <x-list-filter-select name="line" label="{{ __('Production unit') }}" all="{{ __('All units') }}" :options="$lines" />
+        </x-list-filters>
 
-        <section class="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
-            @forelse ($tests as $test)
-                @php
-                    $isComplete = $test->status === 'completed';
-                    $requester = $test->requester_name ?: ($test->requester_organization ?: 'Internal / not specified');
-                @endphp
-                <article
-                    class="flex min-w-0 flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-200/30 transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md hover:shadow-slate-200/40">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span
-                                    class="rounded-md bg-blue-50 px-2 py-1 text-xs font-extrabold uppercase tracking-wider text-blue-700">{{ $test->test_code }}</span>
-                                <span
-                                    class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold {{ $isComplete ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
-                                    <i class="fa-solid {{ $isComplete ? 'fa-circle-check' : 'fa-clock' }}"></i>
-                                    {{ $isComplete ? 'Completed' : 'Need Parameter' }}
-                                </span>
-                            </div>
-                            <h2 class="mt-3 text-lg font-bold tracking-tight truncate text-slate-900">
-                                {{ $test->sample_name }}</h2>
-                            <p class="mt-1 text-sm truncate text-slate-500"><i
-                                    class="fa-regular fa-user mr-1.5 text-slate-500"></i>{{ $requester }}</p>
-                        </div>
-                        <div
-                            class="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-slate-100 text-slate-500">
-                            <i class="fa-solid fa-flask"></i>
-                        </div>
-                    </div>
-
-                    <div
-                        class="mt-5 grid grid-cols-1 gap-px overflow-hidden min-[420px]:grid-cols-2 rounded-xl border border-slate-200 bg-slate-200">
-                        <div class="min-w-0 p-3 bg-slate-50"><span
-                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Quantity</span><b
-                                class="block mt-1 text-xs font-semibold truncate text-slate-700">{{ $test->quantity !== null ? \App\Support\NumberFormatter::integer($test->quantity) . ' ' . ($test->unit ?: '') : 'Not specified' }}</b>
-                        </div>
-                        <div class="min-w-0 p-3 bg-slate-50"><span
-                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Reference
-                                Dose</span><b
-                                class="block mt-1 text-xs font-semibold truncate text-slate-700">{{ $test->dmin !== null ? \App\Support\NumberFormatter::smart($test->dmin, 4) : '-' }}{{ $test->dmax !== null ? ' – ' . \App\Support\NumberFormatter::smart($test->dmax, 4) : '' }}{{ $test->dmin !== null || $test->dmax !== null ? ' kGy' : '' }}</b>
-                        </div>
-                        <div class="min-w-0 p-3 bg-slate-50"><span
-                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Production
-                                Unit</span><b
-                                class="block mt-1 text-xs font-semibold truncate text-slate-700">{{ $test->productionLine?->name ?: 'Not set' }}</b>
-                        </div>
-                        <div class="min-w-0 p-3 bg-slate-50"><span
-                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Dosimeter</span><b
-                                class="block mt-1 text-xs font-semibold truncate text-slate-700">{{ $test->dosimeters->count() ? $test->dosimeters->count() . ' reading(s)' : 'No data' }}</b>
-                        </div>
-                    </div>
-
-                    @if ($test->notes)
-                        <p class="mt-4 line-clamp-2 rounded-xl bg-slate-50 px-3.5 py-3 text-xs leading-5 text-slate-600">
-                            {{ $test->notes }}</p>
-                    @endif
-
-                    <div class="flex flex-wrap gap-2 pt-4 mt-5 border-t border-slate-100">
-                        @if (!$isComplete)
-                            <a href="{{ route('admin.testing.parameters', $test) }}"
-                                class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700 active:scale-[0.99]"><i
-                                    class="fa-solid fa-sliders"></i> Process Parameter</a>
-                        @else
-                            <a href="{{ route('admin.testing.report', $test) }}"
-                                class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700 active:scale-[0.99]"><i
-                                    class="fa-solid fa-file-lines"></i> Open Report</a>
-                        @endif
-                        @if (!$isComplete || \App\Services\SuperadminAccess::isSuperadmin())
-                            <a href="{{ route('admin.testing.edit', $test) }}"
-                                class="inline-flex items-center justify-center text-xs transition bg-white border h-11 w-11 shrink-0 rounded-xl border-slate-200 text-slate-500 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
-                                title="Edit test data" aria-label="Edit test data"><i class="fa-solid fa-pen"></i></a>
-                        @endif
-                        @if (auth('admin')->user()?->role === 'superadmin')
-                            <form method="POST" action="{{ route('admin.testing.destroy', $test) }}">@csrf
-                                @method('DELETE')<button
-                                    class="inline-flex items-center justify-center text-xs transition bg-white border h-11 w-11 shrink-0 rounded-xl border-slate-200 text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-                                    title="Move to Trash" aria-label="Move to Trash"><i class="fa-solid fa-trash"></i></button></form>
-                        @endif
-                    </div>
-                </article>
-            @empty
-                <div
-                    class="flex flex-col items-center justify-center p-8 text-center bg-white border border-dashed min-h-72 rounded-2xl border-slate-300 md:col-span-2 2xl:col-span-3">
-                    <div class="flex items-center justify-center text-xl h-14 w-14 rounded-2xl bg-slate-100 text-slate-500">
-                        <i class="fa-solid fa-flask-vial"></i>
-                    </div>
-                    <h3 class="mt-4 text-sm font-bold text-slate-800">No product test yet</h3>
-                    <p class="max-w-md mt-1 text-xs leading-5 text-slate-500">Create a technical test record for trial,
-                        research, dose finding, or Operational Qualification.</p>
-                    <a href="{{ route('admin.testing.create') }}"
-                        class="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700 active:scale-[0.99]"><i
-                            class="fa-solid fa-plus"></i> Create First Test</a>
-                </div>
-            @endforelse
-        </section>
-
-        @if ($tests->hasPages())
-            <div class="pt-2">{{ $tests->links() }}</div>
-        @endif
+        <div data-list-shell>
+            <div data-list-scroll>
+                <table class="app-data-table" data-list-table>
+                    <thead>
+                        <tr>
+                            <th>{{ __('Test') }}</th>
+                            <th>{{ __('Quantity') }}</th>
+                            <th>{{ __('Reference Dose') }}</th>
+                            <th>{{ __('Production Unit') }}</th>
+                            <th>{{ __('Dosimeter') }}</th>
+                            <th>{{ __('Status') }}</th>
+                            <th>{{ __('Created') }}</th>
+                            <th class="text-right">{{ __('Actions') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($tests as $test)
+                            @php
+                                $isComplete = $test->status === 'completed';
+                                $requester = $test->requester_name ?: ($test->requester_organization ?: 'Internal / not specified');
+                            @endphp
+                            <tr>
+                                <td>
+                                    <div class="min-w-0">
+                                        <span class="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">{{ $test->test_code }}</span>
+                                        <p class="mt-1 font-semibold text-slate-900">{{ $test->sample_name }}</p>
+                                        <p class="text-xs font-normal text-slate-500">{{ $requester }}</p>
+                                    </div>
+                                </td>
+                                <td>{{ $test->quantity !== null ? \App\Support\NumberFormatter::integer($test->quantity) . ' ' . ($test->unit ?: '') : 'Not specified' }}</td>
+                                <td class="whitespace-nowrap">{{ $test->dmin !== null ? \App\Support\NumberFormatter::smart($test->dmin, 4) : '-' }}{{ $test->dmax !== null ? ' – ' . \App\Support\NumberFormatter::smart($test->dmax, 4) : '' }}{{ $test->dmin !== null || $test->dmax !== null ? ' kGy' : '' }}</td>
+                                <td>{{ $test->productionLine?->name ?: 'Not set' }}</td>
+                                <td>{{ $test->dosimeters->count() ? $test->dosimeters->count() . ' reading(s)' : 'No data' }}</td>
+                                <td>
+                                    <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold {{ $isComplete ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
+                                        <i class="fa-solid {{ $isComplete ? 'fa-circle-check' : 'fa-clock' }}" aria-hidden="true"></i>
+                                        {{ $isComplete ? 'Completed' : 'Need Parameter' }}
+                                    </span>
+                                </td>
+                                <td class="whitespace-nowrap">{{ $test->created_at?->translatedFormat('d M Y') }}</td>
+                                <td>
+                                    <div class="flex items-center justify-end gap-2">
+                                        @if (!$isComplete)
+                                            <a href="{{ route('admin.testing.parameters', $test) }}"
+                                                class="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white hover:bg-blue-700"><i
+                                                    class="fa-solid fa-sliders" aria-hidden="true"></i> {{ __('Process Parameter') }}</a>
+                                        @else
+                                            <a href="{{ route('admin.testing.report', $test) }}"
+                                                class="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white hover:bg-blue-700"><i
+                                                    class="fa-solid fa-file-lines" aria-hidden="true"></i> {{ __('Open Report') }}</a>
+                                        @endif
+                                        @php($canEditTest = !$isComplete || \App\Services\SuperadminAccess::isSuperadmin())
+                                        @php($canTrashTest = auth('admin')->user()?->role === 'superadmin')
+                                        @if ($canEditTest || $canTrashTest)
+                                            <x-row-menu label="More actions for {{ $test->test_code }}">
+                                                @if ($canEditTest)
+                                                    <a role="menuitem" class="row-menu-item" href="{{ route('admin.testing.edit', $test) }}"><i class="fa-solid fa-pen" aria-hidden="true"></i> {{ __('Edit test data') }}</a>
+                                                @endif
+                                                @if ($canTrashTest)
+                                                    <div class="row-menu-divider"></div>
+                                                    <form method="POST" action="{{ route('admin.testing.destroy', $test) }}">@csrf @method('DELETE')
+                                                        <button type="submit" role="menuitem" class="row-menu-item is-danger"><i class="fa-solid fa-trash" aria-hidden="true"></i> {{ __('Move to Trash') }}</button>
+                                                    </form>
+                                                @endif
+                                            </x-row-menu>
+                                        @endif
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="py-16 text-center">
+                                    <i class="fa-solid fa-flask-vial text-2xl text-slate-300" aria-hidden="true"></i>
+                                    @if (request()->hasAny(['search', 'status', 'from', 'to', 'line']))
+                                        <h3 class="mt-3 text-sm font-bold text-slate-800">{{ __('No tests match these filters') }}</h3>
+                                    @else
+                                        <h3 class="mt-3 text-sm font-bold text-slate-800">{{ __('No product test yet') }}</h3>
+                                        <p class="mx-auto mt-1 max-w-md text-xs leading-5 text-slate-500">{{ __('Create a technical test record for trial, research, dose finding, or Operational Qualification.') }}</p>
+                                        <a href="{{ route('admin.testing.create') }}"
+                                            class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 text-xs font-bold text-white hover:bg-blue-700"><i
+                                                class="fa-solid fa-plus" aria-hidden="true"></i> {{ __('Create First Test') }}</a>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+            @if ($tests->hasPages())
+                <div data-list-footer>{{ $tests->links() }}</div>
+            @endif
+        </div>
     </div>
 @endsection

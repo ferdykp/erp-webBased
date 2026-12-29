@@ -84,6 +84,10 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    // Default language of the admin area until a user picks ID/EN (see SetLocale).
+    'admin_locale' => env('ADMIN_LOCALE', 'id'),
+    'customer_locale' => env('CUSTOMER_LOCALE', 'id'),
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*

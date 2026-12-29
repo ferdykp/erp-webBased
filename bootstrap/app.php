@@ -26,6 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'customer.only' => EnsureCustomerAccount::class,
         ]);
 
+        $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
+
         // Proteksi Redirect jika user mencoba masuk url secure tanpa login
         $middleware->redirectGuestsTo(function ($request) {
             // Jika request mengarah ke area admin, lempar ke login admin

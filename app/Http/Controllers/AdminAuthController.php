@@ -27,7 +27,7 @@ class AdminAuthController extends Controller
 
         if (!Auth::guard('admin')->attempt(collect($credentials)->except('remember')->all(), $request->boolean('remember'))) {
             return back()->withErrors([
-                'email' => 'Unable to sign in with these credentials.',
+                'email' => __('Unable to sign in with these credentials.'),
             ])->onlyInput('email');
         }
 
