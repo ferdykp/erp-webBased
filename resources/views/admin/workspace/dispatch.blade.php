@@ -29,7 +29,7 @@
             </dl>
             <div class="p-4 mt-5 text-sm rounded-lg bg-slate-50 text-slate-600">{{ __('Stored quantities:') }}
                 <strong>{{ $contents->groupBy(fn($row) => $row->unit ?? 'unverified unit')->map(fn($rows, $unit) => number_format($rows->sum('quantity')).' '.$unit)->implode(', ') }}</strong> {{ __('· Locations:') }}
-                <strong>{{ $locations->count() }}</strong>{{ __('. Completed production does not automatically dispatch goods.') }}
+                <strong>{{ $locations->count() }}</strong>. {{ __('Completed production does not automatically dispatch goods.') }}
             </div>
             <div class="grid gap-2 mt-4 sm:grid-cols-2">
                 @forelse($locations as $location)
@@ -151,7 +151,7 @@
                             {{ $dispatch?->status === 'dispatched' ? 'Only this dispatch record will be corrected. Stock will not be released again.' : 'Goods from this order will be removed from warehouse inventory. Other orders will not be affected.' }}
                         </p>
 
-                        @if(count($verificationWarnings))<p class="mt-3 text-sm text-amber-800">{{ count($verificationWarnings) }} {{ __('verification difference(s) will be recorded with this dispatch. No approval is required.') }}</p>@endif
+                        @if(count($verificationWarnings))<p class="mt-3 text-sm text-amber-800">{{ __(':count verification difference(s) will be recorded with this dispatch. No approval is required.', ['count' => count($verificationWarnings)]) }}</p>@endif
                         <div class="flex gap-3 mt-6">
 
                             <button type="button" @click="showConfirm = false"

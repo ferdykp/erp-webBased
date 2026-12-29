@@ -8,16 +8,6 @@
         <x-page-header eyebrow="{{ __('Operations') }}" title="{{ __('New Order') }}" description="{{ __('Fill in the product details; volume, weight and density are calculated automatically.') }}" />
 
         {{-- NOTIFIKASI ERROR VALIDASI LARAVEL --}}
-        {{-- @if ($errors->any())
-            <div class="p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-2xl dark:bg-slate-800 dark:text-red-400">
-                <span class="font-bold">Terjadi Kesalahan:</span>
-                <ul class="mt-1 list-disc list-inside">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif --}}
 
         <div class="bg-white shadow-sm border border-slate-100 rounded-2xl md:rounded-2xl overflow-hidden">
             <div class="p-6 md:p-10">
@@ -94,7 +84,7 @@
 
                     {{-- DOSE & DIMENSION GRID --}}
                     @php
-                        // Memecah kembali string pack '20x10x10' menjadi P, L, T jika ada data old
+                        // Split an old '20x10x10' pack value back into L, W, H.
                         $oldDim = old('dimension_pack') ? explode('x', old('dimension_pack')) : ['', '', ''];
                     @endphp
                     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
@@ -236,7 +226,7 @@
         </div>
     </div>
 
-    {{-- Tambahan independen: foto opsional, tidak memengaruhi spesifikasi atau perhitungan. --}}
+    {{-- Optional photo; does not affect specifications or calculations. --}}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const input = document.getElementById('product_photo_file');
@@ -263,13 +253,13 @@
         document.addEventListener('DOMContentLoaded', function() {
             fetchBookingCode();
 
-            // Pasang event listener ke semua input agar kalkulasi live
+            // Recalculate live on every input.
             ['in_qty', 'in_length', 'in_width', 'in_height', 'in_net_pcs', 'in_gross_pcs'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('input', calculateSummary);
             });
 
-            // PICU UTK KALKULASI ULANG JIKA ADA DATA OLD/KEMBALI DARI ERROR VALIDASI
+            // Recalculate when the form comes back with old input after a validation error.
             calculateSummary();
         });
 
@@ -399,7 +389,7 @@
 
             finalForm.addEventListener('submit', function() {
                 // Input file awalnya berada di mainBookingForm.
-                // Pindahkan ke finalForm agar file ikut terkirim.
+                // Move into finalForm so the file is submitted.
                 if (photoInput.form !== finalForm) {
                     finalForm.appendChild(photoInput);
                 }

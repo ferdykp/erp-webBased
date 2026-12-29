@@ -85,8 +85,6 @@ class UserAdminController extends Controller
         }
         $user->forceFill($changes)->save();
         if ((int) Auth::guard('admin')->id() === $id) Auth::guard('admin')->setUser($user);
-
-        // return back()->with('success', __('Changed'));
         return redirect()->route((int) Auth::guard('admin')->id() === $id ? 'admin.profile' : 'admin.profile.profileList')->with('success', __('Profile updated.'));
     }
 

@@ -111,7 +111,7 @@
             <button type="button" @click="showConfig = !showConfig; $nextTick(() => document.getElementById('warehouse-config')?.scrollIntoView({behavior:'smooth'}))" class="rounded-xl border bg-white px-4 py-2 text-xs font-semibold text-slate-700">{{ __('Layout Settings') }}</button>
         </nav>
         @php
-            $lines = \App\Models\Pallet::whereNotNull('line')->groupBy('line')->pluck('line')->sort();
+            $lines = $allLocations->pluck('line')->filter(fn ($line) => $line !== null)->unique()->sort();
         @endphp
 
         {{-- ═══ LINE CONTROLLER NAV TABS ═══ --}}
@@ -140,17 +140,12 @@
                     {{-- Grid Layout Matrix --}}
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 4xl:grid-cols-7">
                         @php
-                            $slotsInLine = \App\Models\Pallet::where('line', $line)
-                                ->groupBy('slot_section')
-                                ->pluck('slot_section')
-                                ->sort();
+                            $slotsInLine = $allLocations->where('line', $line)->pluck('slot_section')->unique()->sort();
                         @endphp
 
                         @foreach ($slotsInLine as $slot)
                             @php
-                                $palletMaster = \App\Models\Pallet::where('line', $line)
-                                    ->where('slot_section', $slot)
-                                    ->first();
+                                $palletMaster = $allLocations->first(fn ($pallet) => $pallet->line == $line && $pallet->slot_section == $slot);
                                 $contents = $palletMaster ? $palletMaster->contents : collect();
                                 $totalBoxes = $contents->sum('quantity');
                                 $searchData = $contents
@@ -255,11 +250,6 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
-                                @php
-                                    $productSummaries = \App\Models\PalletContent::with('pallet')
-                                        ->get()
-                                        ->groupBy(fn($row) => $row->product_name.' · '.($row->unit ?? 'unverified unit'));
-                                @endphp
                                 @forelse ($productSummaries as $productName => $items)
                                     <tr class="transition-colors hover:bg-slate-50/50">
                                         <td class="py-3 pl-2">
@@ -323,12 +313,9 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
-                                @php
-                                    $allLocations = \App\Models\Pallet::orderBy('line')->orderBy('slot_section')->get();
-                                @endphp
                                 @foreach ($allLocations as $loc)
                                     @php
-                                        $contents = \App\Models\PalletContent::where('pallet_id', $loc->id)->get();
+                                        $contents = $loc->contents;
                                         $totalBoxes = $contents->sum('quantity');
                                     @endphp
                                     <tr x-cloak x-show="summaryFilter === 'all' || summaryFilter === '{{ $loc->line }}'"

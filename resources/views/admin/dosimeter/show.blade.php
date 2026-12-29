@@ -162,7 +162,6 @@
                                         </div>
                                     </div>
 
-
                                     <div class="input-wrapper space-y-3 {{ $hasData ? 'hidden' : '' }}">
                                         <label class="block text-xs font-semibold text-gray-500">{{ __('Measured Batch') }}
                                             <select name="batch_id[{{ $detail->tablet_number }}]"
@@ -309,7 +308,7 @@
 
             <p class="mt-2 text-sm leading-relaxed text-slate-500">
                 {{ __('You are about to move to Trash') }}
-                <span id="deleteTabletLabel" class="font-bold text-slate-900"></span>{{ __('. Remaining tablets will be renumbered automatically.') }}
+                <span id="deleteTabletLabel" class="font-bold text-slate-900"></span>. {{ __('Remaining tablets will be renumbered automatically.') }}
             </p>
 
             <div class="p-3 mt-4 border border-amber-200 bg-amber-50 rounded-xl">

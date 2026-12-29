@@ -1,10 +1,6 @@
 @php
     $adminUser = auth('admin')->user();
     $role = $adminUser?->role;
-    $pendingOrders = \App\Models\Booking::where('booking_type', 'regular')->where('status', 'pending')->count();
-    $pendingTests = \Illuminate\Support\Facades\Schema::hasTable('product_tests')
-        ? \App\Models\ProductTest::where('status', 'parameter_pending')->count()
-        : 0;
 
     $navBase =
         'flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors duration-200 3xl:min-h-12 3xl:px-4 3xl:py-3 3xl:text-sm';

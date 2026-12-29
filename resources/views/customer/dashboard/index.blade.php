@@ -69,8 +69,6 @@
         <div class="flex items-center justify-between p-8 border-b border-slate-50">
             <div>
                 <h3 class="text-xl font-bold text-slate-900">{{ __('Booking Summary') }}</h3>
-                {{-- <p class="mt-1 text-xs font-bold tracking-wide text-slate-500 uppercase" id="modalTicketCode">Ticket:
-                    Loading...</p> --}}
             </div>
             <button type="button" data-modal-dismiss onclick="closeModal()"
                 class="flex items-center justify-center w-10 h-10 text-slate-500 transition-colors rounded-full bg-slate-50 hover:text-red-500" aria-label="{{ __('Close') }}">

@@ -67,7 +67,6 @@
                     </div>
                 </div>
             </div>
-            {{-- Letakkan di bawah header, sebelum tag <form> --}}
 
             {{-- FORM CONTENT --}}
             <form method="POST" action="{{ route('customer.profile.complete.store') }}" class="px-10 pb-12">
@@ -93,7 +92,6 @@
                             <p class="mt-2 text-xs italic font-bold text-red-500">{{ $message }}</p>
                         @enderror
                     </div>
-
 
                     <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                         <div class="col-span-1">

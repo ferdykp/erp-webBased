@@ -16,7 +16,7 @@
                 </div>
                 <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">{{ __('Product Finish') }}</h1>
                 <p class="mt-1 text-sm text-gray-500">
-                    {{ __('Batches with') }} <span class="font-medium text-emerald-600">{{ __('Finish') }}</span> {{ __('status that have passed Quality Control.') }}
+                    {!! __('Batches with :status status that have passed Quality Control.', ['status' => '<span class="font-medium text-emerald-600">'.e(__('Finish')).'</span>']) !!}
                 </p>
             </div>
         </div>
@@ -51,7 +51,7 @@
                     </div>
                     <div>
                         <h2 class="text-sm font-semibold text-gray-800">{{ __('Completed Batch List') }}</h2>
-                        <p class="text-xs text-gray-500">{{ count($doneRows) }} {{ __('batch available') }}</p>
+                        <p class="text-xs text-gray-500">{{ __(':count batch(es) available', ['count' => count($doneRows)]) }}</p>
                     </div>
                 </div>
             </div>
@@ -104,9 +104,7 @@
                                     $product = $row['product'];
                                     $batch = $row['batch'];
                                     $qa = $row['qa'];
-                                    $palletData = \App\Models\PalletContent::with('pallet')
-                                        ->where('booking_id', $booking->id)
-                                        ->get()
+                                    $palletData = $palletContentsByBooking->get($booking->id, collect())
                                         ->map(
                                             fn($item) => [
                                                 'id' => $item->id,
@@ -222,9 +220,7 @@
                             $product = $row['product'];
                             $batch = $row['batch'];
                             $qa = $row['qa'];
-                            $palletData = \App\Models\PalletContent::with('pallet')
-                                ->where('booking_id', $booking->id)
-                                ->get()
+                            $palletData = $palletContentsByBooking->get($booking->id, collect())
                                 ->map(
                                     fn($item) => [
                                         'id' => $item->id,
@@ -325,10 +321,6 @@
             @endif
         </div>
     </div>
-
-
-
-
 
     {{-- ═══ DETAIL & EDIT MODAL ═══ --}}
     <div data-ui-modal role="dialog" aria-modal="true" tabindex="-1" id="finishDetailModal"
@@ -523,7 +515,6 @@
                                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                                             {{ __('Billing Status') }}</p>
 
-                                        {{-- Tampilan text jika sudah Paid --}}
                                         <h4 id="paymentStatusText" class="hidden text-sm font-bold text-gray-800 mt-0.5">-
                                         </h4>
 
@@ -609,7 +600,6 @@
                     class="flex flex-col w-full p-5 overflow-y-auto border-b border-gray-100 md:w-1/2 md:border-b-0 md:border-r bg-gray-50/50">
                     <div class="flex items-center justify-between mb-3 shrink-0">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Choose Pallet') }}</p>
-                        {{-- Tombol Aksi Massal Baru --}}
                         <button type="button" id="btn_relocate_all"
                             class="text-xs font-bold text-blue-600 hover:text-blue-700 uppercase tracking-wider hidden">
                             {{ __('⚡ Empty All') }}
@@ -678,7 +668,7 @@
         </div>
     </div>
 
-    {{-- Form khusus untuk update status billing/payment agar terpisah --}}
+    {{-- Separate form for payment status --}}
     <form id="updatePaymentForm" data-confirm-action="{{ __('Confirm this order has been paid?') }}" method="POST" class="hidden">
         @csrf
         @method('PUT')
@@ -697,10 +687,9 @@
             container.innerHTML = '';
 
             if (pallets && pallets.length > 0) {
-                // Tampilkan tombol "Kosongkan Semua" jika pallet lebih dari 0
+                // Show "Empty All" only when pallets exist.
                 bulkBtn.classList.remove('hidden');
 
-                // Kumpulkan data semua ID dan Total Box untuk proses massal
                 const allIds = pallets.map(p => p.id).join(',');
                 const totalBoxes = pallets.reduce((sum, p) => sum + parseInt(p.qty || 0), 0);
                 const totalLocations = pallets.map(p => p.loc).join(', ');
@@ -767,7 +756,7 @@
                 "w-full h-10 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl transition-colors active:scale-[0.98]";
         }
 
-        // Fungsi Baru: Kosongkan Semua (Barang langsung dikirim)
+        // Empty all pallets (goods ship directly).
         function selectAllPalletsForMove(allIds, locations, totalQty, count) {
             document.getElementById('empty_selection_state').classList.add('hidden');
             document.getElementById('relocationForm').classList.remove('hidden');
@@ -806,7 +795,6 @@
             if (e.target === dm) closeFinishDetailModal();
         });
 
-
         // ═══ DETAIL & EDIT FORM MODAL ENGINE ═══
         function openFinishDetailModal(button) {
             const modal = document.getElementById('finishDetailModal');
@@ -841,7 +829,7 @@
             const rawFinished = d.finishedAt;
             const savedDuration = d.totalDuration;
 
-            // Normalisasi & Masukkan nilai tanggal ke HTML5 Input picker (Ganti spasi ke karakter 'T')
+            // datetime-local needs 'T' between date and time.
             document.getElementById('editOfflineAt').value = rawOffline ? rawOffline.replace(' ', 'T').substring(0, 19) :
                 '';
             document.getElementById('editFinishedAt').value = rawFinished ? rawFinished.replace(' ', 'T').substring(0, 19) :
@@ -856,8 +844,6 @@
             }
 
             // Pasang Listener: Jika penanggalan digeser manual, kalkulator minutes mendeteksi otomatis otomatis
-
-
 
             // ═══ VALIDASI PAYMENT & LINK DOWNLOAD SERTIFIKAT ═══
             const isTest = d.bookingType === 'test';

@@ -313,11 +313,7 @@
                             {{-- COMPLETED RUNS --}}
                             @if ($batch->status === 'done')
                                 @php
-                                    $completedRuns = \Illuminate\Support\Facades\DB::table('irradiation_sessions')
-                                        ->where('booking_batch_id', $batch->id)
-                                        ->whereNull('voided_at')
-                                        ->orderBy('started_at')
-                                        ->get();
+                                    $completedRuns = $sessionsByBatch->get($batch->id, collect());
                                 @endphp
 
                                 <section class="p-4 space-y-3 text-sm border rounded-xl bg-slate-50">
@@ -380,11 +376,7 @@
                             {{-- IRRADIATION RUNS --}}
                             @if ($batch->status === 'processing')
                                 @php
-                                    $sessions = \Illuminate\Support\Facades\DB::table('irradiation_sessions')
-                                        ->where('booking_batch_id', $batch->id)
-                                        ->whereNull('voided_at')
-                                        ->orderBy('started_at')
-                                        ->get();
+                                    $sessions = $sessionsByBatch->get($batch->id, collect());
                                 @endphp
 
                                 <div class="p-4 space-y-3 border border-blue-200 rounded-xl bg-blue-50"
@@ -396,7 +388,7 @@
                                     </h3>
 
                                     <p class="text-xs text-slate-600">
-                                        {{ __('Times use') }} {{ config('app.timezone') }}{{ __('. When a run is finished, enter its actual start and end times. For multiple runs, add one record per run.') }}
+                                        {{ __('Times use :timezone.', ['timezone' => config('app.timezone')]) }} {{ __('When a run is finished, enter its actual start and end times. For multiple runs, add one record per run.') }}
                                     </p>
 
                                     <p class="text-xs font-semibold text-slate-700">

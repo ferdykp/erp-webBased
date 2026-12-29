@@ -406,7 +406,7 @@
                         </div>
                     </div>
 
-                    {{-- STEP 2: PIC (Update ini agar sinkron dengan Controller updateAdmin) --}}
+                    {{-- STEP 2: PIC (must match updateAdmin in the controller) --}}
                     <div x-cloak x-show="step === 2" data-wizard-step="2" x-transition:enter="transition duration-200"
                         class="mt-6 space-y-5 text-left">
                         <div class="space-y-2">
@@ -487,7 +487,7 @@
                 <h3 class="mb-2 text-xl font-bold text-slate-800">{{ __('Delete Customer?') }}</h3>
                 <p class="mb-8 text-sm font-medium leading-relaxed text-slate-500">
                     {{ __('Are you sure you want to delete') }} <span class="font-bold text-slate-800"
-                        x-text="selectedCustomer.company_name"></span>{{ __('? Customers with operational history cannot be deleted.') }}
+                        x-text="selectedCustomer.company_name"></span>? {{ __('Customers with operational history cannot be deleted.') }}
                 </p>
 
                 {{-- ACTIONS --}}
@@ -509,6 +509,6 @@
             </div>
         </div>
 
-    </div> {{-- AKHIR DARI DIV X-DATA UTAMA --}}
+    </div>
 
 @endsection

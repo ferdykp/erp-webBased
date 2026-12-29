@@ -5,10 +5,8 @@
         <nav
             class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 border-b bg-white/80 backdrop-blur-md border-slate-100 md:px-12">
             <div class="flex items-center gap-3">
-                {{-- <div  class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200 animate-[spin_8s_linear_infinite]"> --}}
                 <div class="flex items-center justify-center h-10 text-white w-25 rounded-xl ">
 
-                    {{-- <i class="text-xl fa-solid fa-atom"></i> --}}
                     <img src="{{ asset('img/logo-txt-removebg.png') }}" class="h-10 w-25" alt="">
                 </div>
                 <div class="flex flex-col">
@@ -45,12 +43,6 @@
                         {{ __('Centralized Irradiation Operations Management System') }}
                     </div>
 
-                    {{-- <h1 class="text-5xl font-black leading-[1.1] text-slate-900 md:text-7xl mb-8 tracking-tight">
-                        Precision <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Electron
-                            Beam</span> <br>
-                        Technology.
-                    </h1> --}}
                     <h1 class="text-5xl font-black leading-[1.1] text-slate-900 md:text-7xl mb-8 tracking-tight">
                         {{ __('Integrated') }} <br>
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">
@@ -59,10 +51,6 @@
                         {{-- Platform --}}
                     </h1>
 
-                    {{-- <p class="max-w-lg mb-12 text-lg leading-relaxed text-slate-500">
-                        Platform digital terintegrasi untuk pemesanan layanan iradiasi berkas elektron. Sterilisasi produk
-                        medis, modifikasi material, dan pengawetan pangan dengan standar akurasi dosis tinggi.
-                    </p> --}}
                     <p class="max-w-lg mb-12 text-lg leading-relaxed text-slate-500">
                         {{ __('A centralized digital system designed to manage irradiation scheduling, operational monitoring, and structured reporting within electron beam facilities. Built for industrial reliability, operational transparency, and high-precision control.') }}
                     </p>

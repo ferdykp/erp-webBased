@@ -635,7 +635,7 @@
                         `${this.formatNumber(max, 4)} kGy` :
                         '—';
 
-                    // Data belum lengkap
+                    // Incomplete input
                     if (!Number.isFinite(min) || !Number.isFinite(max)) {
                         this.formattedDur = '—';
                         this.durStatus = @js(__('Enter Min & Max Dose'));

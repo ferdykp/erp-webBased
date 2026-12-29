@@ -6,8 +6,6 @@
                 </th>
                 <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Products & Details') }}
                 </th>
-                {{-- <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-center">Schedule
-                </th> --}}
                 <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-center">{{ __('Status') }}
                 </th>
                 <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-right">{{ __('Actions') }}
@@ -45,18 +43,6 @@
                     </td>
 
                     {{-- SCHEDULE --}}
-                    {{-- <td class="px-8 py-6">
-                        @if ($booking->slot)
-                            <div class="text-center">
-                                <p class="text-sm font-bold text-slate-800">
-                                    {{ \Carbon\Carbon::parse($booking->slot->date)->translatedFormat('d M Y') }}</p>
-                                <p class="text-xs text-slate-500 font-semibold">{{ $booking->slot->start_time }} -
-                                    {{ $booking->slot->end_time }}</p>
-                            </div>
-                        @else
-                            <p class="text-xs italic text-center text-slate-300">Waiting for slot...</p>
-                        @endif
-                    </td> --}}
 
                     {{-- STATUS --}}
                     <td class="px-8 py-6">

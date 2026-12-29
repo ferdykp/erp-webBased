@@ -66,7 +66,7 @@
 
         <div class="relative mt-10 rounded-xl border border-slate-100 bg-slate-50 p-6">
             <p class="mb-2 text-[10px] font-black uppercase text-slate-400">{{ __('Statement of Conformity') }}</p>
-            <p class="text-sm italic leading-relaxed text-slate-600">{{ __('"This is to certify that the products identified above have been processed by E-Beam Irradiation on') }} {{ $batch->qa->inspected_at ? $batch->qa->inspected_at->format('d M Y') : now()->format('d M Y') }} {{ __('at Production Line') }} {{ $batch->productionLine->name ?? '-' }}{{ __('. All parameters monitored were within the validated range."') }}</p>
+            <p class="text-sm italic leading-relaxed text-slate-600">“{{ __('This is to certify that the products identified above have been processed by E-Beam Irradiation on :date at Production Line :line. All parameters monitored were within the validated range.', ['date' => ($batch->qa->inspected_at ?? now())->translatedFormat('d M Y'), 'line' => $batch->productionLine->name ?? '-']) }}”</p>
         </div>
 
         <div class="relative mt-14 flex items-end justify-between gap-8">

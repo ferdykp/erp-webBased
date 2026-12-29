@@ -82,6 +82,27 @@ class Booking extends Model
         return $this->belongsTo(WarehousePic::class, 'pic_warehouse');
     }
 
+    /** Order Management tabs; also used for the dashboard counters. */
+    public const VIEWS = ['all', 'incoming', 'progress', 'completed'];
+
+    public function scopeInView($query, string $view)
+    {
+        $query->where('booking_type', 'regular');
+
+        return match ($view) {
+            'incoming' => $query->whereIn('status', ['pending', 'approved'])->whereNull('arrival_time')->whereDoesntHave('placementDetails'),
+            'progress' => $query->whereIn('status', ['pending', 'approved', 'processing'])
+                ->where(fn ($q) => $q->whereNotNull('arrival_time')->orWhereHas('placementDetails')),
+            'completed' => $query->where('status', 'completed'),
+            default => $query,
+        };
+    }
+
+    public static function viewCounts(): array
+    {
+        return collect(self::VIEWS)->mapWithKeys(fn ($view) => [$view => self::query()->inView($view)->count()])->all();
+    }
+
     /** Customer-facing progress: the steps reached so far and the current label. */
     public function customerProgress(): array
     {

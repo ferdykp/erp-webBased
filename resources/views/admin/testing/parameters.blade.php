@@ -50,7 +50,6 @@
             </div>
         </div>
 
-
         <div
             class="grid grid-cols-1 gap-5 xl:grid-cols-[320px_minmax(0,1fr)] 2xl:grid-cols-[360px_minmax(0,1fr)] 3xl:grid-cols-[380px_minmax(0,1fr)] 3xl:gap-7">
             <aside

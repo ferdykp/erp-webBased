@@ -22,7 +22,6 @@ class BatchQa extends Model
         'inspected_at'
     ];
 
-    // Casting agar data lebih mudah diolah di Controller
     protected $casts = [
         'is_damaged' => 'boolean',
         'actual_dose' => 'float',

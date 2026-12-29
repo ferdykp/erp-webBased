@@ -14,7 +14,6 @@
         {{-- CARD CONTAINER --}}
         <div class="bg-white border border-slate-100 shadow-sm rounded-2xl sm:rounded-2xl overflow-hidden">
 
-
             <div class="p-4 space-y-4 sm:p-6">
                 <x-list-filters placeholder="{{ __('Search name or email') }}" :dates="false" :filter-keys="['role']">
                     <x-list-filter-select name="role" label="{{ __('Role') }}" all="{{ __('All roles') }}"
@@ -109,7 +108,7 @@
         {{-- INFO FOOTER --}}
         <div class="text-center">
             <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">
-                {{ __('Showing') }} {{ count($admins) }} {{ __('staff accounts') }}
+                {{ __('Showing :count staff accounts', ['count' => count($admins)]) }}
             </p>
         </div>
     </div>

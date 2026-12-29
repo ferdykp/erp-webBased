@@ -22,10 +22,6 @@ use App\Models\Porter;
 
 use App\Models\WarehousePic;
 
-// use Illuminate\Support\Str;
-
-// use Barryvdh\DomPDF\Facade\Pdf;
-
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\DB;
@@ -60,7 +56,11 @@ class AdminBookingController extends Controller
 
         $warehousePics = WarehousePic::where('is_active', true)->orderBy('name')->get();
 
-        return view('admin.dashboard.index', compact('bookings', 'porters', 'pallets', 'warehousePics'));
+        $counts = Booking::viewCounts();
+        $myTasks = \App\Services\WorkflowState::tasksFor(auth('admin')->user()?->role, 5);
+        $recentArrivals = Booking::with('customer')->whereNotNull('arrival_time')->latest('arrival_time')->take(10)->get();
+
+        return view('admin.dashboard.index', compact('bookings', 'porters', 'pallets', 'warehousePics', 'counts', 'myTasks', 'recentArrivals'));
     }
 
     public function allOrder(Request $request)
@@ -68,70 +68,15 @@ class AdminBookingController extends Controller
     {
 
         $view = (string) $request->query('view', 'all');
-
-        $allowedViews = ['all', 'incoming', 'progress', 'completed'];
-
-        if (!in_array($view, $allowedViews, true)) {
-
+        if (!in_array($view, Booking::VIEWS, true)) {
             $view = 'all';
         }
-
-        $search = trim((string) $request->query('search', ''));
-
-        $search = mb_substr($search, 0, 100);
-
-        $base = Booking::query()->where('booking_type', 'regular');
-
-        $counts = [
-
-            'all' => (clone $base)->count(),
-
-            'incoming' => (clone $base)->whereIn('status', ['pending', 'approved'])->whereNull('arrival_time')->whereDoesntHave('placementDetails')->count(),
-
-            'progress' => (clone $base)->whereIn('status', ['pending', 'approved', 'processing'])->where(fn($q) => $q->whereNotNull('arrival_time')->orWhereHas('placementDetails'))->count(),
-
-            'completed' => (clone $base)->where('status', 'completed')->count(),
-
-        ];
-
-        $query = $base->with(['customer.contacts', 'products', 'batches', 'pallets', 'placementDetails', 'dispatchRecord', 'palletContents.pallet']);
-
+        $search = ListFilters::term($request);
+        $counts = Booking::viewCounts();
+        $query = Booking::query()->inView($view)
+            ->with(['customer.contacts', 'products', 'batches', 'pallets', 'placementDetails', 'dispatchRecord', 'palletContents.pallet']);
         ListFilters::dates($query, $request);
-
-        if ($view === 'incoming') {
-
-            $query->whereIn('status', ['pending', 'approved'])->whereNull('arrival_time')->whereDoesntHave('placementDetails');
-        } elseif ($view === 'progress') {
-
-            $query->whereIn('status', ['pending', 'approved', 'processing'])->where(fn($q) => $q->whereNotNull('arrival_time')->orWhereHas('placementDetails'));
-        } elseif ($view === 'completed') {
-
-            $query->where('status', 'completed');
-        }
-
-        if ($search !== '') {
-
-            $query->where(function ($q) use ($search) {
-
-                $q->where('booking_code', 'like', "%{$search}%")
-
-                    ->orWhereHas('customer', function ($customer) use ($search) {
-
-                        $customer->where('company_name', 'like', "%{$search}%")
-
-                            ->orWhereHas('contacts', function ($contact) use ($search) {
-
-                                $contact->where('name', 'like', "%{$search}%");
-                            });
-                    })
-
-                    ->orWhereHas('products', function ($product) use ($search) {
-
-                        $product->where('product_name', 'like', "%{$search}%");
-                    });
-            });
-        }
-
+        ListFilters::search($query, $search, ['booking_code', 'customer.company_name', 'customer.contacts.name', 'products.product_name']);
         $bookings = $query->latest()->paginate(10)->withQueryString();
 
         $porters = Porter::where('is_active', true)->orderBy('name')->get();
@@ -313,31 +258,17 @@ class AdminBookingController extends Controller
         return redirect()->route('admin.bookings', ['view' => $view]);
     }
 
-    // public function palletIndex()
-
-    // {
-
-    //     $pallets = Pallet::orderBy('pallet_number', 'asc')->get();
-
-    //     return view('admin.pallets.index', compact('pallets'));
-
-    // }
-
     public function palletIndex()
 
     {
 
-        // Ambil semua lokasi petak
 
-        $allLocations = \App\Models\Pallet::orderBy('line')
+        // Contents are eager loaded once; the view only reads these collections (no per-slot queries).
+        $allLocations = \App\Models\Pallet::with('contents.booking')->orderBy('line')->orderBy('slot_section')->get();
+        $productSummaries = \App\Models\PalletContent::with('pallet')->get()
+            ->groupBy(fn ($row) => $row->product_name.' · '.($row->unit ?? __('unverified unit')));
 
-            ->orderBy('slot_section')
-
-            ->get();
-
-        // Kirim ke view
-
-        return view('admin.pallets.index', compact('allLocations'));
+        return view('admin.pallets.index', compact('allLocations', 'productSummaries'));
     }
 
     public function palletStore(Request $request)
@@ -627,7 +558,7 @@ class AdminBookingController extends Controller
     }
 
     /**
-     * Menampilkan form edit untuk booking tertentu.
+     * Show the edit form for a booking.
      */
 
     public function edit(int $id)
@@ -640,17 +571,15 @@ class AdminBookingController extends Controller
 
         abort_unless(\App\Services\WorkflowState::canEdit($booking), 409, __('This order is locked because its workflow has advanced.'));
 
-        // Ambil data customer untuk dropdown
 
         $customers = Customer::orderBy('company_name', 'asc')->get();
 
-        // Data produk diambil dari relasi (asumsi 1 booking 1 produk sesuai logic store)
+        // One product per booking (see store()).
 
         $bookingProduct = $booking->products->first();
 
-        // Gabungkan data agar mudah diakses di view
 
-        // Kita timpa properti booking dengan data dari booking_products agar view tetap bersih
+        // Copy product fields onto the booking so the view reads one object.
 
         if ($bookingProduct) {
 
@@ -687,110 +616,17 @@ class AdminBookingController extends Controller
             $booking->density_nett = $bookingProduct->density_nett;
         }
 
-        return view('admin.bookings.edit', compact('booking', 'customers'));
+        // Operational fields lock once goods arrive or any downstream record exists.
+        $isLocked = $booking->arrival_time !== null
+            || in_array($booking->status, ['approved', 'processing', 'completed', 'cancelled'], true)
+            || $booking->batches()->exists() || $booking->placementDetails()->exists() || $booking->palletContents()->exists();
+
+        return view('admin.bookings.edit', compact('booking', 'customers', 'isLocked'));
     }
 
     /**
-     * Memperbarui data booking di database.
+     * Update a booking.
      */
-
-    // public function update(Request $request, int $id)
-
-    // {
-
-    //     $booking = Booking::findOrFail($id);
-
-    //     // 1. HAPUS 'status' dari validasi karena memang tidak ada di form
-
-    //     $request->validate([
-
-    //         'customer_id'    => 'required|exists:customers,id',
-
-    //         'product_name'   => 'required|string',
-
-    //         'quantity'       => 'required|numeric',
-
-    //         'dimension_pack' => 'required|string',
-
-    //         'vol_total'      => 'required|numeric',
-
-    //     ]);
-
-    //     try {
-
-    //         DB::beginTransaction();
-
-    //         // 2. Update data UTAMA tanpa menyentuh status
-
-    //         // Jangan masukkan 'status' => $request->status di sini
-
-    //         $booking->update([
-
-    //             'customer_id'    => $request->customer_id,
-
-    //             'total_price'    => $request->total_price ?? $booking->total_price,
-
-    //             'payment_status' => $request->payment_status ?? $booking->payment_status,
-
-    //         ]);
-
-    //         // 3. Update data PRODUK
-
-    //         BookingProduct::updateOrCreate(
-
-    //             ['booking_id' => $booking->id],
-
-    //             [
-
-    //                 'product_name'         => $request->product_name,
-
-    //                 'product_type'         => $request->product_type,
-
-    //                 'quantity'             => $request->quantity,
-
-    //                 'unit'                 => $request->unit,
-
-    //                 'dmin'                 => $request->dmin,
-
-    //                 'dmax'                 => $request->dmax,
-
-    //                 'dimension_pack'       => $request->dimension_pack,
-
-    //                 'vol_per_pcs'          => $request->vol_per_pcs,
-
-    //                 'vol_total'            => $request->vol_total,
-
-    //                 'net_weight_pcs'       => $request->net_weight_pcs,
-
-    //                 'total_net_weight'     => $request->total_net_weight,
-
-    //                 'gross_weight_per_pcs' => $request->gross_weight_per_pcs,
-
-    //                 'total_gross_weight'   => $request->total_gross_weight,
-
-    //                 'expect_temp'          => $request->expect_temp,
-
-    //                 'density_gross'        => $request->density_gross,
-
-    //                 'density_nett'         => $request->density_nett,
-
-    //             ]
-
-    //         );
-
-    //         DB::commit();
-
-    //         return redirect()->route('admin.bookings')->with('success', 'Order #' . $booking->booking_code . ' berhasil diperbarui.');
-
-    //     } catch (\Exception $e) {
-
-    //         DB::rollBack();
-
-    //         return back()->with('error', 'Gagal memperbarui: ' . $e->getMessage());
-
-    //     }
-
-    // }
 
     public function update(Request $request, int $id)
 
@@ -1234,7 +1070,7 @@ class AdminBookingController extends Controller
 
     {
 
-        // Endpoint lama tidak menjaga placement_details untuk gudang multi-booking.
+        // The old endpoint did not keep placement_details in sync for shared slots.
 
         // Gunakan relokasi resmi pada OperationsEnhancementController.
 
@@ -1245,9 +1081,8 @@ class AdminBookingController extends Controller
 
     {
 
-        // 1. Ambil data booking yang memiliki batch berstatus 'done' (Finish)
+        // Bookings with finished ('done') batches.
 
-        // Kita load relasi 'products', 'batches.qa', 'customer', dan 'batches.productionLine'
 
         $bookings = Booking::with([
 
@@ -1275,7 +1110,7 @@ class AdminBookingController extends Controller
 
             ->get();
 
-        // 2. Ambil semua data master lokasi pallet untuk pilihan "Post-Irradiation Area"
+        // Pallet locations for the post-irradiation area picker.
 
         $allLocations = \App\Models\Pallet::orderBy('line')
 
@@ -1283,9 +1118,11 @@ class AdminBookingController extends Controller
 
             ->get();
 
-        // 3. Kirim ke view admin.production.finish
 
-        return view('admin.production.finish', compact('bookings', 'allLocations'));
+        $palletContentsByBooking = \App\Models\PalletContent::with('pallet')
+            ->whereIn('booking_id', $bookings->pluck('id'))->get()->groupBy('booking_id');
+
+        return view('admin.production.finish', compact('bookings', 'allLocations', 'palletContentsByBooking'));
     }
 
     // app/Http/Controllers/Admin/PalletController.php

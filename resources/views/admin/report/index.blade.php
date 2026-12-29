@@ -156,7 +156,7 @@
                 <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                     <div>
                         <p class="text-sm font-bold text-slate-900">{{ __('Available Orders') }}</p>
-                        <p class="mt-1 text-xs text-slate-500">{{ number_format($reports->total()) }} {{ __('regular order(s) available for this report.') }}</p>
+                        <p class="mt-1 text-xs text-slate-500">{{ __(':count regular order(s) available for this report.', ['count' => number_format($reports->total())]) }}</p>
                     </div>
                     <span class="inline-flex w-fit items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-slate-500">
                         <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>

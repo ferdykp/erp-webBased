@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
-// use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -16,7 +15,7 @@ class Customer extends Authenticatable
 
     // app/Models/Customer.php
     protected $fillable = [
-        'user_id',           // Pastikan ini ada
+        'user_id',
         'company_name',
         'industry',
         'email',
@@ -27,10 +26,6 @@ class Customer extends Authenticatable
         'status',
         'profile_completed',
     ];
-
-    // protected $hidden = [
-    //     'password'
-    // ];
 
     public function bookings(): HasMany
     {

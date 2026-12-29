@@ -109,12 +109,6 @@
             <td><b>{{ __('Goods received') }}</b></td>
             <td>{{ $booking->arrival_time?->format('d M Y H:i') ?? 'Not recorded' }}</td>
         </tr>
-        {{-- <tr>
-            <td><b>Warehouse PIC</b></td>
-            <td>{{ $booking->pic_warehouse ?: 'Not recorded' }}</td>
-            <td><b>Porter</b></td>
-            <td>{{ $booking->porter_name ?: 'Not recorded' }}</td>
-        </tr> --}}
     </table>
     <h2>{{ __('2. Products & Requested Irradiation') }}</h2>
     <table class="grid">
@@ -207,7 +201,6 @@
 
     <div class="footer">{{ __('Automatically generated from BeamCustom at') }} {{ now()->format('Y-m-d H:i:s') }}. Missing data is
         shown as not recorded; no values were inferred.</div>
-
 
     @if (request()->routeIs('admin.orders.report.print'))
         <script>

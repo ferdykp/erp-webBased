@@ -1,4 +1,4 @@
-{{-- Foto produk tidak mengubah data atau laporan teknis. --}}
+{{-- The product photo does not change data or technical reports. --}}
 @foreach($booking->products as $photoProduct)
     @if($photoProduct->photo_path)
         <div class="rounded-xl border border-slate-200 bg-white p-4 mb-4">

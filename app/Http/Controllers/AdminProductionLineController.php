@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
  * AdminProductionLineController
  * ==========================================================================
  *
- * Controller untuk mengelola Master Data Mesin Penyinaran (Production Lines).
+ * CRUD for irradiation machines (production lines).
  * Menyediakan operasi CRUD (Create, Read, Update, Delete) sederhana.
  *
  * Route prefix : /admin/production-lines
@@ -22,7 +22,7 @@ class AdminProductionLineController extends Controller
 {
     /**
      * ======================================================================
-     * INDEX – Menampilkan daftar semua mesin penyinaran.
+     * INDEX – list irradiation machines.
      * ======================================================================
      *
      * Method : GET
@@ -41,7 +41,7 @@ class AdminProductionLineController extends Controller
 
     /**
      * ======================================================================
-     * STORE – Menyimpan mesin penyinaran baru ke database.
+     * STORE – create a machine.
      * ======================================================================
      *
      * Method : POST
@@ -49,7 +49,7 @@ class AdminProductionLineController extends Controller
      * Name   : admin.production-lines.store
      *
      * Validasi:
-     * - name: wajib diisi, string, maksimal 255 karakter, harus unik di tabel production_lines
+     * - name: required, string, max 255, unique in production_lines
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
@@ -69,7 +69,7 @@ class AdminProductionLineController extends Controller
 
     /**
      * ======================================================================
-     * UPDATE – Memperbarui nama mesin penyinaran yang sudah ada.
+     * UPDATE – rename a machine.
      * ======================================================================
      *
      * Method : PUT/PATCH
@@ -77,7 +77,7 @@ class AdminProductionLineController extends Controller
      * Name   : admin.production-lines.update
      *
      * Validasi:
-     * - name: wajib diisi, string, maksimal 255 karakter, unik kecuali untuk record ini sendiri
+     * - name: required, string, max 255, unique except this record
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \App\Models\ProductionLine  $productionLine
@@ -106,10 +106,10 @@ class AdminProductionLineController extends Controller
      * Name   : admin.production-lines.destroy
      *
      * Catatan:
-     * - Jika mesin sedang digunakan oleh batch yang aktif (status != 'done'),
+     * - A machine used by an active batch (status != 'done') cannot be deleted;
      *   penghapusan akan ditolak.
-     * - Jika mesin berhasil dihapus, kolom production_line_id di booking_batches
-     *   akan otomatis di-set NULL (karena nullOnDelete di migration).
+     * - after deletion, booking_batches.production_line_id
+     *   is set to NULL (nullOnDelete in the migration).
      *
      * @param  \App\Models\ProductionLine  $productionLine
      * @return \Illuminate\Http\RedirectResponse

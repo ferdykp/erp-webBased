@@ -52,19 +52,16 @@
 
     {{-- ═══ AT A GLANCE ═══ --}}
     @php
-        $regular = \App\Models\Booking::where('booking_type', 'regular');
-        $received = fn ($q) => $q->whereNotNull('arrival_time')->orWhereHas('placementDetails');
         $stats = [
             ['label' => 'Awaiting Goods', 'icon' => 'fa-truck-ramp-box', 'tone' => 'bg-amber-50 text-amber-700', 'view' => 'incoming',
-                'count' => (clone $regular)->whereIn('status', ['pending', 'approved'])->whereNull('arrival_time')->whereDoesntHave('placementDetails')->count()],
+                'count' => $counts['incoming']],
             ['label' => 'In Progress', 'icon' => 'fa-industry', 'tone' => 'bg-blue-50 text-blue-700', 'view' => 'progress',
-                'count' => (clone $regular)->whereIn('status', ['pending', 'approved', 'processing'])->where($received)->count()],
+                'count' => $counts['progress']],
             ['label' => 'Completed', 'icon' => 'fa-circle-check', 'tone' => 'bg-emerald-50 text-emerald-700', 'view' => 'completed',
-                'count' => (clone $regular)->where('status', 'completed')->count()],
+                'count' => $counts['completed']],
             ['label' => 'All Orders', 'icon' => 'fa-clipboard-list', 'tone' => 'bg-slate-100 text-slate-700', 'view' => 'all',
-                'count' => (clone $regular)->count()],
+                'count' => $counts['all']],
         ];
-        $myTasks = \App\Services\WorkflowState::tasksFor(auth('admin')->user()?->role, 5);
     @endphp
 
     <div class="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4 2xl:mb-6">
@@ -251,7 +248,7 @@
                         </svg>
                     </div>
 
-                    @php $isFull = \App\Models\Pallet::where('status', 'empty')->count() === 0; @endphp
+                    @php $isFull = $pallets->where('status', 'empty')->isEmpty(); @endphp
                     <button type="button" onclick="{{ $isFull ? 'alertFull()' : 'handleManualInput()' }}"
                         class="w-full h-10 text-sm font-medium rounded-xl transition-all active:scale-[0.98] {{ $isFull ? 'bg-gray-700 text-gray-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-500 text-white' }}">
                         {{ $isFull ? 'Warehouse Full' : 'Process Check-in' }}
@@ -295,7 +292,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-50">
-                            @forelse (\App\Models\Booking::whereNotNull('arrival_time')->latest('arrival_time')->take(10)->get() as $recent)
+                            @forelse ($recentArrivals as $recent)
                                 <tr class="transition-colors hover:bg-gray-50/60">
                                     <td class="px-6 py-3.5 2xl:px-7 2xl:py-4 3xl:px-8 3xl:py-[18px]">
                                         <span
@@ -324,7 +321,7 @@
 
                 {{-- Mobile Card List --}}
                 <div class="flex-1 divide-y divide-gray-100 sm:hidden">
-                    @forelse (\App\Models\Booking::whereNotNull('arrival_time')->latest('arrival_time')->take(10)->get() as $recent)
+                    @forelse ($recentArrivals as $recent)
                         <div class="flex items-center justify-between px-5 py-4">
                             <div class="flex items-center gap-3">
                                 <span

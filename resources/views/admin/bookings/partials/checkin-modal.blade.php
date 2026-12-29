@@ -244,16 +244,6 @@
                 </div>
 
                 {{-- STEP 3: PLACEMENT --}}
-                {{-- <div class="hidden step-content" id="step3">
-                    <div class="mb-6">
-                        <h4 class="text-xs font-bold tracking-wide uppercase md:text-sm text-slate-800">Assign
-                            Location</h4>
-                        <p class="mt-1 text-xs md:text-xs font-bold text-slate-500">Determine the location of the
-                            shelves for
-                            each batch/pallet.</p>
-                    </div>
-                    <div id="placementContainer" class="space-y-3 md:space-y-4"></div>
-                </div> --}}
 
                 {{-- STEP 3: PLACEMENT --}}
                 <div class="hidden step-content" id="step3">
@@ -275,7 +265,6 @@
                     {{-- Kontainer baris lokasi --}}
                     <div id="placementContainer" class="space-y-3 md:space-y-4"></div>
 
-                    {{-- Tombol Tambah Baris Lokasi Baru --}}
                     <div class="mt-4">
                         <button type="button" onclick="addPlacementRowGroup()"
                             class="px-4 py-2.5 text-xs font-bold text-blue-600 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-all">

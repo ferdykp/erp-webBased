@@ -17,7 +17,7 @@ use Illuminate\Validation\ValidationException;
 class DosimeterController extends Controller
 {
     /**
-     * Menampilkan daftar seluruh booking dengan fitur pencarian.
+     * List bookings with search and filters.
      */
     public function index(Request $request)
     {
@@ -30,7 +30,6 @@ class DosimeterController extends Controller
                     $subQuery->where('bookings.booking_code', 'LIKE', "%{$search}%")
 
                         // 2. Cari berdasarkan data Customer
-                        // PERBAIKAN: Menghapus kolom 'name' yang memicu crash jika tidak ada di database
                         ->orWhereHas('customer', function ($q) use ($search) {
                             $q->where('company_name', 'LIKE', "%{$search}%");
                         })
@@ -57,7 +56,7 @@ class DosimeterController extends Controller
     }
 
     /**
-     * Menampilkan halaman detail input dosimeter berdasarkan ID Booking.
+     * Dosimeter input page for a booking.
      */
     public function show(Request $request, $bookingId)
     {
@@ -297,13 +296,12 @@ class DosimeterController extends Controller
 
             if ($target->absorbance !== null || $target->dose_kgy !== null) throw ValidationException::withMessages(['detail'=>__('Measured dosimeter evidence is locked and cannot be removed.')]);
 
-            // Snapshot sebelum perubahan untuk audit.
+            // Snapshot before the change, for the audit log.
             $before = $record->load('details')->toArray();
 
             $deletedDetail = $target->toArray();
 
-            // Hapus baris yang dipilih.
-            // File evidence sengaja tidak dihapus dari storage.
+            // Evidence files are intentionally kept in storage.
             $target->delete();
 
             $remaining = $details
@@ -314,7 +312,7 @@ class DosimeterController extends Controller
          * Reindex dalam dua tahap.
          *
          * Tahap 1: pindahkan nomor ke rentang sementara
-         * agar tidak berbenturan dengan unique constraint
+         * so it does not collide with the unique constraint
          * (dosimeter_record_id, tablet_number).
          *
          * Tahap 2: set nomor menjadi 1..N.

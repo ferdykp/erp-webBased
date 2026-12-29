@@ -5,7 +5,7 @@
         <header class="page-heading-card"><a href="{{ route('admin.workspace.show', ['booking' => $booking, 'stage' => 'preparation']) }}"
                 class="text-sm text-slate-500">{{ __('← Back to order') }}</a>
             <h1 class="mt-3 text-3xl font-bold">{{ __('Assisted Batch Planning') }}</h1>
-            <p class="mt-2 text-sm text-slate-500">{{ $booking->booking_code }} · {{ $booking->customer?->company_name }}{{ __('. Verify machine and irradiation parameters against an approved process specification.') }}</p>
+            <p class="mt-2 text-sm text-slate-500">{{ $booking->booking_code }} · {{ $booking->customer?->company_name }}. {{ __('Verify machine and irradiation parameters against an approved process specification.') }}</p>
         </header>
         <nav aria-label="{{ __('Product batch allocation') }}" class="flex flex-wrap gap-2">@foreach($booking->products as $product)<a class="rounded-xl border px-4 py-2 text-sm {{ $product->id === $selectedProduct->id ? 'bg-blue-600 text-white' : 'bg-white' }}" href="{{ route('admin.smart.batch-plan', ['booking'=>$booking, 'product'=>$product->id]) }}">{{ $product->product_name }} · {{ $product->quantity }} {{ $product->unit }}</a>@endforeach</nav>
         <form method="POST" action="{{ route('admin.production.process') }}" class="space-y-5"
@@ -44,7 +44,6 @@
                         {{ __('Calculate Batch Plan') }}
                     </button>
                 </div>
-
 
                 <div class="grid gap-3 mt-4 sm:grid-cols-2">
                     <template x-for="(q, i) in quantities" :key="i">

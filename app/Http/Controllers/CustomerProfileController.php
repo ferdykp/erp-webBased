@@ -7,10 +7,6 @@ use App\Support\ListFilters;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Customer;
-// use Illuminate\Support\Facades\Log;
-// use App\Models\CustomerAddress; // Pastikan Model ini ada
-// use App\Models\CustomerContact; // Pastikan Model ini ada
-// use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
@@ -40,7 +36,7 @@ class CustomerProfileController extends Controller
         };
         $customers = $query->paginate(10)->withQueryString();
 
-        // Jika ini request AJAX untuk pencarian
+        // AJAX search refresh returns only the table.
         if ($request->ajax()) {
             return view('admin.customerList.table', compact('customers'))->render();
         }
@@ -80,7 +76,7 @@ class CustomerProfileController extends Controller
                 'role'     => 'customer',
             ]);
 
-            // 2. Buat Customer (Pastikan user_id dan name sudah fillable di Model)
+            // 2. Create the customer.
             $customer = Customer::create([
                 'user_id'           => $user->id,
                 'name'              => $request->name,
@@ -112,7 +108,6 @@ class CustomerProfileController extends Controller
             return redirect()->route('admin.customerList.index')->with('success', __('Customer account created. Use Forgot Password on the customer login page to set the account password.'));
         } catch (\Exception $e) {
             DB::rollBack();
-            // Gunakan \Log untuk melihat detail error di storage/logs/laravel.log jika masih gagal
             \Log::error($e->getMessage());
             return back()->withErrors(['error' => __('Unable to create the customer. Please try again.')])->withInput();
         }
@@ -245,7 +240,7 @@ class CustomerProfileController extends Controller
                 ]
             );
 
-            // ✅ 4. UPDATE CONTACT (INI YANG PALING PENTING)
+            // 4. Update the primary contact.
             $customer->contacts()->updateOrCreate(
                 ['is_primary' => true],
                 [
@@ -373,13 +368,12 @@ class CustomerProfileController extends Controller
                 throw \Illuminate\Validation\ValidationException::withMessages(['customer' => __('This customer has order history and cannot be deleted.')]);
             }
 
-            // Hapus User terkait jika ada (opsional, tergantung logic Anda)
+            // Remove the linked login account, if any.
             if ($customer->user_id) {
                 $customer->user?->delete();
             }
 
-            // Alamat dan Contact biasanya terhapus otomatis jika menggunakan onCascadeDelete di migration
-            // Jika tidak, hapus manual:
+            // Addresses and contacts are removed explicitly:
 
             $customer->delete();
 

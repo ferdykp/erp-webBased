@@ -1,19 +1,11 @@
 @extends('admin.layout.app')
 
-@section('title', 'Edit Booking - ' . $booking->booking_code)
+@section('title', __('Edit Booking') . ' - ' . $booking->booking_code)
 
 @section('content')
     @php
         $product = $booking->products->first();
 
-        $isLocked =
-            $booking->arrival_time !== null ||
-            in_array($booking->status, ['approved', 'processing', 'completed', 'cancelled'], true) ||
-            $booking->batches()->exists() ||
-            \App\Models\PlacementDetail::where('booking_id', $booking->id)->exists() ||
-            \App\Models\PalletContent::where('booking_id', $booking->id)->exists();
-
-        $isLocked = $isLocked;
 
         $dimensions = preg_split('/\s*[xX×]\s*/', (string) ($product?->dimension_pack ?? ''));
 

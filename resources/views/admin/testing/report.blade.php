@@ -112,7 +112,6 @@
 
         </div>
 
-
         {{-- =========================================================
             STEPPER
         ========================================================== --}}
@@ -195,7 +194,6 @@
 
         </div>
 
-
         {{-- =========================================================
             PRINT HEADER
         ========================================================== --}}
@@ -227,7 +225,6 @@
             </div>
 
         </div>
-
 
         {{-- =========================================================
             INFORMATION & SETUP
@@ -299,7 +296,6 @@
 
             </div>
 
-
             {{-- Irradiation Setup --}}
 
             <div
@@ -363,263 +359,9 @@
 
         </section>
 
-
         {{-- =========================================================
             DOSE UNIFORMITY RATIO
         ========================================================== --}}
-
-        {{-- <section
-            class="p-5 bg-white border shadow-sm rounded-2xl border-slate-200/80 shadow-slate-200/30 print:break-inside-avoid print:border-slate-300 print:p-4 print:shadow-none sm:p-6">
-
-            <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-
-                <div>
-
-                    <p class="text-xs font-extrabold uppercase tracking-wide text-blue-600">
-                        Dose Analysis
-                    </p>
-
-                    <h2 class="mt-1 text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                        Dose Uniformity Ratio (DUR)
-                    </h2>
-
-                    <p class="max-w-2xl mt-1.5 text-xs leading-5 text-slate-500">
-
-                        Perhitungan rasio keseragaman dosis berdasarkan
-                        <strong class="font-semibold text-slate-700">
-                            Minimum Measured Dose
-                        </strong>
-                        dan
-                        <strong class="font-semibold text-slate-700">
-                            Maximum Measured Dose
-                        </strong>.
-
-                    </p>
-
-                </div>
-
-
-
-                <div
-                    class="flex flex-col items-center justify-center min-w-0 px-6 py-4 text-center border rounded-xl border-blue-100 bg-blue-50 sm:min-w-[190px]">
-
-                    <span class="text-xs font-extrabold uppercase tracking-wide text-blue-500">
-                        Dose Uniformity Ratio
-                    </span>
-
-                    @if ($doseDur !== null)
-                        <strong class="mt-1 text-2xl font-bold tracking-tight text-blue-700">
-                            {{ $format($doseDur, 4) }}
-                        </strong>
-
-                        <span class="mt-1 text-xs font-medium text-blue-500">
-                            DUR
-                        </span>
-                    @else
-                        <strong class="mt-1 text-2xl font-bold tracking-tight text-slate-500">
-                            —
-                        </strong>
-
-                        <span class="mt-1 text-xs font-medium text-slate-500">
-                            Incomplete data
-                        </span>
-                    @endif
-
-                </div>
-
-            </div>
-
-
-
-            <div class="grid grid-cols-1 gap-3 mt-5 sm:grid-cols-3">
-
-
-                <div class="p-4 border rounded-xl border-slate-200 bg-slate-50">
-
-                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Minimum Measured Dose
-                    </span>
-
-                    <strong class="block mt-1 text-lg font-extrabold text-slate-900">
-
-                        {{ $doseStats['min'] !== null ? $format($doseStats['min'], 4) . ' kGy' : '—' }}
-
-                    </strong>
-
-                </div>
-
-
-
-                <div class="p-4 border rounded-xl border-slate-200 bg-slate-50">
-
-                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Maximum Measured Dose
-                    </span>
-
-                    <strong class="block mt-1 text-lg font-extrabold text-slate-900">
-
-                        {{ $doseStats['max'] !== null ? $format($doseStats['max'], 4) . ' kGy' : '—' }}
-
-                    </strong>
-
-                </div>
-
-
-
-                <div class="p-4 border rounded-xl border-slate-200 bg-slate-50">
-
-                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Formula
-                    </span>
-
-                    @if ($doseDur !== null)
-                        <strong class="block mt-1 text-sm font-bold text-slate-800">
-
-                            {{ $format($doseStats['max'], 4) }}
-
-                            ÷
-
-                            {{ $format($doseStats['min'], 4) }}
-
-                        </strong>
-                    @else
-                        <strong class="block mt-1 text-sm font-bold text-slate-500">
-                            —
-                        </strong>
-                    @endif
-
-                </div>
-
-            </div>
-
-
-
-            @if ($doseDur !== null)
-                <div class="p-4 mt-4 border border-blue-100 rounded-xl bg-blue-50/50">
-
-                    <div class="flex items-start gap-3">
-
-                        <div class="flex items-center justify-center w-8 h-8 text-blue-600 bg-blue-100 rounded-lg shrink-0">
-
-                            <i class="fa-solid fa-calculator"></i>
-
-                        </div>
-
-                        <div class="min-w-0">
-
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-blue-600">
-                                DUR Calculation
-                            </p>
-
-                            <p class="mt-1 text-xs leading-5 text-slate-600">
-
-                                DUR =
-
-                                <strong class="text-slate-800">
-                                    Maximum Measured Dose
-                                </strong>
-
-                                ÷
-
-                                <strong class="text-slate-800">
-                                    Minimum Measured Dose
-                                </strong>
-
-                                =
-
-                                {{ $format($doseStats['max'], 4) }}
-
-                                ÷
-
-                                {{ $format($doseStats['min'], 4) }}
-
-                                =
-
-                                <strong class="text-blue-700">
-                                    {{ $format($doseDur, 4) }}
-                                </strong>
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            @else
-                <div class="p-4 mt-4 border rounded-xl border-slate-200 bg-slate-50">
-
-                    <div class="flex items-start gap-3">
-
-                        <div
-                            class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 text-slate-500 shrink-0">
-
-                            <i class="fa-solid fa-circle-info"></i>
-
-                        </div>
-
-                        <div>
-
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                                DUR Calculation
-                            </p>
-
-                            <p class="mt-1 text-xs leading-5 text-slate-500">
-
-                                DUR cannot be calculated yet. Make sure a
-                                <strong>Minimum Measured Dose</strong>
-                                exists and is greater than 0.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            @endif
-
-
-
-            <div class="p-4 mt-4 border border-slate-200 rounded-xl bg-slate-50">
-
-                <div class="flex items-start gap-3">
-
-                    <div
-                        class="flex items-center justify-center w-8 h-8 text-blue-500 bg-white border rounded-lg border-slate-200 shrink-0">
-
-                        <i class="fa-solid fa-circle-info"></i>
-
-                    </div>
-
-                    <div>
-
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                            Calculation Source
-                        </p>
-
-                        <p class="mt-1 text-xs leading-5 text-slate-500">
-
-                            DUR is calculated directly from the actual measurements.
-                            <strong class="text-slate-700">
-                                Reference Minimum Dose
-                            </strong>
-                            and
-                            <strong class="text-slate-700">
-                                Reference Maximum Dose
-                            </strong>
-                            are not used in the DUR calculation.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section> --}}
-
 
         {{-- =========================================================
             SAMPLE IMAGE
@@ -656,7 +398,6 @@
             </section>
         @endif
 
-
         {{-- =========================================================
             DOSE STATISTICS
         ========================================================== --}}
@@ -692,7 +433,6 @@
 
                 </div>
 
-
                 {{-- Average --}}
 
                 <div
@@ -712,16 +452,13 @@
 
                         <strong class="block mt-1 text-xl font-extrabold tracking-tight text-slate-900">
 
-                            {{-- {{ $doseStats['avg'] !== null ? $format($doseDur['avg'], 4) . ' DUR' : '-' }} --}}
                             {{ $format($doseDur, 4) }}
-
 
                         </strong>
 
                     </div>
 
                 </div>
-
 
                 {{-- Maximum --}}
 
@@ -752,7 +489,6 @@
 
             </section>
         @endif
-
 
         {{-- =========================================================
             DOSIMETER RESULT
@@ -803,14 +539,6 @@
 
             </div>
 
-
-            {{-- @php($measurementsLocked = $test->dosimeters->isNotEmpty() && !$test->dosimeters->contains(fn($d) => blank($d->dosimeter_number) || $d->absorbance === null || $d->dose_kgy === null))
-            @if ($measurementsLocked)
-                <p
-                    class="p-4 mb-4 text-sm border rounded-xl border-emerald-200 bg-emerald-50 text-emerald-900 print:hidden">
-                    Measurements are complete. This stage is read-only.</p>
-            @endif --}}
-            {{-- <fieldset @disabled($measurementsLocked) class="min-w-0"> --}}
             <fieldset class="min-w-0">
                 <form method="POST" action="{{ route('admin.testing.dosimeters.update', $test) }}">
 
@@ -881,7 +609,6 @@
 
                                         </td>
 
-
                                         {{-- Dosimeter ID --}}
 
                                         <td class="px-4 py-3 text-xs border-b border-slate-100 text-slate-600">
@@ -898,7 +625,6 @@
 
                                         </td>
 
-
                                         {{-- Position --}}
 
                                         <td class="px-4 py-3 text-xs border-b border-slate-100 text-slate-600">
@@ -913,7 +639,6 @@
                                             </span>
 
                                         </td>
-
 
                                         {{-- Absorbance --}}
 
@@ -931,14 +656,12 @@
 
                                         </td>
 
-
                                         {{-- Calculated Dose --}}
 
                                         <td class="px-4 py-3 text-xs font-bold border-b border-slate-100 text-slate-800"
                                             x-text="dose(row.absorbance)">
 
                                         </td>
-
 
                                         {{-- Remove --}}
 
@@ -958,7 +681,6 @@
 
                                 </template>
 
-
                                 <tr x-show="rows.length === 0">
 
                                     <td colspan="6" class="px-4 py-10 text-sm text-center border-b-0 text-slate-500">
@@ -974,7 +696,6 @@
                         </table>
 
                     </div>
-
 
                     <div class="flex justify-end mt-4 print:hidden">
 
@@ -994,7 +715,6 @@
 
         </section>
 
-
         {{-- =========================================================
             PRINT FOOTER
         ========================================================== --}}
@@ -1010,7 +730,6 @@
     </div>
 
 @endsection
-
 
 @push('scripts')
     <script>
@@ -1076,7 +795,6 @@
             }
 
         }
-
 
         function printReport() {
 

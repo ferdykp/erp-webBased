@@ -31,7 +31,6 @@
         @endforeach
     </div>
 
-
     @php
         $tabs = [
             'all' => 'All Orders',
@@ -114,7 +113,6 @@
         });
 
     @endphp
-
 
     <div class="mx-auto max-w-[1680px] space-y-5 pb-10" x-data="{
         selectedId: null,
@@ -278,7 +276,6 @@
                         <div class="px-5 py-4 border-t border-slate-100">{{ $bookings->links() }}</div>
                     @endif
                 </div>
-
 
                 <div x-cloak x-show="selected" x-transition.opacity @click="selectedId = null"
                     class="fixed inset-0 z-[70] bg-slate-950/40 backdrop-blur-[1px]"></div>

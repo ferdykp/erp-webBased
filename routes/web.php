@@ -187,7 +187,7 @@ Route::prefix('admin')
         |------------------------------------------------------------------
         */
         Route::middleware(['role:superadmin|production'])->group(function () {
-            // Data Dosimeter (Sekarang aman dari Cargo Admin)
+            // Dosimeter data (not available to cargo admins)
             Route::get('/dosimeter', [DosimeterController::class, 'index'])->name('admin.dosimeter.index');
             Route::get('/dosimeter/show/{booking_id}', [DosimeterController::class, 'show'])->name('admin.dosimeter.show');
             Route::post('/dosimeter/store-quantity', [DosimeterController::class, 'storeQuantity'])->name('admin.dosimeter.store-quantity');
@@ -233,15 +233,9 @@ Route::prefix('admin')
         Route::middleware(['role:superadmin|manager|cargo_admin|production'])->group(function () {
             // Customer Management CRUD
             Route::get('/customerList', [CustomerProfileController::class, 'index'])->name('admin.customerList.index');
-            // Route::post('/customerList/create', [CustomerProfileController::class, 'store'])->name('admin.customerList.create');
-            // Route::post('/customerList/store', [CustomerProfileController::class, 'store'])->name('admin.customerList.store');
-            // Route::put('/customerList/{id}', [CustomerProfileController::class, 'updateAdmin'])->name('admin.customerList.update');
-            // Route::delete('/customerList/{id}', [CustomerProfileController::class, 'destroy'])->name('admin.customerList.destroy');
 
             // Booking & Check-in
             Route::get('/bookings', [AdminBookingController::class, 'allOrder'])->name('admin.bookings');
-            // Route::get('/bookings/create', [AdminBookingController::class, 'create'])->name('admin.bookings.create');
-            // Route::get('/bookings/generate-code', [AdminBookingController::class, 'generateCode']);
             Route::get('/bookings/status/{status}', [AdminBookingController::class, 'statusPage'])->name('admin.bookings.status');
 
             // Product Testing is a dedicated technical workflow. It does not use customer booking/check-in.
@@ -259,13 +253,6 @@ Route::prefix('admin')
             // Warehouse check-in is an operational action and is available to cargo/production staff.
             Route::post('/bookings/checkin', [AdminBookingController::class, 'checkIn'])->middleware('role:superadmin|cargo_admin')->name('admin.bookings.checkin');
             Route::post('/bookings/{id}/placement', [AdminBookingController::class, 'storePlacement'])->middleware('role:superadmin|cargo_admin')->name('admin.bookings.storePlacement');
-            // Route::post('/bookings/store', [AdminBookingController::class, 'store'])->name('admin.bookings.store');
-            // Route::post('/bookings/checkin', [AdminBookingController::class, 'checkIn'])->middleware('role:superadmin|cargo_admin')->name('admin.bookings.checkin');
-            // Route::put('/bookings/{id}/status', [AdminBookingController::class, 'updateStatus'])->name('admin.bookings.update-status');
-            // Route::get('/bookings/{id}/invoice', [AdminBookingController::class, 'previewInvoice'])->name('admin.bookings.invoice');
-            // Route::put('/bookings/{id}/payment-status', [AdminProductionController::class, 'updatePaymentStatus'])->name('admin.bookings.paymentStatus');
-            // Route::get('/bookings/{id}/edit', [AdminBookingController::class, 'edit'])->name('admin.bookings.edit');
-            // Route::put('/bookings/{id}', [AdminBookingController::class, 'update'])->name('admin.bookings.update');
 
             // Relokasi Produksi
             Route::post('/production/relocate', [AdminBookingController::class, 'relocatePallet'])->middleware('role:superadmin|cargo_admin')->name('admin.production.relocate-pallet');
@@ -280,10 +267,6 @@ Route::prefix('admin')
             Route::resource('porters', PorterController::class)->except('show')->middleware('role:superadmin|manager|cargo_admin')->names('admin.porter');
             Route::resource('warehouse-pics', WarehousePicController::class)->except('show')->middleware('role:superadmin|manager|cargo_admin')->names('admin.warehouse-pics');
 
-            // Laporan Logistik & Umum
-            // Route::get('/report', [ReportController::class, 'index'])->name('admin.report.index');
-            // Route::get('/report/jts/{type}', [ReportController::class, 'jtsView'])->name('admin.report.jts');
-            // Route::get('/report/export/{id}/{type}', [ReportController::class, 'exportExcel'])->whereNumber('id')->name('admin.report.export-excel');
         });
 
         /*
@@ -318,8 +301,6 @@ Route::prefix('admin')
 
             // Manajemen Akun Staf Admin Internal
             Route::get('/profile/list', [UserAdminController::class, 'profileList'])->name('admin.profile.profileList');
-            // Route::get('/profile/create', [UserAdminController::class, 'create'])->name('admin.profile.create');
-            // Route::post('/profile/store', [UserAdminController::class, 'store'])->name('admin.profile.store');
 
             // Master Data Mesin Penyinaran
             Route::resource('production-lines', AdminProductionLineController::class)
@@ -351,7 +332,7 @@ Route::prefix('admin')
 
 
 
-            // Hanya Superadmin yang boleh menghapus data krusial atau akun orang lain
+            // Only superadmins may delete critical records or other accounts
             Route::delete('/profile/{id}/destroy', [UserAdminController::class, 'destroy'])->whereNumber('id')->name('admin.profile.destroy');
             Route::get('/profile/create', [UserAdminController::class, 'create'])->name('admin.profile.create');
             Route::post('/profile/store', [UserAdminController::class, 'store'])->name('admin.profile.store');

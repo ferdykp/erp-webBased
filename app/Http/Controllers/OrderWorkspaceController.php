@@ -74,7 +74,11 @@ class OrderWorkspaceController extends Controller
             ->get();
         $machines = \App\Models\ProductionLine::orderBy('name')->get();
         $counts = BookingBatch::query()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total','status');
-        return view('admin.workspace.production-board', compact('batches', 'machines', 'counts', 'receivedOrders'));
+        $sessionsByBatch = \Illuminate\Support\Facades\DB::table('irradiation_sessions')
+            ->whereIn('booking_batch_id', $batches->pluck('id'))->whereNull('voided_at')
+            ->orderBy('started_at')->get()->groupBy('booking_batch_id');
+
+        return view('admin.workspace.production-board', compact('batches', 'machines', 'counts', 'receivedOrders', 'sessionsByBatch'));
     }
 
     public function tasks(): View

@@ -14,9 +14,7 @@
                         <div class="w-32 h-32 bg-white p-2 rounded-2xl shadow-xl">
                             <div
                                 class="w-full h-full bg-blue-100 rounded-2xl flex items-center justify-center text-3xl font-bold text-blue-600">
-                                {{-- Perbaikan: Delete ('customer') dan gunakan null-safe operator --}}
                                 {{ substr(auth('customer')->user()->username ?? 'U', 0, 1) }}
-                                {{-- {{ auth('customer')->user()->username ?? '-' }} --}}
                             </div>
                         </div>
                         <div class="absolute w-6 h-6 bg-green-500 border-4 border-white rounded-full bottom-2 right-2"></div>

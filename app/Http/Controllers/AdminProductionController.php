@@ -7,9 +7,8 @@ use App\Services\SuperadminAccess;
 
 use App\Models\Booking;
 use App\Models\BookingBatch;
-// use App\Models\BookingProduct;
 use App\Models\ProductionLine;
-use App\Models\BatchQa; // Pastikan Model QA di-import
+use App\Models\BatchQa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -763,7 +762,6 @@ class AdminProductionController extends Controller
 
 
 
-    // 🟢 TAMBAHKAN METHOD INI DI DALAM CONTROLLER
     public function updateDuration(Request $request)
     {
         $validated = $request->validate([

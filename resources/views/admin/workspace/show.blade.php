@@ -49,7 +49,5 @@
 @endif
 </section>
 
-
-
 </div>
 @endsection

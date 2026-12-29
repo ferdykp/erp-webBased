@@ -18,7 +18,7 @@ class NoCache
         $response = $next($request);
 
         // Cek apakah response memiliki method header sebelum memanggilnya
-        // BinaryFileResponse (Excel) akan dilewati oleh pengecekan ini
+        // File downloads (Excel) skip this check.
         if (method_exists($response, 'header')) {
             return $response->header('Cache-Control', 'nocache, no-store, max-age=0, must-revalidate')
                 ->header('Pragma', 'no-cache')

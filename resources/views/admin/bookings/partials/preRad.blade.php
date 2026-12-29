@@ -4,7 +4,7 @@
     <div
         class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in duration-300 my-auto shadow-blue-900/20">
 
-        {{-- Header: Created Sticky agar tetap terlihat saat scroll --}}
+        {{-- Sticky header stays visible while scrolling. --}}
         <div class="sticky top-0 z-10 p-6 text-center border-b border-slate-100 bg-white/80 backdrop-blur-md">
             <button data-modal-dismiss type="button" onclick="closeQCModal()"
                 class="absolute transition-colors right-8 top-6 text-slate-500 hover:text-slate-600" aria-label="{{ __('Close') }}">

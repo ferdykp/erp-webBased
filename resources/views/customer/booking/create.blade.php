@@ -24,7 +24,7 @@
 
             {{-- BODY --}}
             <div class="p-8">
-                {{-- Penampung ID Customer agar script tidak error --}}
+                {{-- Customer ID read by the booking script --}}
                 <input type="hidden" id="in_customer_id" value="{{ auth('customer')->user()->id }}">
 
                 {{-- Hidden input untuk booking code (digunakan script detail) --}}

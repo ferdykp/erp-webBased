@@ -26,7 +26,7 @@ class CheckAdminRole
     {
         $admin = auth('admin')->user();
 
-        // Jika belum login sebagai admin, redirect ke halaman login
+        // Not signed in as admin: go to the admin login.
         if (!$admin) {
             return redirect()->route('admin.login');
         }

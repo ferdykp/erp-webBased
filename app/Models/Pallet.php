@@ -16,18 +16,17 @@ class Pallet extends Model
         'line',
         'slot_section',
         // 'box_capacity',
-        'filled_boxes' // Pastikan ini ada    
+        'filled_boxes'
     ];
 
     public function booking(): BelongsTo
     {
-        // Pastikan foreign key-nya adalah 'current_booking_id'
         return $this->belongsTo(Booking::class, 'current_booking_id');
     }
     // Di dalam class Pallet
     public function placementDetails()
     {
-        // Mengambil semua detail penempatan yang berada di petak ini
+        // All placements recorded in this slot.
         return PlacementDetail::where('line', $this->line)
             ->where('slot_section', $this->slot_section);
     }

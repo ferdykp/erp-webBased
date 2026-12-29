@@ -8,36 +8,20 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
-// use App\Model\User;
 
 class UserCustomController extends Controller
 {
     /**
-     * Menampilkan halaman profil customer.
+     * Customer profile page.
      */
     public function index()
     {
-        // Mengambil data user yang sedang login melalui guard customer
         $user = Auth::guard('customer')->user();
 
         return view('customer.profile.myprofile', compact('user'));
     }
 
-    // public function store(Request $request)
-    // {
-    //     $request->validate([
-    //         'username' => 'required|string|max:255',
-    //         'email' => 'required|email|unique:customers,email',
-    //         'password' => 'nullable|min:6',
-
     //     ]);
-
-    //     User::create([
-    //         'username' => $request->username,
-    //         'email' => $request->email,
-    //         'password'          => Hash::make($request->password ?? 'password123'),
-    //     ]);
-    // }
 
     /**
      * Update data profil (Nama, Email, Telepon).
@@ -57,8 +41,6 @@ class UserCustomController extends Controller
             'email' => $request->email,
             'phone' => $request->phone,
         ]);
-
-        // return back()->with('success', __('Profil berhasil diperbarui!'));
         return redirect()->route('customer.profile')->with('success', __('Profile Change'));
     }
 
@@ -89,10 +71,8 @@ class UserCustomController extends Controller
 
     public function history(Request $request)
     {
-        // Ambil user yang sedang login menggunakan auth standar
         $user = auth('customer')->user();
 
-        // Pastikan user tidak null sebelum mengambil ID
         if (!$user) {
             return redirect()->route('customer.login');
         }

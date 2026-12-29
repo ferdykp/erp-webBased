@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withCommands()
     ->withMiddleware(function (Middleware $middleware): void {
 
-        // Mendaftarkan alias middleware agar bisa dipanggil di web.php
+        // Route middleware aliases used in routes/web.php
         $middleware->alias([
             'superadmin.audit' => \App\Http\Middleware\AuditSuperadminActions::class,
             'nocache' => NoCache::class,
@@ -30,12 +30,12 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Proteksi Redirect jika user mencoba masuk url secure tanpa login
         $middleware->redirectGuestsTo(function ($request) {
-            // Jika request mengarah ke area admin, lempar ke login admin
+            // Admin area → admin login
             if ($request->is('admin') || $request->is('admin/*')) {
                 return route('admin.login');
             }
 
-            // Jika mengarah ke area customer/umum, lempar ke login biasa
+            // Everything else → customer login
             return route('customer.login');
         });
     })
@@ -45,14 +45,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (HttpException $e, $request) {
             if ($e->getStatusCode() === 419) {
 
-                // Jika yang expired adalah halaman admin, kembalikan ke login admin
+                // Expired admin page → admin login
                 if ($request->is('admin') || $request->is('admin/*')) {
                     return redirect()
                         ->route('admin.login')
                         ->with('error', 'Your session has expired due to inactivity. Please log in again.');
                 }
 
-                // Jika selain admin (customer/umum), kembalikan ke login customer
+                // Otherwise → customer login
                 return redirect()
                     ->route('customer.login')
                     ->with('error', 'Your session has expired due to inactivity. Please log in again.');

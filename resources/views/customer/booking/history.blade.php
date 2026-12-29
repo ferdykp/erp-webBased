@@ -16,8 +16,6 @@
                             <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide">{{ __('Info Booking') }}</th>
                             <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide"> {{ __('PIC Name') }}
                             </th>
-                            {{-- <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide">Jadwal
-                                Sterilisasi</th> --}}
                             <th
                                 class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-wide text-center">
                                 {{ __('Item') }}</th>
@@ -72,25 +70,11 @@
                                         </div>
                                     </div>
                                 </td>
-                                {{-- <td class="px-8 py-6">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="text-sm font-bold text-slate-700">{{ \Carbon\Carbon::parse($item->slot->date)->translatedFormat('d M Y') }}</span>
-                                        <span
-                                            class="text-xs font-bold text-blue-500 uppercase italic">{{ $item->slot->start_time }}
-                                            - {{ $item->slot->end_time }}</span>
-                                    </div>
-                                </td> --}}
                                 <td class="px-8 py-6 text-center">
                                     <x-customer-status :booking="$item" progress />
                                 </td>
                                 <td class="px-8 py-6 text-right">
                                     <div class="flex justify-end gap-2">
-                                        {{-- <a href="{{ route('customer.booking.show', $item->id) }}"
-                                            class="p-2.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
-                                            title="Detail" aria-label="Detail">
-                                            <i class="text-lg fa-solid fa-circle-info"></i>
-                                        </a> --}}
                                         <a href="{{ route('customer.booking.print', $item->id) }}"
                                             class="p-2.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all"
                                             title="Print Ticket" aria-label="Print Ticket">
@@ -108,9 +92,6 @@
                                             <i class="text-3xl text-slate-200 fa-solid fa-clock-rotate-left"></i>
                                         </div>
                                         <p class="text-xs font-bold tracking-wide text-slate-500 uppercase">{{ __('No bookings yet') }}</p>
-                                        {{-- <a href="{{ route('customer.booking.date') }}"
-                                            class="mt-4 text-sm font-bold text-blue-600 hover:underline">Mulai Booking
-                                            Sekarang &rarr;</a> --}}
                                     </div>
                                 </td>
                             </tr>
