@@ -6,7 +6,7 @@
             <i class="fa-solid fa-bars"></i>
         </button>
         <div class="flex min-w-0 flex-col justify-center gap-1 leading-none">
-            <p class="m-0 text-[10px] font-bold uppercase leading-3 tracking-[0.16em] text-slate-500">E-Beam Operations</p>
+            <p class="m-0 text-xs font-bold uppercase leading-3 tracking-[0.16em] text-slate-500">E-Beam Operations</p>
             <h1 class="m-0 truncate text-base font-bold leading-6 tracking-tight text-slate-900 sm:text-lg">@yield('title', 'Dashboard')</h1>
         </div>
     </div>
@@ -25,15 +25,15 @@
                 </div>
                 <div class="hidden max-w-36 text-left sm:block">
                     <p class="truncate text-xs font-semibold text-slate-800">{{ auth('admin')->user()->name }}</p>
-                    <p class="mt-0.5 truncate text-[10px] capitalize text-slate-500">{{ str_replace('_', ' ', auth('admin')->user()->role ?? 'administrator') }}</p>
+                    <p class="mt-0.5 truncate text-xs capitalize text-slate-500">{{ str_replace('_', ' ', auth('admin')->user()->role ?? 'administrator') }}</p>
                 </div>
-                <i class="fa-solid fa-chevron-down hidden text-[9px] text-slate-400 transition-transform sm:block" :class="open ? 'rotate-180' : ''"></i>
+                <i class="fa-solid fa-chevron-down hidden text-xs text-slate-500 transition-transform sm:block" :class="open ? 'rotate-180' : ''"></i>
             </button>
 
             <div x-show="open" x-cloak x-transition.origin.top.right
                 class="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-200/60">
                 <div class="border-b border-slate-100 px-3 py-2.5">
-                    <p class="text-[10px] uppercase tracking-wider text-slate-400">Signed in as</p>
+                    <p class="text-xs uppercase tracking-wider text-slate-500">Signed in as</p>
                     <p class="mt-1 truncate text-xs font-semibold text-slate-700">{{ auth('admin')->user()->email }}</p>
                 </div>
                 <div class="py-1">

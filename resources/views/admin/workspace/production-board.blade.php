@@ -149,7 +149,7 @@
                                 <div>
                                     <p class="text-sm font-semibold text-slate-950">
                                         {{ $batch->booking?->booking_code ?? 'Order not found' }}
-                                        <span class="ml-2 font-normal text-slate-400">
+                                        <span class="ml-2 font-normal text-slate-500">
                                             / Batch {{ $batch->batch_number }}
                                         </span>
                                     </p>
@@ -162,7 +162,7 @@
                                 </div>
 
                                 <span
-                                    class="shrink-0 self-start rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold uppercase">
+                                    class="shrink-0 self-start rounded-lg bg-slate-100 px-2 py-1 text-xs font-bold uppercase">
                                     {{ [
                                         'pending' => 'Planned',
                                         'waiting' => 'Ready',
@@ -197,7 +197,7 @@
                         {{-- BATCH HEADER --}}
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <p class="text-xs font-semibold text-slate-400">
+                                <p class="text-xs font-semibold text-slate-500">
                                     {{ $batch->booking?->booking_code }}
                                 </p>
 

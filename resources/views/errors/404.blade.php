@@ -1,3 +1,3 @@
 @extends('errors::minimal')
 @section('code', '404')
-@section('message', 'Halaman yang Anda cari tidak tersedia atau alamatnya telah berubah. Periksa kembali tautan yang digunakan.')
+@section('message', 'The page you are looking for does not exist or has moved. Check the link and try again.')

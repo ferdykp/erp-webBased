@@ -82,7 +82,7 @@ class UserCustomController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return back()->with('success', 'Password berhasil diubah!');
+        return back()->with('success', 'Password changed.');
     }
 
     public function history()

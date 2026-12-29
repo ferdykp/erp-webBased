@@ -21,7 +21,7 @@
                     </div>
 
                     <div>
-                        <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-600">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-600">
                             Technical Test Record
                         </p>
 
@@ -30,8 +30,8 @@
                         </h1>
 
                         <p class="max-w-3xl mt-2 text-sm leading-6 text-slate-500">
-                            Catat data minimum yang dibutuhkan untuk trial, research, dose mapping, atau Operational
-                            Qualification. Product Testing tidak mengikuti alur booking customer dan warehouse check-in.
+                            Record the minimum data needed for a trial, research, dose mapping or Operational
+                            Qualification. Product Testing skips the customer booking and warehouse check-in flow.
                         </p>
                     </div>
                 </div>
@@ -44,13 +44,13 @@
 
             <div class="flex shrink-0 items-center gap-2.5 text-slate-900">
                 <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-600 bg-blue-600 text-[11px] font-bold text-white">
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-600 bg-blue-600 text-xs font-bold text-white">
                     1
                 </span>
 
                 <div>
-                    <b class="block text-[11px] font-bold text-slate-900">Test Data</b>
-                    <small class="mt-0.5 hidden text-[9px] text-slate-400 sm:block">
+                    <b class="block text-xs font-bold text-slate-900">Test Data</b>
+                    <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
                         Sample & requester
                     </small>
                 </div>
@@ -58,18 +58,18 @@
 
             <div class="flex-1 h-px mx-3 min-w-8 bg-slate-200 sm:mx-5"></div>
 
-            <div class="flex shrink-0 items-center gap-2.5 text-slate-400">
+            <div class="flex shrink-0 items-center gap-2.5 text-slate-500">
                 <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[11px] font-bold">
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xs font-bold">
                     2
                 </span>
 
                 <div>
-                    <b class="block text-[11px] font-bold text-slate-500">
+                    <b class="block text-xs font-bold text-slate-500">
                         Process Parameter
                     </b>
 
-                    <small class="mt-0.5 hidden text-[9px] text-slate-400 sm:block">
+                    <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
                         Unit & irradiation setting
                     </small>
                 </div>
@@ -77,18 +77,18 @@
 
             <div class="flex-1 h-px mx-3 min-w-8 bg-slate-200 sm:mx-5"></div>
 
-            <div class="flex shrink-0 items-center gap-2.5 text-slate-400">
+            <div class="flex shrink-0 items-center gap-2.5 text-slate-500">
                 <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[11px] font-bold">
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xs font-bold">
                     3
                 </span>
 
                 <div>
-                    <b class="block text-[11px] font-bold text-slate-500">
+                    <b class="block text-xs font-bold text-slate-500">
                         Report
                     </b>
 
-                    <small class="mt-0.5 hidden text-[9px] text-slate-400 sm:block">
+                    <small class="mt-0.5 hidden text-xs text-slate-500 sm:block">
                         Absorbance & result
                     </small>
                 </div>
@@ -113,7 +113,7 @@
 
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
                             01 · Identification
                         </p>
 
@@ -122,7 +122,7 @@
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            Requester tidak harus terdaftar sebagai customer dan tidak harus berasal dari perusahaan.
+                            The requester does not need to be a registered customer or belong to a company.
                         </p>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
 
                     {{-- Requester --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Requester / Researcher
                         </span>
 
@@ -139,14 +139,14 @@
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
                             placeholder="Nama orang, PIC, atau internal team">
 
-                        <span class="mt-1.5 block text-[11px] leading-4 text-slate-400">
-                            Optional — dapat dikosongkan untuk internal OQ.
+                        <span class="mt-1.5 block text-xs leading-4 text-slate-500">
+                            Optional — may be left empty for internal OQ.
                         </span>
                     </label>
 
                     {{-- Organization --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Institution / Company
                         </span>
 
@@ -155,14 +155,14 @@
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
                             placeholder="Universitas, lab, perusahaan, atau internal">
 
-                        <span class="mt-1.5 block text-[11px] leading-4 text-slate-400">
+                        <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             Optional.
                         </span>
                     </label>
 
                     {{-- Contact --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Contact
                         </span>
 
@@ -170,14 +170,14 @@
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
                             placeholder="Phone / email / reference">
 
-                        <span class="mt-1.5 block text-[11px] leading-4 text-slate-400">
+                        <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             Optional.
                         </span>
                     </label>
 
                     {{-- Sample Name --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Test / Sample Name
                             <em class="not-italic text-rose-500">*</em>
                         </span>
@@ -186,8 +186,8 @@
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
                             placeholder="e.g. OQ Conveyor Speed / Packaging Sample A">
 
-                        <span class="mt-1.5 block text-[11px] leading-4 text-slate-400">
-                            Satu-satunya field wajib pada tahap ini.
+                        <span class="mt-1.5 block text-xs leading-4 text-slate-500">
+                            The only required field at this step.
                         </span>
                     </label>
 
@@ -201,7 +201,7 @@
                 x-data="doseDurCalculator()">
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
                             02 · Sample Data
                         </p>
 
@@ -210,8 +210,8 @@
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            Seluruh data berikut optional. Kosongkan bila test hanya mencari parameter/dose
-                            atau untuk Operational Qualification.
+                            All of the following is optional. Leave it empty when the test only looks for parameters/dose
+                            or is for Operational Qualification.
                         </p>
                     </div>
                 </div>
@@ -222,7 +222,7 @@
                     <div class="grid grid-cols-[minmax(0,1fr)_minmax(110px,0.55fr)] gap-3">
 
                         <label class="block min-w-0">
-                            <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                            <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                                 Quantity
                             </span>
 
@@ -233,7 +233,7 @@
                         </label>
 
                         <label class="block min-w-0">
-                            <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                            <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                                 Unit
                             </span>
 
@@ -246,7 +246,7 @@
 
                     {{-- Temperature --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Expected Temperature
                         </span>
 
@@ -258,7 +258,7 @@
 
                     {{-- Minimum Dose --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Reference Minimum Dose (kGy)
                         </span>
 
@@ -267,14 +267,14 @@
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
                             placeholder="Optional">
 
-                        <span class="mt-1.5 block text-[11px] leading-4 text-slate-400">
+                        <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             Nilai minimum / trough.
                         </span>
                     </label>
 
                     {{-- Maximum Dose --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Reference Maximum Dose (kGy)
                         </span>
 
@@ -283,7 +283,7 @@
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
                             placeholder="Optional">
 
-                        <span class="mt-1.5 block text-[11px] leading-4 text-slate-400">
+                        <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             Nilai maksimum / peak.
                         </span>
                     </label>
@@ -308,7 +308,7 @@
                                         </div>
 
                                         <div>
-                                            <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
+                                            <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
                                                 Dose Analysis
                                             </p>
 
@@ -321,7 +321,7 @@
 
                                     <div class="mt-4">
 
-                                        <p class="text-[11px] font-medium text-slate-500">
+                                        <p class="text-xs font-medium text-slate-500">
                                             Formula
                                         </p>
 
@@ -344,7 +344,7 @@
                                 <div
                                     class="flex flex-col justify-center min-w-0 px-5 py-4 text-center bg-white border rounded-xl border-slate-200 sm:min-w-[220px]">
 
-                                    <span class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-slate-400">
+                                    <span class="text-xs font-extrabold uppercase tracking-[0.15em] text-slate-500">
                                         Calculated DUR
                                     </span>
 
@@ -353,7 +353,7 @@
                                         —
                                     </strong>
 
-                                    <span class="mt-1 text-[10px] font-medium text-slate-400" x-text="durStatus">
+                                    <span class="mt-1 text-xs font-medium text-slate-500" x-text="durStatus">
                                         —
                                     </span>
 
@@ -370,7 +370,7 @@
                                     {{-- Minimum Dose --}}
                                     <div>
 
-                                        <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                                             Minimum Dose
                                         </span>
 
@@ -384,7 +384,7 @@
                                     {{-- Maximum Dose --}}
                                     <div>
 
-                                        <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                                             Maximum Dose
                                         </span>
 
@@ -398,7 +398,7 @@
                                     {{-- Result --}}
                                     <div>
 
-                                        <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                                             DUR Result
                                         </span>
 
@@ -410,14 +410,14 @@
 
                                 </div>
 
-                                <p class="mt-3 text-[10px] leading-5 text-slate-400">
+                                <p class="mt-3 text-xs leading-5 text-slate-500">
 
                                     <i class="mr-1 text-blue-400 fa-solid fa-circle-info"></i>
 
-                                    DUR dihitung otomatis berdasarkan Reference Minimum Dose dan
-                                    Reference Maximum Dose menggunakan rasio Maximum Dose ÷ Minimum Dose.
-                                    Nilai DUR tidak disimpan sebagai input terpisah karena merupakan
-                                    hasil kalkulasi dari kedua nilai tersebut.
+                                    DUR is calculated automatically from the Reference Minimum Dose and
+                                    Reference Maximum Dose as Maximum Dose ÷ Minimum Dose.
+                                    DUR is not stored as a separate input because it is
+                                    derived from these two values.
 
                                 </p>
 
@@ -429,7 +429,7 @@
 
                     {{-- Dimension --}}
                     <div class="block min-w-0 md:col-span-2">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Dimension P × L × T (cm)
                         </span>
 
@@ -437,7 +437,7 @@
 
                             <label>
                                 <span
-                                    class="mb-1.5 block text-center text-[9px] font-extrabold uppercase tracking-widest text-slate-400">
+                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
                                     P
                                 </span>
 
@@ -449,7 +449,7 @@
 
                             <label>
                                 <span
-                                    class="mb-1.5 block text-center text-[9px] font-extrabold uppercase tracking-widest text-slate-400">
+                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
                                     L
                                 </span>
 
@@ -461,7 +461,7 @@
 
                             <label>
                                 <span
-                                    class="mb-1.5 block text-center text-[9px] font-extrabold uppercase tracking-widest text-slate-400">
+                                    class="mb-1.5 block text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
                                     T
                                 </span>
 
@@ -476,7 +476,7 @@
 
                     {{-- Net Weight --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Net Weight (kg)
                         </span>
 
@@ -488,7 +488,7 @@
 
                     {{-- Gross Weight --}}
                     <label class="block min-w-0">
-                        <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.11em] text-slate-500">
                             Gross Weight (kg)
                         </span>
 
@@ -508,7 +508,7 @@
 
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
                             03 · Notes
                         </p>
 
@@ -517,7 +517,7 @@
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            Gunakan untuk tujuan singkat, kondisi khusus, setup awal, atau catatan penelitian. Optional.
+                            Use for a short purpose, special conditions, initial setup or research notes. Optional.
                         </p>
                     </div>
                 </div>
@@ -536,7 +536,7 @@
 
                 <div class="flex items-start justify-between gap-4 mb-5">
                     <div>
-                        <p class="text-[9px] font-extrabold uppercase tracking-[0.15em] text-blue-600">
+                        <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-blue-600">
                             04 · Documentation
                         </p>
 
@@ -545,8 +545,8 @@
                         </h2>
 
                         <p class="mt-1.5 max-w-3xl text-xs leading-5 text-slate-500">
-                            Unggah foto sampel atau dokumentasi pengujian jika diperlukan.
-                            Opsional (Format: JPG, PNG, WEBP, maks. 5MB).
+                            Upload sample photos or test documentation if needed.
+                            Optional (Format: JPG, PNG, WEBP, max. 5MB).
                         </p>
                     </div>
                 </div>
@@ -564,8 +564,8 @@
                                     Current Image
                                 </span>
 
-                                <span class="text-[10px] text-slate-400">
-                                    Gambar saat ini akan tetap digunakan jika tidak mengunggah yang baru.
+                                <span class="text-xs text-slate-500">
+                                    The current image is kept if you do not upload a new one.
                                 </span>
                             </div>
                         </div>
@@ -583,7 +583,7 @@
 
                 <div class="text-xs text-slate-500">
                     <i class="fa-solid fa-circle-info mr-1.5 text-blue-500"></i>
-                    Setelah disimpan, Anda langsung masuk ke Process Parameter — tanpa warehouse check-in.
+                    After saving, you go straight to Process Parameter — no warehouse check-in.
                 </div>
 
                 <div class="flex w-full flex-col-reverse gap-2.5 sm:w-auto sm:flex-row">
@@ -616,7 +616,7 @@
                 maxDose: @js(old('dmax', $test?->dmax)),
 
                 formattedDur: '—',
-                durStatus: 'Masukkan Min & Max Dose',
+                durStatus: 'Enter Min & Max Dose',
 
                 formattedMinDose: '—',
                 formattedMaxDose: '—',
@@ -644,7 +644,7 @@
                     // Data belum lengkap
                     if (!Number.isFinite(min) || !Number.isFinite(max)) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Masukkan Min & Max Dose';
+                        this.durStatus = 'Enter Min & Max Dose';
                         this.formulaText = '—';
 
                         return;
@@ -653,7 +653,7 @@
                     // Nilai tidak valid
                     if (min < 0 || max < 0) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Nilai dose tidak valid';
+                        this.durStatus = 'Invalid dose value';
                         this.formulaText = '—';
 
                         return;
@@ -662,7 +662,7 @@
                     // Minimum dose tidak boleh 0
                     if (min === 0) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Min Dose tidak boleh 0';
+                        this.durStatus = 'Min Dose cannot be 0';
                         this.formulaText = 'Max ÷ Min';
 
                         return;
@@ -671,8 +671,8 @@
                     // Max harus >= Min
                     if (max < min) {
                         this.formattedDur = '—';
-                        this.durStatus = 'Max Dose harus ≥ Min Dose';
-                        this.formulaText = 'Data dose tidak valid';
+                        this.durStatus = 'Max Dose must be ≥ Min Dose';
+                        this.formulaText = 'Invalid dose data';
 
                         return;
                     }

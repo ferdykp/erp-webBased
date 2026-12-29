@@ -1,3 +1,3 @@
 @extends('errors::minimal')
 @section('code', '403')
-@section('message', 'Anda tidak memiliki izin untuk mengakses halaman atau menjalankan tindakan ini. Hubungi administrator jika akses diperlukan.')
+@section('message', 'You do not have permission to open this page or perform this action. Contact an administrator if you need access.')

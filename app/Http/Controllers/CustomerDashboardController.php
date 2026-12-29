@@ -45,7 +45,7 @@ class CustomerDashboardController extends Controller
 
         // 3. Validasi jika profil customer tidak ada
         if (!$customer) {
-            return redirect()->route('customer.login')->withErrors(['error' => 'Profil customer tidak ditemukan.']);
+            return redirect()->route('customer.login')->withErrors(['error' => 'Customer profile not found.']);
         }
 
         // 4. Ambil bookings lewat relasi di model Customer

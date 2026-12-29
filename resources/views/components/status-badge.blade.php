@@ -30,7 +30,7 @@
 @endphp
 
 <span
-    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest {{ $config['bg'] }} {{ $config['text'] }}">
+    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest {{ $config['bg'] }} {{ $config['text'] }}">
     <span class="w-1.5 h-1.5 rounded-full {{ $config['dot'] }} {{ $status == 'pending' ? 'animate-pulse' : '' }}"></span>
     {{ $config['label'] }}
 </span>

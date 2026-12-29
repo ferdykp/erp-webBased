@@ -24,7 +24,7 @@
                         placeholder="Search company or PIC..."
                         class="w-full rounded-2xl border border-slate-200 bg-white py-3 !pl-14 pr-4 text-sm outline-none transition-all focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                     <i
-                        class="absolute transition-colors -translate-y-1/2 fa-solid fa-magnifying-glass left-5 top-1/2 text-slate-400 group-focus-within:text-blue-500"></i>
+                        class="absolute transition-colors -translate-y-1/2 fa-solid fa-magnifying-glass left-5 top-1/2 text-slate-500 group-focus-within:text-blue-500"></i>
                 </div>
                 @if (in_array(auth('admin')->user()->role, ['superadmin']))
                     <button @click="openCreate = true"
@@ -65,7 +65,7 @@
 
                         <div class="relative z-10 flex flex-col items-center">
                             <div :class="step >= 1 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' :
-                                'bg-white border-slate-200 text-slate-400'"
+                                'bg-white border-slate-200 text-slate-500'"
                                 class="flex items-center justify-center w-10 h-10 transition-all duration-500 border-2 rounded-2xl">
                                 <template x-if="step > 1"><i class="text-xs fa-solid fa-check"></i></template>
                                 <template x-if="step === 1"><span class="text-xs font-black">01</span></template>
@@ -74,7 +74,7 @@
 
                         <div class="relative z-10 flex flex-col items-center">
                             <div :class="step >= 2 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' :
-                                'bg-white border-slate-200 text-slate-400'"
+                                'bg-white border-slate-200 text-slate-500'"
                                 class="flex items-center justify-center w-10 h-10 transition-all duration-500 border-2 rounded-2xl">
                                 <span class="text-xs font-black">02</span>
                             </div>
@@ -83,7 +83,7 @@
                     <div class="mt-4 text-center">
                         <h4 class="text-lg font-black text-slate-800"
                             x-text="step === 1 ? 'Company Information' : 'Contact Details'"></h4>
-                        <p class="text-xs font-medium text-slate-400">Please fill in the required fields</p>
+                        <p class="text-xs font-medium text-slate-500">Please fill in the required fields</p>
                     </div>
                 </div>
 
@@ -94,7 +94,7 @@
                     <div x-cloak x-show="step === 1" data-wizard-step="1" id="step-1-content" x-transition:enter="transition duration-200"
                         class="mt-6 space-y-5">
                         <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Company
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Company
                                 Name</label>
                             <input type="text" name="company_name" required placeholder="Legal company name"
                                 class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
@@ -102,12 +102,12 @@
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                             <div class="space-y-2">
                                 <label
-                                    class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Industry</label>
+                                    class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Industry</label>
                                 <input type="text" name="industry" placeholder="e.g. Logistics"
                                     class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
                             </div>
                             <div class="space-y-2">
-                                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Tax ID
+                                <label class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Tax ID
                                     (NPWP)</label>
                                 <input type="text" name="npwp" placeholder="00.000.000.0-000.000"
                                     class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
@@ -115,7 +115,7 @@
                         </div>
                         <div class="space-y-2">
                             <label
-                                class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Address</label>
+                                class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Address</label>
                             <textarea name="address_line" required rows="3" placeholder="Full company address..."
                                 class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all"></textarea>
                         </div>
@@ -125,7 +125,7 @@
                     <div x-cloak x-show="step === 2" data-wizard-step="2" id="step-2-content" x-transition:enter="transition duration-200"
                         class="mt-6 space-y-5 text-left">
                         <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">PIC
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">PIC
                                 Name</label>
                             <input type="text" name="name" required placeholder="Legal full name"
                                 class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
@@ -133,13 +133,13 @@
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                             <div class="space-y-2 text-left">
                                 <label
-                                    class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Phone</label>
+                                    class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Phone</label>
                                 <input type="text" name="contact_phone" required placeholder="+62..."
                                     class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
                             </div>
                             <div class="space-y-2 text-left">
                                 <label
-                                    class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Email</label>
+                                    class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Email</label>
                                 <input type="email" name="email" required placeholder="pic@company.com"
                                     class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
                             </div>
@@ -149,14 +149,14 @@
                     {{-- FOOTER BUTTONS --}}
                     <div class="flex items-center justify-between pt-6 mt-10 border-t border-slate-50">
                         <button type="button" x-cloak x-show="step > 1" @click="prevStep()"
-                            class="flex items-center gap-2 px-4 py-2 text-sm font-bold transition-colors text-slate-400 hover:text-slate-800">
+                            class="flex items-center gap-2 px-4 py-2 text-sm font-bold transition-colors text-slate-500 hover:text-slate-800">
                             <i class="fa-solid fa-arrow-left"></i> Back
                         </button>
                         <div x-cloak x-show="step === 1"></div>
 
                         <div class="flex items-center gap-3">
                             <button type="button" @click="openCreate = false"
-                                class="px-5 py-2.5 text-sm font-bold text-slate-400 hover:text-rose-500 transition-colors">Cancel</button>
+                                class="px-5 py-2.5 text-sm font-bold text-slate-500 hover:text-rose-500 transition-colors">Cancel</button>
 
                             <button type="button" x-cloak x-show="step < totalSteps" @click="validateAndNext()"
                                 class="px-8 py-3.5 text-xs font-black tracking-widest text-white uppercase bg-slate-900 rounded-2xl hover:bg-blue-600 transition-all active:scale-95 shadow-lg shadow-slate-200">
@@ -197,12 +197,12 @@
                         <div>
                             <h3 class="text-lg font-black leading-tight md:text-xl text-slate-800"
                                 x-text="selectedCustomer.company_name"></h3>
-                            <p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest"
+                            <p class="text-xs md:text-xs font-bold text-slate-500 uppercase tracking-widest"
                                 x-text="'CUSTOMER ID: #' + selectedCustomer.id"></p>
                         </div>
                     </div>
                     <button @click="openProfile = false"
-                        class="flex items-center justify-center w-10 h-10 transition-all rounded-full hover:bg-rose-50 hover:text-rose-500 text-slate-300">
+                        class="flex items-center justify-center w-10 h-10 transition-all rounded-full hover:bg-rose-50 hover:text-rose-500 text-slate-300" aria-label="Close">
                         <i class="text-2xl fa-solid fa-circle-xmark"></i>
                     </button>
                 </div>
@@ -214,39 +214,39 @@
                         <div
                             class="lg:col-span-2 bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6">
                             <h4
-                                class="text-[10px] font-black text-blue-600 uppercase tracking-widest flex items-center gap-2">
+                                class="text-xs font-black text-blue-600 uppercase tracking-widest flex items-center gap-2">
                                 <span class="w-2 h-2 bg-blue-600 rounded-full"></span> Company Profile
                             </h4>
                             <div class="grid grid-cols-1 gap-6 text-left sm:grid-cols-2">
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">PIC
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">PIC
                                         Name</label>
                                     <p class="text-sm font-bold text-slate-700"
                                         x-text="selectedCustomer.contacts?.[0]?.name || '-'"></p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">Email
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Email
                                         Address</label>
                                     <p class="text-sm font-bold break-all text-slate-700" x-text="selectedCustomer.email">
                                     </p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">Phone
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Phone
                                         Number</label>
                                     <p class="text-sm font-bold text-slate-700"
                                         x-text="selectedCustomer.contacts?.[0]?.phone || '-'"></p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">Account
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Account
                                         Status</label>
                                     <span
                                         :class="selectedCustomer.status === 'active' ? 'text-emerald-600 bg-emerald-50' :
                                             'text-amber-600 bg-amber-50'"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-black uppercase">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black uppercase">
                                         <i :class="selectedCustomer.status === 'active' ? 'fa-circle-check' :
                                             'fa-circle-exclamation'"
                                             class="fa-solid"></i>
@@ -260,7 +260,7 @@
                         <div
                             class="bg-blue-600 p-6 md:p-8 rounded-[2rem] shadow-xl shadow-blue-100 text-white relative overflow-hidden flex flex-col justify-between min-h-[160px]">
                             <div class="relative z-10">
-                                <h4 class="text-[10px] font-black text-blue-200 uppercase tracking-[0.2em] mb-4">Registered
+                                <h4 class="text-xs font-black text-blue-200 uppercase tracking-[0.2em] mb-4">Registered
                                     Office</h4>
                                 <p class="text-sm italic font-medium leading-relaxed"
                                     x-text="selectedCustomer.addresses?.[0]?.address_line || 'No address provided yet.'">
@@ -275,14 +275,14 @@
                     <section class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm">
                         <div class="flex items-center justify-between mb-6">
                             <h4
-                                class="text-[10px] font-black text-emerald-500 uppercase tracking-widest flex items-center gap-2">
+                                class="text-xs font-black text-emerald-500 uppercase tracking-widest flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Product History
                             </h4>
                         </div>
 
                         <div class="-mx-6 overflow-x-auto md:mx-0">
                             <table class="app-data-table w-full text-sm text-left min-w-[600px]">
-                                <thead class="text-[10px] font-black uppercase text-slate-400 border-b border-slate-50">
+                                <thead class="text-xs font-black uppercase text-slate-500 border-b border-slate-50">
                                     <tr>
                                         <th class="px-6 py-4">Product Info</th>
                                         <th class="px-4 py-4 text-center">Qty</th>
@@ -299,33 +299,33 @@
                                                     <td class="px-6 py-4">
                                                         <div class="font-bold text-slate-700"
                                                             x-text="product.product_name"></div>
-                                                        <div class="text-[10px] text-slate-400 font-medium"
+                                                        <div class="text-xs text-slate-500 font-medium"
                                                             x-text="'REF: ' + (booking.booking_code || 'N/A')"></div>
                                                     </td>
                                                     <td class="px-4 py-4 text-center">
                                                         <span
-                                                            class="px-2.5 py-1 bg-slate-100 rounded-lg font-black text-slate-600 text-[11px]"
+                                                            class="px-2.5 py-1 bg-slate-100 rounded-lg font-black text-slate-600 text-xs"
                                                             x-text="window.formatSmartNumber(product.quantity, 0, '0') + ' ' + (product.unit || 'Box')"></span>
                                                     </td>
                                                     <td class="px-4 py-4 text-center">
                                                         <span
-                                                            class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter"
+                                                            class="text-xs font-bold text-slate-500 uppercase tracking-tighter"
                                                             x-text="booking.status"></span>
                                                     </td>
                                                     <td class="px-6 py-4">
                                                         <div class="flex flex-col items-end gap-1.5">
                                                             <div class="flex items-center gap-2">
                                                                 <span
-                                                                    class="text-[8px] font-black text-slate-300 uppercase italic">Min</span>
+                                                                    class="text-xs font-black text-slate-300 uppercase italic">Min</span>
                                                                 <span
-                                                                    class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-[10px] font-black text-slate-700 min-w-[55px] text-center"
+                                                                    class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-black text-slate-700 min-w-[55px] text-center"
                                                                     x-text="window.formatSmartNumber(product.dmin, 4, '0') + ' kGy'"></span>
                                                             </div>
                                                             <div class="flex items-center gap-2">
                                                                 <span
-                                                                    class="text-[8px] font-black text-slate-300 uppercase italic">Max</span>
+                                                                    class="text-xs font-black text-slate-300 uppercase italic">Max</span>
                                                                 <span
-                                                                    class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-[10px] font-black text-slate-700 min-w-[55px] text-center"
+                                                                    class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-black text-slate-700 min-w-[55px] text-center"
                                                                     x-text="window.formatSmartNumber(product.dmax, 4, '0') + ' kGy'"></span>
                                                             </div>
                                                         </div>
@@ -338,7 +338,7 @@
                                     {{-- Empty State for History --}}
                                     <template x-if="!selectedCustomer.bookings || selectedCustomer.bookings.length === 0">
                                         <tr>
-                                            <td colspan="4" class="px-6 py-12 italic text-center text-slate-400">
+                                            <td colspan="4" class="px-6 py-12 italic text-center text-slate-500">
                                                 No product history found for this customer.
                                             </td>
                                         </tr>
@@ -374,7 +374,7 @@
 
                         <div class="relative z-10 flex flex-col items-center">
                             <div :class="step >= 1 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' :
-                                'bg-white border-slate-200 text-slate-400'"
+                                'bg-white border-slate-200 text-slate-500'"
                                 class="flex items-center justify-center w-10 h-10 transition-all duration-500 border-2 rounded-2xl">
                                 <template x-if="step > 1"><i class="text-xs fa-solid fa-check"></i></template>
                                 <template x-if="step === 1"><span class="text-xs font-black">01</span></template>
@@ -383,7 +383,7 @@
 
                         <div class="relative z-10 flex flex-col items-center">
                             <div :class="step >= 2 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' :
-                                'bg-white border-slate-200 text-slate-400'"
+                                'bg-white border-slate-200 text-slate-500'"
                                 class="flex items-center justify-center w-10 h-10 transition-all duration-500 border-2 rounded-2xl">
                                 <span class="text-xs font-black">02</span>
                             </div>
@@ -392,7 +392,7 @@
                     <div class="mt-4 text-center">
                         <h4 class="text-lg font-black text-slate-800"
                             x-text="step === 1 ? 'Update Company Info' : 'Update Contact Details'"></h4>
-                        <p class="text-xs font-medium text-slate-400">Modify the fields you wish to change</p>
+                        <p class="text-xs font-medium text-slate-500">Modify the fields you wish to change</p>
                     </div>
                 </div>
 
@@ -403,7 +403,7 @@
                     {{-- STEP 1: COMPANY --}}
                     <div x-cloak x-show="step === 1" data-wizard-step="1" x-transition:enter="transition duration-200" class="mt-6 space-y-5">
                         <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Company
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Company
                                 Name</label>
                             <input type="text" name="company_name" x-model="selectedCustomer.company_name" required
                                 class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
@@ -411,12 +411,12 @@
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                             <div class="space-y-2">
                                 <label
-                                    class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Industry</label>
+                                    class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Industry</label>
                                 <input type="text" name="industry" x-model="selectedCustomer.industry"
                                     class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
                             </div>
                             <div class="space-y-2">
-                                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Tax ID
+                                <label class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Tax ID
                                     (NPWP)</label>
                                 <input type="text" name="npwp" x-model="selectedCustomer.npwp"
                                     class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
@@ -424,7 +424,7 @@
                         </div>
                         <div class="space-y-2 text-left">
                             <label
-                                class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Address</label>
+                                class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Address</label>
                             <textarea name="address_line" required rows="3"
                                 x-model="selectedCustomer.address_line"
                                 class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all"></textarea>
@@ -435,7 +435,7 @@
                     <div x-cloak x-show="step === 2" data-wizard-step="2" x-transition:enter="transition duration-200"
                         class="mt-6 space-y-5 text-left">
                         <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">PIC
+                            <label class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">PIC
                                 Name</label>
 
                             {{-- GANTI name="name" MENJADI name="contact_name" --}}
@@ -448,7 +448,7 @@
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                             <div class="space-y-2 text-left">
                                 <label
-                                    class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Phone</label>
+                                    class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Phone</label>
 
                                 {{-- PASTIKAN name="contact_phone" --}}
                                 <input type="text" name="contact_phone" required
@@ -459,7 +459,7 @@
 
                             <div class="space-y-2 text-left">
                                 <label
-                                    class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Email</label>
+                                    class="text-xs font-black uppercase tracking-widest text-slate-500 ml-1">Email</label>
                                 <input type="email" name="email" required x-model="selectedCustomer.email"
                                     class="w-full px-5 py-3.5 text-sm font-semibold bg-slate-50 border-transparent rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 border focus:bg-white outline-none transition-all">
                             </div>
@@ -470,14 +470,14 @@
                     {{-- FOOTER BUTTONS --}}
                     <div class="flex items-center justify-between pt-6 mt-10 border-t border-slate-50">
                         <button type="button" x-cloak x-show="step > 1" @click="prevStep()"
-                            class="flex items-center gap-2 px-4 py-2 text-sm font-bold transition-colors text-slate-400 hover:text-slate-800">
+                            class="flex items-center gap-2 px-4 py-2 text-sm font-bold transition-colors text-slate-500 hover:text-slate-800">
                             <i class="fa-solid fa-arrow-left"></i> Back
                         </button>
                         <div x-cloak x-show="step === 1"></div>
 
                         <div class="flex items-center gap-3">
                             <button type="button" @click="openEdit = false"
-                                class="px-5 py-2.5 text-sm font-bold text-slate-400 hover:text-rose-500 transition-colors">Discard</button>
+                                class="px-5 py-2.5 text-sm font-bold text-slate-500 hover:text-rose-500 transition-colors">Discard</button>
 
                             <button type="button" x-cloak x-show="step < totalSteps" @click="validateAndNext()"
                                 class="px-8 py-3.5 text-xs font-black tracking-widest text-white uppercase bg-slate-900 rounded-2xl hover:bg-blue-600 transition-all active:scale-95 shadow-lg shadow-slate-200">

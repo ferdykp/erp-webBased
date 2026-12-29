@@ -24,7 +24,7 @@
             <div class="p-6 overflow-x-auto">
                 <table class="app-data-table w-full text-left border-separate border-spacing-y-3">
                     <thead>
-                        <tr class="text-[10px] font-black tracking-[0.2em] text-slate-600 uppercase">
+                        <tr class="text-xs font-black tracking-[0.2em] text-slate-600 uppercase">
                             <th class="px-8 py-4">#</th>
                             <th class="px-6 py-4">Unit Name</th>
                             <th class="px-6 py-4 text-center">Created</th>
@@ -36,7 +36,7 @@
                             <tr class="transition-all duration-300 bg-white group hover:bg-slate-50/50">
                                 <td
                                     class="px-8 py-6 rounded-l-[2rem] border-y border-l border-transparent group-hover:border-slate-100">
-                                    <span class="text-sm font-bold text-slate-400">{{ $index + 1 }}</span>
+                                    <span class="text-sm font-bold text-slate-500">{{ $index + 1 }}</span>
                                 </td>
                                 <td class="px-6 py-6 border-transparent border-y group-hover:border-slate-100">
                                     <div class="flex items-center gap-3">
@@ -65,7 +65,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
-                                                class="flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 rounded-xl hover:bg-red-600 hover:text-white transition-all">
+                                                class="flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 rounded-xl hover:bg-red-600 hover:text-white transition-all" aria-label="Delete">
                                                 <i class="text-xs fa-solid fa-trash"></i>
                                             </button>
                                         </form>
@@ -79,8 +79,8 @@
                                         <div class="flex items-center justify-center w-16 h-16 rounded-full bg-slate-100">
                                             <i class="text-2xl fa-solid fa-gear text-slate-300"></i>
                                         </div>
-                                        <p class="text-sm font-bold text-slate-400">No production units yet.</p>
-                                        <p class="text-xs text-slate-400">Klik tombol "Add Unit" untuk memulai.</p>
+                                        <p class="text-sm font-bold text-slate-500">No production units yet.</p>
+                                        <p class="text-xs text-slate-500">Click "Add Unit" to get started.</p>
                                     </div>
                                 </td>
                             </tr>
@@ -99,7 +99,7 @@
             <form action="{{ route('admin.production-lines.store') }}" method="POST">
                 @csrf
                 <div class="mb-6">
-                    <label for="createUnitName" class="block mb-2 text-xs font-black text-slate-400 uppercase">Unit Name</label>
+                    <label for="createUnitName" class="block mb-2 text-xs font-black text-slate-500 uppercase">Unit Name</label>
                     <input id="createUnitName" type="text" name="name" required placeholder='Example: "Unit 1"'
                         class="w-full px-6 py-4 text-sm font-bold border-none bg-slate-50 rounded-2xl focus:ring-2 focus:ring-blue-500">
                 </div>
@@ -127,7 +127,7 @@
                 @csrf
                 @method('PUT')
                 <div class="mb-6">
-                    <label for="editName" class="block mb-2 text-xs font-black text-slate-400 uppercase">Unit Name</label>
+                    <label for="editName" class="block mb-2 text-xs font-black text-slate-500 uppercase">Unit Name</label>
                     <input type="text" name="name" id="editName" required
                         class="w-full px-6 py-4 text-sm font-bold border-none bg-slate-50 rounded-2xl focus:ring-2 focus:ring-blue-500">
                 </div>

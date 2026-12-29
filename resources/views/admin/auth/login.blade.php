@@ -76,7 +76,7 @@
                         </button>
                     </form>
 
-                    <p class="mt-8 border-t border-slate-100 pt-5 text-center text-xs leading-5 text-slate-400">Need help accessing your account?<br><span class="font-medium text-slate-500">Contact your system administrator.</span></p>
+                    <p class="mt-8 border-t border-slate-100 pt-5 text-center text-xs leading-5 text-slate-500">Need help accessing your account?<br><span class="font-medium text-slate-500">Contact your system administrator.</span></p>
                 </div>
             </section>
         </div>

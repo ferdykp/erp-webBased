@@ -33,7 +33,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="px-6 py-10 text-sm text-center text-gray-400">
+                    <td colspan="5" class="px-6 py-10 text-sm text-center text-gray-500">
                         <i class="block mb-2 text-2xl fa-solid fa-inbox"></i>
                         No booking data found.
                     </td>

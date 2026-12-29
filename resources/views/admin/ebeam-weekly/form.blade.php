@@ -27,7 +27,7 @@
         </div>
         @if($isEdit)
             <a href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-eye"></i> Preview / Print</a>
-            <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition onclick="return confirm('Are you sure you want to download this Weekly Record PDF?')" class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-download"></i> Download PDF</a>
+            <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition class="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-download"></i> Download PDF</a>
         @endif
     </div>
 
@@ -36,17 +36,17 @@
         @if($isEdit) @method('PUT') @endif
 
         <section class="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-2">
-            <label class="text-xs font-extrabold uppercase tracking-wide text-slate-600">Mesin <span class="text-rose-500">*</span>
+            <label class="text-xs font-extrabold uppercase tracking-wide text-slate-600">Machine <span class="text-rose-500">*</span>
                 <select name="production_line_id" required class="mt-2 w-full rounded-xl border-slate-300 text-sm font-medium normal-case tracking-normal text-slate-800 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                    <option value="">Pilih mesin</option>
+                    <option value="">Select machine</option>
                     @foreach($machines as $machine)
                         <option value="{{ $machine->id }}" @selected(old('production_line_id', $record->production_line_id) == $machine->id)>{{ $machine->name }}</option>
                     @endforeach
                 </select>
             </label>
-            <label class="text-xs font-extrabold uppercase tracking-wide text-slate-600">Tanggal Weekly Record <span class="text-rose-500">*</span>
+            <label class="text-xs font-extrabold uppercase tracking-wide text-slate-600">Weekly Record Date <span class="text-rose-500">*</span>
                 <input id="recordDate" type="date" name="record_date" required value="{{ old('record_date', $record->record_date?->format('Y-m-d') ?? now()->toDateString()) }}" class="mt-2 w-full rounded-xl border-slate-300 text-sm font-medium normal-case tracking-normal text-slate-800 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                <span id="weekRange" class="mt-1 block text-[11px] font-medium normal-case tracking-normal text-slate-500"></span>
+                <span id="weekRange" class="mt-1 block text-xs font-medium normal-case tracking-normal text-slate-500"></span>
             </label>
         </section>
 
@@ -81,7 +81,7 @@
                 <label class="text-xs font-bold text-slate-600">Electron gun filament current (A)<input type="text" inputmode="decimal" name="readings[filament][electron_gun_current]" value="{{ $value('filament.electron_gun_current') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
                 <label class="text-xs font-bold text-slate-600">Klystron filament current (A)<input type="text" inputmode="decimal" name="readings[filament][klystron_current]" value="{{ $value('filament.klystron_current') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm"></label>
             </div>
-            <p class="mt-3 text-xs text-slate-500">Catatan: After preheating, read on the touch screen instrument interface.</p>
+            <p class="mt-3 text-xs text-slate-500">Note: After preheating, read on the touch screen instrument interface.</p>
         </section>
 
         <section class="rounded-2xl border border-slate-200 bg-white p-5">
@@ -117,15 +117,15 @@
 
         <section class="rounded-2xl border border-slate-200 bg-white p-5">
             <div class="mb-3">
-                <h2 class="font-black text-slate-900">Remarks <span class="font-medium text-slate-400">(Optional)</span></h2>
+                <h2 class="font-black text-slate-900">Remarks <span class="font-medium text-slate-500">(Optional)</span></h2>
                 <p class="mt-1 text-xs text-slate-500">This section will be omitted from the printed report when left blank.</p>
             </div>
             <textarea name="readings[remarks]" rows="3" maxlength="500" placeholder="Add any additional notes (optional)" class="w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('readings.remarks', data_get($readings, 'remarks', '')) }}</textarea>
         </section>
 
         <div class="flex flex-wrap justify-end gap-3 pb-4">
-            <a href="{{ route('admin.ebeam-weekly.index') }}" class="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-700">Kembali</a>
-            <button class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700"><i class="fa-solid fa-floppy-disk mr-1"></i> {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Weekly Record' }}</button>
+            <a href="{{ route('admin.ebeam-weekly.index') }}" class="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-700">Back</a>
+            <button class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700"><i class="fa-solid fa-floppy-disk mr-1"></i> {{ $isEdit ? 'Save Changes' : 'Save Weekly Record' }}</button>
         </div>
     </form>
 </div>
@@ -146,7 +146,7 @@
             const sunday = new Date(monday);
             sunday.setDate(monday.getDate() + 6);
             const format = date => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
-            output.textContent = `Laporan untuk minggu ${format(monday)} – ${format(sunday)}`;
+            output.textContent = `Report for the week of ${format(monday)} – ${format(sunday)}`;
         };
         input.addEventListener('input', updateRange);
         updateRange();

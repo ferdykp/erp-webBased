@@ -38,7 +38,7 @@
     <div class="page-heading-card mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between 2xl:mb-6 3xl:mb-7">
         <div>
             <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl 2xl:text-[2rem] 3xl:text-4xl">Dashboard</h1>
-            <p class="mt-1 text-sm text-gray-400 2xl:text-[15px] 3xl:text-base">Monitoring warehouse operations and bookings.</p>
+            <p class="mt-1 text-sm text-gray-500 2xl:text-[15px] 3xl:text-base">Monitoring warehouse operations and bookings.</p>
         </div>
         <div
             class="inline-flex items-center self-start gap-2 rounded-xl bg-slate-50 px-4 py-2 text-slate-600 sm:self-auto 2xl:px-5 2xl:py-2.5 3xl:text-base">
@@ -110,7 +110,7 @@
                         </svg>
                     </div>
                 </div>
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 2xl:text-xs 3xl:text-[13px]">{{ $stat['label'] }}</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 2xl:text-xs 3xl:text-[13px]">{{ $stat['label'] }}</p>
                 <p class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl 2xl:text-4xl 3xl:text-[2.6rem]">{{ $stat['count'] }}</p>
             </div>
         @endforeach
@@ -121,10 +121,10 @@
         <div class="page-heading-card mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between 2xl:mb-5">
             <div>
                 <h2 class="text-sm font-semibold text-gray-800 2xl:text-base 3xl:text-lg">Operational Workflow</h2>
-                <p class="mt-0.5 text-xs text-gray-400 2xl:text-sm">Follow these steps to process orders end-to-end.</p>
+                <p class="mt-0.5 text-xs text-gray-500 2xl:text-sm">Follow these steps to process orders end-to-end.</p>
             </div>
             <span
-                class="hidden sm:inline-flex items-center px-3 py-1 text-[11px] font-semibold text-gray-400 bg-gray-100 rounded-full uppercase tracking-wider">
+                class="hidden sm:inline-flex items-center px-3 py-1 text-xs font-semibold text-gray-500 bg-gray-100 rounded-full uppercase tracking-wider">
                 SOP
             </span>
         </div>
@@ -214,12 +214,12 @@
                                 </svg>
                             </div>
                             <span
-                                class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold {{ $a['num'] }}">
+                                class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold {{ $a['num'] }}">
                                 {{ $step['num'] }}
                             </span>
                         </div>
                         <h3 class="mb-1 text-sm font-semibold text-gray-800 2xl:text-base 3xl:text-[17px]">{{ $step['title'] }}</h3>
-                        <p class="text-xs leading-relaxed text-gray-400 2xl:text-[13px] 3xl:text-sm">{!! $step['desc'] !!}</p>
+                        <p class="text-xs leading-relaxed text-gray-500 2xl:text-[13px] 3xl:text-sm">{!! $step['desc'] !!}</p>
                     </div>
                 </div>
             @endforeach
@@ -276,10 +276,10 @@
                 <div class="flex items-center justify-between border-b border-gray-100 px-6 py-5 2xl:px-7 2xl:py-6 3xl:px-8">
                     <div>
                         <h3 class="text-sm font-semibold text-gray-800">Recent Arrivals</h3>
-                        <p class="text-xs text-gray-400 mt-0.5">Latest check-ins today</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Latest check-ins today</p>
                     </div>
                     <span
-                        class="inline-flex items-center gap-1.5 text-[11px] font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                        class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block"></span>
                         Live
                     </span>
@@ -291,16 +291,16 @@
                         <thead>
                             <tr class="border-b border-gray-50 bg-gray-50/60">
                                 <th
-                                    class="px-6 py-3 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Code</th>
                                 <th
-                                    class="px-6 py-3 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Customer</th>
                                 <th
-                                    class="px-6 py-3 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Product</th>
                                 <th
-                                    class="px-6 py-3 text-right text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Time</th>
                             </tr>
                         </thead>
@@ -325,7 +325,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-6 py-12 text-sm text-center text-gray-400">No recent
+                                    <td colspan="4" class="px-6 py-12 text-sm text-center text-gray-500">No recent
                                         arrivals.</td>
                                 </tr>
                             @endforelse
@@ -339,13 +339,13 @@
                         <div class="flex items-center justify-between px-5 py-4">
                             <div class="flex items-center gap-3">
                                 <span
-                                    class="inline-flex items-center px-2 py-1 text-[11px] font-mono font-semibold text-blue-700 bg-blue-50 rounded-lg">
+                                    class="inline-flex items-center px-2 py-1 text-xs font-mono font-semibold text-blue-700 bg-blue-50 rounded-lg">
                                     #{{ $recent->booking_code }}
                                 </span>
                                 <div>
                                     <p class="text-xs font-semibold text-gray-700">
                                         {{ $recent->customer->contacts->first()->name ?? 'Guest' }}</p>
-                                    <p class="text-[11px] text-gray-400">
+                                    <p class="text-xs text-gray-500">
                                         {{ $recent->products->first()?->product_name ?? '-' }}</p>
                                 </div>
                             </div>
@@ -353,7 +353,7 @@
                                 class="text-xs font-semibold text-gray-500">{{ $recent->arrival_time->format('H:i') }}</span>
                         </div>
                     @empty
-                        <div class="px-5 py-10 text-sm text-center text-gray-400">No recent arrivals.</div>
+                        <div class="px-5 py-10 text-sm text-center text-gray-500">No recent arrivals.</div>
                     @endforelse
                 </div>
             </div>

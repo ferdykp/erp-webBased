@@ -11,10 +11,10 @@
 
             {{-- HEADER --}}
             <div class="mb-8 text-center">
-                <h2 class="text-2xl font-bold text-gray-800">
+                <h2 class="text-2xl font-bold text-slate-800">
                     Create Account
                 </h2>
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-1 text-sm text-slate-500">
                     Register to start booking services
                 </p>
             </div>
@@ -27,41 +27,41 @@
 
                 {{-- Full Name --}}
                 <div>
-                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                    <label class="block mb-2 text-sm font-medium text-slate-700">
                         Full Name
                     </label>
                     <input type="text" name="name" value="{{ old('name') }}" required
-                        class="w-full px-4 py-3 transition border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                        class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
                         placeholder="Enter your full name">
                 </div>
 
                 {{-- Email --}}
                 <div>
-                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                    <label class="block mb-2 text-sm font-medium text-slate-700">
                         Email Address
                     </label>
                     <input type="email" name="email" value="{{ old('email') }}" required
-                        class="w-full px-4 py-3 transition border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                        class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
                         placeholder="Enter your email">
                 </div>
 
                 {{-- Password --}}
                 <div>
-                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                    <label class="block mb-2 text-sm font-medium text-slate-700">
                         Password
                     </label>
                     <input type="password" name="password" required minlength="12"
-                        class="w-full px-4 py-3 transition border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                        class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
                         placeholder="Minimum 12 characters">
                 </div>
 
                 {{-- Confirm Password --}}
                 <div>
-                    <label class="block mb-2 text-sm font-medium text-gray-700">
+                    <label class="block mb-2 text-sm font-medium text-slate-700">
                         Confirm Password
                     </label>
                     <input type="password" name="password_confirmation" required minlength="12"
-                        class="w-full px-4 py-3 transition border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                        class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
                         placeholder="Re-enter password">
                 </div>
 
@@ -76,7 +76,7 @@
             </form>
 
             {{-- FOOTER --}}
-            <p class="mt-6 text-sm text-center text-gray-500">
+            <p class="mt-6 text-sm text-center text-slate-500">
                 Already have an account?
                 <a href="{{ route('customer.login') }}" class="font-semibold text-blue-600 hover:underline">
                     Login here

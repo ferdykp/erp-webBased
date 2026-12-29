@@ -25,7 +25,7 @@
                 <h3 class="text-base font-black tracking-wider uppercase text-slate-800">
                     <i class="mr-2 text-indigo-500 fa-solid fa-route"></i>Standard Operating Procedure (SOP) Flow
                 </h3>
-                <p class="mt-1 text-xs text-slate-400">Follow these sequential steps in the sidebar navigation to process
+                <p class="mt-1 text-xs text-slate-500">Follow these sequential steps in the sidebar navigation to process
                     incoming consignments:</p>
             </div>
 
@@ -35,10 +35,10 @@
                         class="absolute text-4xl font-black transition-colors select-none right-3 top-2 text-slate-100 group-hover:text-slate-200/50">
                         01</div>
                     <span
-                        class="px-2 py-0.5 text-[9px] font-black tracking-wider uppercase rounded-md bg-purple-100 text-purple-700">Step
+                        class="px-2 py-0.5 text-xs font-black tracking-wider uppercase rounded-md bg-purple-100 text-purple-700">Step
                         1</span>
                     <h4 class="mt-2 text-xs font-black text-slate-800">1. Process Parameter</h4>
-                    <p class="mt-1 text-[11px] font-medium leading-relaxed text-slate-500">
+                    <p class="mt-1 text-xs font-medium leading-relaxed text-slate-500">
                         Configure baseline controls including production line allocation, target dose ($kGy$), beam speed
                         ($m/s$), loading mode, and frequency ($Hz$).
                     </p>
@@ -49,10 +49,10 @@
                         class="absolute text-4xl font-black transition-colors select-none right-3 top-2 text-slate-100 group-hover:text-slate-200/50">
                         02</div>
                     <span
-                        class="px-2 py-0.5 text-[9px] font-black tracking-wider uppercase rounded-md bg-amber-100 text-amber-700">Step
+                        class="px-2 py-0.5 text-xs font-black tracking-wider uppercase rounded-md bg-amber-100 text-amber-700">Step
                         2</span>
                     <h4 class="mt-2 text-xs font-black text-slate-800">2. Batch Queue</h4>
-                    <p class="mt-1 text-[11px] font-medium leading-relaxed text-slate-500">
+                    <p class="mt-1 text-xs font-medium leading-relaxed text-slate-500">
                         The holding bay queue. Review pending jobs and click <strong class="text-blue-600">"Start
                             Irradiation"</strong> once pallets are physically staged to dispatch them.
                     </p>
@@ -63,10 +63,10 @@
                         class="absolute text-4xl font-black transition-colors select-none right-3 top-2 text-slate-100 group-hover:text-slate-200/50">
                         03</div>
                     <span
-                        class="px-2 py-0.5 text-[9px] font-black tracking-wider uppercase rounded-md bg-blue-100 text-blue-700">Step
+                        class="px-2 py-0.5 text-xs font-black tracking-wider uppercase rounded-md bg-blue-100 text-blue-700">Step
                         3</span>
                     <h4 class="mt-2 text-xs font-black text-slate-800">3. In Irradiation</h4>
-                    <p class="mt-1 text-[11px] font-medium leading-relaxed text-slate-500">
+                    <p class="mt-1 text-xs font-medium leading-relaxed text-slate-500">
                         Live monitoring console. Lists all active runs currently executing inside the Electron Beam machine
                         room in real-time.
                     </p>
@@ -77,10 +77,10 @@
                         class="absolute text-4xl font-black transition-colors select-none right-3 top-2 text-slate-100 group-hover:text-slate-200/50">
                         04</div>
                     <span
-                        class="px-2 py-0.5 text-[9px] font-black tracking-wider uppercase rounded-md bg-emerald-100 text-emerald-700">Step
+                        class="px-2 py-0.5 text-xs font-black tracking-wider uppercase rounded-md bg-emerald-100 text-emerald-700">Step
                         4</span>
                     <h4 class="mt-2 text-xs font-black text-slate-800">4. Finish Irradiation</h4>
-                    <p class="mt-1 text-[11px] font-medium leading-relaxed text-slate-500">
+                    <p class="mt-1 text-xs font-medium leading-relaxed text-slate-500">
                         Conclude the run by clicking <strong class="text-emerald-600">"Finish"</strong>. Complete the
                         required Quality Assurance logs (actual dose metrics, indicator changes, and defects).
                     </p>
@@ -119,7 +119,7 @@
                         class="p-2 w-10 h-10 flex items-center justify-center bg-{{ $stat['color'] }}-50 text-{{ $stat['color'] }}-600 rounded-xl group-hover:bg-{{ $stat['color'] }}-600 group-hover:text-white transition-colors">
                         <i class="fa-solid {{ $stat['icon'] }}"></i>
                     </div>
-                    <h3 class="mt-4 text-xs font-bold tracking-widest text-gray-400 uppercase">{{ $stat['label'] }}</h3>
+                    <h3 class="mt-4 text-xs font-bold tracking-widest text-gray-500 uppercase">{{ $stat['label'] }}</h3>
                     <p class="mt-1 text-3xl font-black text-gray-800">{{ $stat['count'] }}</p>
                 </div>
             @endforeach
@@ -175,18 +175,18 @@
                     {{-- Product Metadata & Milestone Status Tracking --}}
                     <div class="flex flex-wrap items-center gap-6 pr-2 md:gap-8">
                         <div class="text-left md:text-right">
-                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">Product Description
+                            <p class="text-xs font-black text-slate-500 uppercase tracking-wider">Product Description
                             </p>
                             <p class="text-sm font-bold text-slate-700">{{ $product->product_name ?? '-' }}</p>
                         </div>
                         <div class="text-left md:text-right">
-                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">Total Mass/Qty</p>
+                            <p class="text-xs font-black text-slate-500 uppercase tracking-wider">Total Mass/Qty</p>
                             <p class="text-sm font-bold text-slate-700">
                                 {{ $totalProductQty }} {{ $unit }}
                             </p>
                         </div>
                         <div class="text-left md:text-right">
-                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">Inward Date</p>
+                            <p class="text-xs font-black text-slate-500 uppercase tracking-wider">Inward Date</p>
                             <p class="text-sm font-bold text-slate-700">
                                 {{ $booking->created_at ? $booking->created_at->format('d/m/Y') : '-' }}
                             </p>
@@ -196,20 +196,20 @@
                         <div class="flex items-center pl-2 border-l border-slate-100">
                             @if ($booking->status === 'approved')
                                 <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-black tracking-wider text-amber-600 uppercase bg-amber-50 rounded-xl">
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black tracking-wider text-amber-600 uppercase bg-amber-50 rounded-xl">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                                     Batches In Queue
                                 </span>
                             @elseif($booking->status === 'processing')
                                 <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-black tracking-wider text-blue-600 uppercase bg-blue-50 rounded-xl">
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black tracking-wider text-blue-600 uppercase bg-blue-50 rounded-xl">
                                     <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
                                     On Progress
                                 </span>
                             @else
                                 <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-black tracking-wider text-emerald-600 uppercase bg-emerald-50 rounded-xl">
-                                    <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black tracking-wider text-emerald-600 uppercase bg-emerald-50 rounded-xl">
+                                    <i class="fa-solid fa-circle-check text-xs"></i>
                                     Completed (QA Passed)
                                 </span>
                             @endif
@@ -226,7 +226,7 @@
                         <i class="text-3xl fa-solid fa-radiation text-slate-300"></i>
                     </div>
                     <h3 class="text-xl font-black text-slate-600">No Active Orders Found</h3>
-                    <p class="max-w-md text-sm text-slate-400">
+                    <p class="max-w-md text-sm text-slate-500">
                         Consignments with an <strong>Approved</strong> or <strong>Processing</strong> lifecycle status will
                         appear here for oversight.
                     </p>

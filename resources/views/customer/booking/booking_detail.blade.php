@@ -1,7 +1,7 @@
 <div data-ui-modal role="dialog" aria-modal="true" tabindex="-1" id="orderDetailModal"
     class="fixed inset-0 z-[150] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div
-        class="bg-white w-full max-w-5xl rounded-[2.5rem] shadow-2xl relative max-h-[90vh] flex flex-col overflow-hidden">
+        class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl relative max-h-[90vh] flex flex-col overflow-hidden">
 
         <div class="px-6 pt-10 pb-6 border-b md:px-12 border-slate-50 shrink-0">
             <div class="flex items-center justify-between mb-6">
@@ -11,8 +11,8 @@
                             id="display_booking_code" class="text-blue-600"></span></p>
                 </div>
                 <button data-modal-dismiss type="button" onclick="closeOrderDetailModal()"
-                    class="p-3 transition-all bg-slate-50 hover:bg-red-50 rounded-2xl">
-                    <i class="fa-solid fa-xmark text-slate-400"></i>
+                    class="p-3 transition-all bg-slate-50 hover:bg-red-50 rounded-2xl" aria-label="Close">
+                    <i class="fa-solid fa-xmark text-slate-500"></i>
                 </button>
             </div>
 
@@ -21,14 +21,14 @@
                     <div
                         class="flex items-center justify-center w-10 h-10 font-bold text-white bg-blue-600 rounded-full shadow-lg shadow-blue-100">
                         1</div>
-                    <span class="text-[10px] font-black uppercase text-blue-600">Verify</span>
+                    <span class="text-xs font-black uppercase text-blue-600">Verify</span>
                 </div>
                 <div class="flex-1 h-px bg-slate-100"></div>
                 <div id="step2_indicator" class="flex flex-col items-center gap-2">
                     <div id="step2_circle"
-                        class="flex items-center justify-center w-10 h-10 font-bold transition-all rounded-full bg-slate-100 text-slate-400">
+                        class="flex items-center justify-center w-10 h-10 font-bold transition-all rounded-full bg-slate-100 text-slate-500">
                         2</div>
-                    <span id="step2_text" class="text-[10px] font-black uppercase text-slate-400">Payment</span>
+                    <span id="step2_text" class="text-xs font-black uppercase text-slate-500">Payment</span>
                 </div>
             </div>
         </div>
@@ -64,25 +64,25 @@
                 [&::-webkit-scrollbar-thumb]:rounded-full">
 
                 <div id="content_step1" class="space-y-8">
-                    <div class="p-6 md:p-8 bg-blue-50/40 border border-blue-100 rounded-[2.5rem]">
+                    <div class="p-6 md:p-8 bg-blue-50/40 border border-blue-100 rounded-2xl">
                         <h4 class="mb-6 text-sm font-black tracking-widest uppercase text-slate-800">Data Overview</h4>
                         <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-4 md:gap-6">
                             <div>
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Product</p>
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Product</p>
                                 <p id="check_product_name" class="font-bold text-slate-800">-</p>
                             </div>
                             <div>
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Qty</p>
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Qty</p>
                                 <p class="font-bold text-slate-800"><span id="check_qty">0</span> <span id="check_unit"
                                         class="text-xs uppercase"></span></p>
                             </div>
                             <div>
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Dose</p>
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Dose</p>
                                 <p class="font-bold text-emerald-600"><span id="check_dmin">0</span> - <span
                                         id="check_dmax">0</span> kGy</p>
                             </div>
                             <div>
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Dimension</p>
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Dimension</p>
                                 <p id="check_dimension" class="font-bold text-slate-700">-</p>
                             </div>
                         </div>
@@ -90,36 +90,36 @@
 
                     <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:gap-6">
                         <div class="space-y-1">
-                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Volume/Pcs
+                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Volume/Pcs
                                 (cm³)</label>
                             <input type="text" id="mod_vol_pcs" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Total Volume
+                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Total Volume
                                 (cm³)</label>
                             <input type="text" id="mod_vol_total" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Net Weight/Pcs
+                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Net Weight/Pcs
                                 (kg)</label>
                             <input type="text" id="mod_net_pcs" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Total Net Weight
+                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Total Net Weight
                                 (kg)</label>
                             <input type="text" id="mod_net_total" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Density Gross</label>
+                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Density Gross</label>
                             <input type="text" id="mod_density_gross" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Density Nett</label>
+                            <label class="text-xs font-black text-slate-500 uppercase ml-1">Density Nett</label>
                             <input type="text" id="mod_density_nett" readonly
                                 class="w-full px-4 py-3 font-bold border-none bg-slate-50 rounded-xl text-slate-600 focus:ring-0">
                         </div>
@@ -129,22 +129,22 @@
                         class="flex items-center gap-4 p-6 transition-all border-2 border-dashed cursor-pointer border-slate-100 rounded-3xl hover:border-blue-400">
                         <input type="checkbox" id="confirm_verify"
                             class="w-6 h-6 text-blue-600 rounded-lg focus:ring-0">
-                        <span class="text-xs font-bold text-slate-500">Saya mengonfirmasi data fisik telah sesuai
-                            dengan spesifikasi di atas.</span>
+                        <span class="text-xs font-bold text-slate-500">I confirm the physical goods match
+                            the specifications above.</span>
                     </label>
 
                     <button type="button" onclick="toStep2()"
                         class="w-full py-4 font-black tracking-widest text-white uppercase transition-all bg-blue-600 shadow-xl rounded-2xl hover:bg-blue-700 shadow-blue-100">
-                        Lanjut ke Pembayaran <i class="ml-2 fa-solid fa-arrow-right"></i>
+                        Continue to Payment <i class="ml-2 fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
 
                 <div id="content_step2" class="hidden space-y-6">
-                    <div class="bg-white border-2 border-slate-100 rounded-[2.5rem] overflow-hidden shadow-sm">
+                    <div class="bg-white border-2 border-slate-100 rounded-2xl overflow-hidden shadow-sm">
                         <div class="flex items-center justify-between px-8 py-4 border-b bg-slate-50 border-slate-100">
-                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-500">Rincian
+                            <span class="text-xs font-black uppercase tracking-widest text-slate-500">Rincian
                                 Biaya</span>
-                            <span class="text-[10px] font-bold py-1 px-3 bg-blue-100 text-blue-700 rounded-full">Rp 500
+                            <span class="text-xs font-bold py-1 px-3 bg-blue-100 text-blue-700 rounded-full">Rp 500
                                 / dose*kg</span>
                         </div>
 
@@ -152,21 +152,21 @@
                             <div class="flex items-start justify-between text-slate-600">
                                 <div>
                                     <p class="text-xs font-bold tracking-tighter uppercase">Harga Dasar (Subtotal)</p>
-                                    <p class="text-[10px] text-slate-400 italic">500 × <span id="calc_qty">0</span>
+                                    <p class="text-xs text-slate-500 italic">500 × <span id="calc_qty">0</span>
                                         qty × <span id="calc_nett">0</span> kg × <span id="calc_dmin">0</span> kGy</p>
                                 </div>
                                 <span class="font-bold" id="display_subtotal">Rp 0</span>
                             </div>
 
                             <div class="flex items-center justify-between text-slate-600">
-                                <p class="text-xs font-bold tracking-tighter uppercase text-slate-400">Pajak (PPN 11%)
+                                <p class="text-xs font-bold tracking-tighter uppercase text-slate-500">Pajak (PPN 11%)
                                 </p>
-                                <span class="font-bold text-slate-400" id="display_tax">Rp 0</span>
+                                <span class="font-bold text-slate-500" id="display_tax">Rp 0</span>
                             </div>
 
                             <div
                                 class="flex items-center justify-between pt-4 border-t-2 border-dashed border-slate-100">
-                                <p class="text-sm font-black tracking-widest uppercase text-slate-800">Total Bayar</p>
+                                <p class="text-sm font-black tracking-widest uppercase text-slate-800">Total Due</p>
                                 <h4 class="text-3xl font-black text-blue-600" id="display_total_price">Rp 0</h4>
                             </div>
                         </div>
@@ -174,14 +174,14 @@
 
                     <div class="p-6 border bg-slate-50 rounded-3xl border-slate-100">
                         <label
-                            class="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-4 block text-center">Gunakan
-                            PPN dalam perhitungan?</label>
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest mb-4 block text-center">Include
+                            VAT (PPN) in the total?</label>
                         <div class="flex gap-4">
                             <label
                                 class="flex-1 relative flex items-center justify-center p-3 border-2 bg-white rounded-2xl cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 transition-all shadow-sm">
                                 <input type="radio" name="use_ppn" value="0" checked
                                     onchange="calculatePrice()" class="absolute opacity-0">
-                                <span class="text-sm font-black text-slate-500">TANPA PPN</span>
+                                <span class="text-sm font-black text-slate-500">NO VAT</span>
                             </label>
                             <label
                                 class="flex-1 relative flex items-center justify-center p-3 border-2 bg-white rounded-2xl cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 transition-all shadow-sm">
@@ -199,9 +199,8 @@
                                 <i class="fa-solid fa-wallet"></i>
                             </div>
                             <div>
-                                <h4 class="text-sm font-black tracking-tight uppercase text-slate-800">Status
-                                    Pembayaran</h4>
-                                <p class="text-[10px] text-slate-500">Tentukan status invoice pesanan ini.</p>
+                                <h4 class="text-sm font-black tracking-tight uppercase text-slate-800">Payment Status</h4>
+                                <p class="text-xs text-slate-500">Set the invoice status for this order.</p>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -209,22 +208,22 @@
                                 class="relative flex items-center gap-3 p-4 border-2 bg-white rounded-2xl cursor-pointer hover:border-blue-500 transition-all has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/50">
                                 <input type="radio" name="payment_status" value="unpaid" checked
                                     class="absolute opacity-0">
-                                <i class="fa-solid fa-clock text-slate-400"></i>
+                                <i class="fa-solid fa-clock text-slate-500"></i>
                                 <div class="flex flex-col">
-                                    <span class="font-black text-slate-800 uppercase text-[10px]">Bayar Nanti</span>
+                                    <span class="font-black text-slate-800 uppercase text-xs">Pay Later</span>
                                     <span
-                                        class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Invoicing</span>
+                                        class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Invoicing</span>
                                 </div>
                             </label>
                             <label
                                 class="relative flex items-center gap-3 p-4 border-2 bg-white rounded-2xl cursor-pointer hover:border-blue-500 transition-all has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/50">
                                 <input type="radio" name="payment_status" value="paid"
                                     class="absolute opacity-0">
-                                <i class="fa-solid fa-check-double text-slate-400"></i>
+                                <i class="fa-solid fa-check-double text-slate-500"></i>
                                 <div class="flex flex-col">
-                                    <span class="font-black text-slate-800 uppercase text-[10px]">Sudah Bayar</span>
+                                    <span class="font-black text-slate-800 uppercase text-xs">Paid</span>
                                     <span
-                                        class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Lunas</span>
+                                        class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Settled</span>
                                 </div>
                             </label>
                         </div>
@@ -232,10 +231,9 @@
 
                     <div class="flex flex-col gap-4 pt-4 md:flex-row">
                         <button type="button" onclick="toStep1()"
-                            class="flex-1 py-4 font-bold tracking-widest uppercase transition-all bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200">Kembali</button>
+                            class="flex-1 py-4 font-bold tracking-widest uppercase transition-all bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200">Back</button>
                         <button type="submit"
-                            class="flex-[2] py-4 bg-blue-600 text-white rounded-2xl font-black uppercase tracking-widest hover:bg-blue-700 shadow-xl shadow-blue-100 transition-all">Save
-                            Order Sekarang</button>
+                            class="flex-[2] py-4 bg-blue-600 text-white rounded-2xl font-black uppercase tracking-widest hover:bg-blue-700 shadow-xl shadow-blue-100 transition-all">Save Order</button>
                     </div>
                 </div>
             </div>
@@ -288,8 +286,9 @@
         const prodName = document.getElementById('in_product_name');
         const qtyInput = document.getElementById('in_qty');
 
-        if (!customer.value || !prodName.value || !qtyInput.value) {
-            alert("Enter the customer, product name and quantity.");
+        const missing = [customer, prodName, qtyInput].find(el => !el.value);
+        if (missing) {
+            window.flagField(missing.type === 'hidden' ? prodName : missing, "Enter the customer, product name and quantity.");
             return;
         }
 
@@ -390,7 +389,7 @@
 
     function toStep2() {
         if (!document.getElementById('confirm_verify').checked) {
-            alert("Harap centang konfirmasi data!");
+            window.flagField(document.getElementById('confirm_verify'), "Please tick the data confirmation box.");
             return;
         }
         calculatePrice();
@@ -398,8 +397,8 @@
         document.getElementById('content_step2').classList.remove('hidden');
 
         document.getElementById('step2_circle').classList.replace('bg-slate-100', 'bg-blue-600');
-        document.getElementById('step2_circle').classList.replace('text-slate-400', 'text-white');
-        document.getElementById('step2_text').classList.replace('text-slate-400', 'text-blue-600');
+        document.getElementById('step2_circle').classList.replace('text-slate-500', 'text-white');
+        document.getElementById('step2_text').classList.replace('text-slate-500', 'text-blue-600');
     }
 
     function toStep1() {
@@ -407,8 +406,8 @@
         document.getElementById('content_step1').classList.remove('hidden');
 
         document.getElementById('step2_circle').classList.replace('bg-blue-600', 'bg-slate-100');
-        document.getElementById('step2_circle').classList.replace('text-white', 'text-slate-400');
-        document.getElementById('step2_text').classList.replace('text-blue-600', 'text-slate-400');
+        document.getElementById('step2_circle').classList.replace('text-white', 'text-slate-500');
+        document.getElementById('step2_text').classList.replace('text-blue-600', 'text-slate-500');
     }
 
     function closeOrderDetailModal() {

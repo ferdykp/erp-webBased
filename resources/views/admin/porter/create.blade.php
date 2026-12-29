@@ -7,13 +7,13 @@
         {{-- BACK LINK & HEADER --}}
         <div>
             <a href="{{ route('admin.porter.index') }}"
-                class="inline-flex items-center gap-1.5 text-[10px] font-bold text-slate-400 hover:text-indigo-600 uppercase tracking-widest transition-colors mb-3">
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 uppercase tracking-widest transition-colors mb-3">
                 <i class="fa-solid fa-arrow-left"></i> Back to Fleet Directory
             </a>
             <h2 class="text-2xl font-black tracking-tight text-slate-800">
                 Onboard <span class="text-indigo-600">New Porter</span>
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">Initialize profile records for ground handling operators.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Initialize profile records for ground handling operators.</p>
         </div>
 
         {{-- FORM CARD --}}
@@ -23,37 +23,37 @@
 
                 {{-- Input: Name --}}
                 <div class="space-y-1.5">
-                    <label for="name" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <label for="name" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Full Name <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-                            <i class="fa-solid fa-user text-slate-400 text-[11px]"></i>
+                            <i class="fa-solid fa-user text-slate-500 text-xs"></i>
                         </span>
                         <input type="text" name="name" id="name" value="{{ old('name') }}" required
                             placeholder="e.g., John Doe"
                             class="w-full pl-9 pr-4 py-2 text-xs font-semibold border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all shadow-2xs @error('name') border-rose-400 bg-rose-50/10 focus:ring-rose-500/10 @else border-slate-200 @enderror">
                     </div>
                     @error('name')
-                        <p class="text-[10px] text-rose-500 font-medium">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 font-medium">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Input: Phone --}}
                 <div class="space-y-1.5">
-                    <label for="phone" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <label for="phone" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Phone Number
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-                            <i class="fa-solid fa-phone text-slate-400 text-[11px]"></i>
+                            <i class="fa-solid fa-phone text-slate-500 text-xs"></i>
                         </span>
                         <input type="text" name="phone" id="phone" value="{{ old('phone') }}"
                             placeholder="e.g., +628123456789"
                             class="w-full pl-9 pr-4 py-2 text-xs font-mono font-semibold border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all shadow-2xs @error('phone') border-rose-400 bg-rose-50/10 focus:ring-rose-500/10 @else border-slate-200 @enderror">
                     </div>
                     @error('phone')
-                        <p class="text-[10px] text-rose-500 font-medium">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 font-medium">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -69,7 +69,7 @@
                         <label for="is_active" class="block text-xs font-bold cursor-pointer select-none text-slate-700">
                             Immediate Deployment Status
                         </label>
-                        <p class="text-[10px] text-slate-400 leading-normal mt-0.5">
+                        <p class="text-xs text-slate-500 leading-normal mt-0.5">
                             If enabled, this porter will be flagged as **Active** and made available for assignment logs
                             across active manifests instantly.
                         </p>

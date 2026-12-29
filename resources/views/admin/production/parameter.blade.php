@@ -44,20 +44,20 @@
                         <span class="text-xs font-bold md:text-sm text-slate-700">{{ $line->name }}</span>
                         <div class="flex items-center gap-1.5">
                             <button onclick="openEditMachineModal({{ $line->id }}, @js($line->name))"
-                                class="w-7 h-7 flex items-center justify-center text-amber-600 bg-amber-50 rounded-lg hover:bg-amber-600 hover:text-white transition-all text-[10px]">
+                                class="w-7 h-7 flex items-center justify-center text-amber-600 bg-amber-50 rounded-lg hover:bg-amber-600 hover:text-white transition-all text-xs" aria-label="Edit">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
                             <form action="{{ route('admin.production-lines.destroy', $line) }}" method="POST" class="inline-block m-0">
                                 @csrf @method('DELETE')
                                 <button type="submit"
-                                    class="w-7 h-7 flex items-center justify-center text-red-600 bg-red-50 rounded-lg hover:bg-red-600 hover:text-white transition-all text-[10px]">
+                                    class="w-7 h-7 flex items-center justify-center text-red-600 bg-red-50 rounded-lg hover:bg-red-600 hover:text-white transition-all text-xs" aria-label="Delete">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </form>
                         </div>
                     </div>
                 @empty
-                    <p class="text-sm italic text-slate-400">No machines registered yet.</p>
+                    <p class="text-sm italic text-slate-500">No machines registered yet.</p>
                 @endforelse
             </div>
         </div>
@@ -70,7 +70,7 @@
 
             @if ($bookings->isEmpty())
                 <div class="py-12 text-center">
-                    <p class="text-sm font-medium text-slate-400">No bookings found with Approved status.</p>
+                    <p class="text-sm font-medium text-slate-500">No bookings found with Approved status.</p>
                 </div>
             @else
                 {{-- Mobile View: Cards --}}
@@ -92,20 +92,20 @@
                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                                 <div>
                                     <p class="text-xs font-black text-blue-600">#{{ $booking->booking_code }}</p>
-                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
+                                    <p class="text-xs font-bold text-slate-500 uppercase tracking-tight">
                                         {{ $booking->customer->contacts->first()->name ?? 'Guest' }}</p>
                                 </div>
                                 <span
-                                    class="px-2 py-1 text-[9px] font-black bg-white border border-slate-200 rounded-lg text-slate-500 uppercase">{{ $booking->status }}</span>
+                                    class="px-2 py-1 text-xs font-black bg-white border border-slate-200 rounded-lg text-slate-500 uppercase">{{ $booking->status }}</span>
                             </div>
                             <div class="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                                 <div>
-                                    <p class="text-[9px] font-black text-slate-400 uppercase">Product</p>
+                                    <p class="text-xs font-black text-slate-500 uppercase">Product</p>
                                     <p class="text-xs font-bold truncate text-slate-700">{{ $product->product_name ?? '-' }}
                                     </p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="text-[9px] font-black text-slate-400 uppercase">Qty / Finished</p>
+                                    <p class="text-xs font-black text-slate-500 uppercase">Qty / Finished</p>
                                     <p class="text-xs font-bold text-slate-700">{{ $totalProductQty }} / <span
                                             class="text-blue-600">{{ $totalSplitQty }}</span> {{ $unit }}</p>
                                 </div>
@@ -128,7 +128,7 @@
                 <div class="hidden overflow-x-auto lg:block">
                     <table class="app-data-table w-full text-left border-separate border-spacing-y-3">
                         <thead>
-                            <tr class="text-[10px] font-black tracking-[0.18em] text-slate-400 uppercase">
+                            <tr class="text-xs font-black tracking-[0.18em] text-slate-500 uppercase">
                                 <th class="px-6 py-3">Booking</th>
                                 <th class="px-6 py-3">Customer</th>
                                 <th class="px-6 py-3">Product</th>
@@ -156,7 +156,7 @@
                                 <tr class="transition-colors bg-white border shadow-sm group hover:bg-slate-50">
                                     <td class="px-6 py-4 border-l border-y border-slate-100 rounded-l-2xl">
                                         <p class="text-sm font-black text-slate-800">#{{ $booking->booking_code }}</p>
-                                        <p class="text-[11px] font-bold text-slate-400 uppercase">{{ $booking->status }}
+                                        <p class="text-xs font-bold text-slate-500 uppercase">{{ $booking->status }}
                                         </p>
                                     </td>
                                     <td class="px-6 py-4 border-y border-slate-100">
@@ -183,7 +183,7 @@
                                             data-product-name="{{ $product->product_name ?? '-' }}"
                                             data-remaining="{{ $manageableQty }}" data-unit="{{ $unit }}"
                                             data-pending-batches='@json($pendingBatches)'
-                                            class="inline-flex items-center gap-2 px-4 py-2.5 text-[10px] font-black text-blue-600 uppercase border-2 border-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all active:scale-95">
+                                            class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-black text-blue-600 uppercase border-2 border-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all active:scale-95">
                                             <i class="fa-solid fa-sliders"></i>
                                             Input Parameter
                                         </button>
@@ -210,7 +210,7 @@
                         @method('PUT')
                     @endif
                     <div class="mb-6">
-                        <label class="block mb-2 text-[10px] font-black uppercase text-slate-400">Machine Name</label>
+                        <label class="block mb-2 text-xs font-black uppercase text-slate-500">Machine Name</label>
                         <input type="text" name="name" id="{{ $key }}MachineName" required
                             placeholder='e.g., "Machine 1"'
                             class="w-full px-6 py-4 text-sm font-bold border-none bg-slate-50 rounded-2xl focus:ring-2 focus:ring-blue-500">
@@ -244,7 +244,7 @@
                         </p>
                     </div>
                     <button data-modal-dismiss type="button" onclick="closeUpdateProcessModal()"
-                        class="flex items-center justify-center w-10 h-10 transition rounded-xl bg-slate-100 text-slate-500 hover:bg-red-50 hover:text-red-500">
+                        class="flex items-center justify-center w-10 h-10 transition rounded-xl bg-slate-100 text-slate-500 hover:bg-red-50 hover:text-red-500" aria-label="Close">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -252,19 +252,19 @@
                 {{-- Summary --}}
                 <div class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-100 bg-slate-50/60 p-5 min-[420px]:grid-cols-2 md:grid-cols-3">
                     <div class="col-span-2 md:col-span-1">
-                        <p class="text-[9px] font-black text-slate-400 uppercase">Booking</p>
+                        <p class="text-xs font-black text-slate-500 uppercase">Booking</p>
                         <p id="processBookingCode" class="text-xs font-black text-slate-800">#-</p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black text-slate-400 uppercase">Customer</p>
+                        <p class="text-xs font-black text-slate-500 uppercase">Customer</p>
                         <p id="processCustomerName" class="text-xs font-bold truncate text-slate-700">-</p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-black text-slate-400 uppercase">Product</p>
+                        <p class="text-xs font-black text-slate-500 uppercase">Product</p>
                         <p id="processProductName" class="text-xs font-bold truncate text-slate-700">-</p>
                     </div>
                     <div class="col-span-2 pt-3 border-t md:col-span-3 border-slate-200/50">
-                        <p id="processRemainingInfo" class="text-[10px] font-bold text-amber-600"></p>
+                        <p id="processRemainingInfo" class="text-xs font-bold text-amber-600"></p>
                     </div>
                 </div>
 
@@ -275,7 +275,7 @@
 
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         <div class="sm:col-span-2">
-                            <label class="block mb-1.5 text-[9px] font-black text-slate-400 uppercase">Production
+                            <label class="block mb-1.5 text-xs font-black text-slate-500 uppercase">Production
                                 Line</label>
                             <select name="production_line_id"
                                 class="w-full px-4 py-3.5 text-xs font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500"
@@ -287,21 +287,21 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block mb-1.5 text-[9px] font-black text-slate-400 uppercase">Target Dose
+                            <label class="block mb-1.5 text-xs font-black text-slate-500 uppercase">Target Dose
                                 (kGy)</label>
                             <input type="number" step="0.0001" name="target_dose" placeholder="0.0000"
                                 class="w-full px-4 py-3.5 text-xs font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500"
                                 required>
                         </div>
                         <div>
-                            <label class="block mb-1.5 text-[9px] font-black text-slate-400 uppercase">Beam Speed
+                            <label class="block mb-1.5 text-xs font-black text-slate-500 uppercase">Beam Speed
                                 (m/s)</label>
                             <input type="number" step="0.0001" name="beam_speed" placeholder="0.0000"
                                 class="w-full px-4 py-3.5 text-xs font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500"
                                 required>
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="block mb-1.5 text-[9px] font-black text-slate-400 uppercase">Loading Mode</label>
+                            <label class="block mb-1.5 text-xs font-black text-slate-500 uppercase">Loading Mode</label>
                             <select name="loading_mode"
                                 class="w-full px-4 py-3.5 text-xs font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500"
                                 required>
@@ -311,13 +311,13 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block mb-1.5 text-[9px] font-black text-slate-400 uppercase">Frequency</label>
+                            <label class="block mb-1.5 text-xs font-black text-slate-500 uppercase">Frequency</label>
                             <input type="number" step="0.0001" name="freq" placeholder="20"
                                 class="w-full px-4 py-3.5 text-xs font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500"
                                 required>
                         </div>
                         <div>
-                            <label class="block mb-1.5 text-[9px] font-black text-slate-400 uppercase">Scan Gear</label>
+                            <label class="block mb-1.5 text-xs font-black text-slate-500 uppercase">Scan Gear</label>
                             <input type="number" step="1" name="scan_gear" placeholder="1"
                                 class="w-full px-4 py-3.5 text-xs font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500"
                                 required>
@@ -329,16 +329,16 @@
                             <h4 class="text-sm font-black text-slate-800">Production Batch Distribution</h4>
                             <div class="flex flex-wrap items-center gap-2">
                                 <span id="cap_badge"
-                                    class="px-3 py-1.5 text-[9px] font-black bg-slate-100 rounded-lg text-slate-600">
+                                    class="px-3 py-1.5 text-xs font-black bg-slate-100 rounded-lg text-slate-600">
                                     Total: <span id="current_total_display">0</span> / <span
                                         id="total_qty_display">0</span>
                                 </span>
                                 <button type="button" onclick="addAllProductField()"
-                                    class="px-4 py-2 bg-blue-600 text-white text-[9px] font-black uppercase rounded-lg hover:bg-blue-700 transition-all">
+                                    class="px-4 py-2 bg-blue-600 text-white text-xs font-black uppercase rounded-lg hover:bg-blue-700 transition-all">
                                     Add All Product
                                 </button>
                                 <button type="button" onclick="addBatchField()"
-                                    class="px-4 py-2 bg-slate-800 text-white text-[9px] font-black uppercase rounded-lg hover:bg-black transition-all">
+                                    class="px-4 py-2 bg-slate-800 text-white text-xs font-black uppercase rounded-lg hover:bg-black transition-all">
                                     + Add Batch
                                 </button>
                             </div>
@@ -348,12 +348,12 @@
 
                     <div class="flex flex-col gap-3 pt-4 sm:flex-row sm:justify-end">
                         <button data-modal-dismiss type="button" onclick="closeUpdateProcessModal()"
-                            class="px-8 py-4 text-[10px] font-black uppercase transition-all bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200">
+                            class="px-8 py-4 text-xs font-black uppercase transition-all bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200">
                             Cancel
                         </button>
                         <button type="submit" id="submitProcessBtn"
-                            class="px-8 py-4 text-[10px] font-black text-white uppercase transition-all bg-blue-600 shadow-lg rounded-2xl hover:bg-blue-700 active:scale-95 shadow-blue-100 disabled:opacity-50 disabled:cursor-not-allowed">
-                            <i class="mr-2 fa-solid fa-play text-[8px]"></i>
+                            class="px-8 py-4 text-xs font-black text-white uppercase transition-all bg-blue-600 shadow-lg rounded-2xl hover:bg-blue-700 active:scale-95 shadow-blue-100 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="mr-2 fa-solid fa-play text-xs"></i>
                             Start Process
                         </button>
                     </div>
@@ -375,7 +375,7 @@
                 "batch-row p-4 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col sm:flex-row gap-4 items-end transition-all";
             div.innerHTML = `
                 <div class="flex-1 w-full">
-                    <label class="text-[9px] font-black text-slate-400 uppercase mb-1.5 block">Batch Qty</label>
+                    <label class="text-xs font-black text-slate-500 uppercase mb-1.5 block">Batch Qty</label>
                     <input type="number" name="batch_quantities[]" oninput="updateBatchTotal()" step="1" min="1" required 
                         value="${qty}"
                         class="w-full px-4 py-3 text-xs font-bold bg-white border border-slate-200 batch-input rounded-xl focus:ring-2 focus:ring-blue-500">
@@ -409,10 +409,10 @@
             const safeMax = maxQty;
 
             if (inputs.length > 0 && safeTotal === safeMax) {
-                capBadge.className = "px-3 py-1.5 text-[9px] font-black bg-emerald-100 rounded-lg text-emerald-700";
+                capBadge.className = "px-3 py-1.5 text-xs font-black bg-emerald-100 rounded-lg text-emerald-700";
                 if (submitBtn) submitBtn.disabled = false;
             } else {
-                capBadge.className = "px-3 py-1.5 text-[9px] font-black bg-amber-100 rounded-lg text-amber-700";
+                capBadge.className = "px-3 py-1.5 text-xs font-black bg-amber-100 rounded-lg text-amber-700";
                 if (submitBtn) submitBtn.disabled = true;
             }
         }

@@ -13,7 +13,7 @@
                 </div>
                 <div class="flex flex-col">
                     <span class="text-xl font-black leading-none tracking-tighter text-slate-800">E-BEAM</span>
-                    <span class="text-[10px] font-bold tracking-[0.3em] text-blue-600 uppercase leading-none">Nuctech
+                    <span class="text-xs font-bold tracking-[0.3em] text-blue-600 uppercase leading-none">Nuctech
                         System</span>
                 </div>
             </div>
@@ -37,7 +37,7 @@
             <div class="grid items-center gap-16 mx-auto max-w-7xl 2xl:max-w-[1500px] 3xl:max-w-[1680px] lg:grid-cols-2">
                 <div class="order-2 lg:order-1">
                     <div
-                        class="inline-flex items-center gap-2 px-4 py-2 mb-8 text-[11px] font-black tracking-[0.2em] text-blue-600 uppercase bg-blue-50 rounded-full">
+                        class="inline-flex items-center gap-2 px-4 py-2 mb-8 text-xs font-black tracking-[0.2em] text-blue-600 uppercase bg-blue-50 rounded-full">
                         <span class="relative flex w-2 h-2">
                             <span
                                 class="absolute inline-flex w-full h-full bg-blue-400 rounded-full opacity-75 animate-ping"></span>
@@ -82,13 +82,13 @@
                     <div class="flex items-center gap-10 pt-10 mt-16 border-t border-slate-100">
                         <div class="flex flex-col">
                             <span class="text-3xl font-black leading-none text-slate-800">24h Operational</span>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-2">Continuous
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-2">Continuous
                                 Operational Readiness</span>
                         </div>
                         <div class="w-px h-12 bg-slate-200"></div>
                         <div class="flex flex-col">
                             <span class="text-3xl font-black leading-none text-slate-800">99.9% Dose Accuracy</span>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-2">High-Precision
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-2">High-Precision
                                 Dose Control
                                 Accuracy</span>
                         </div>
@@ -116,7 +116,7 @@
                                 <i class="text-2xl fa-solid fa-shield-virus"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1">Status</p>
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Status</p>
                                 <p class="text-sm font-black leading-tight text-slate-900">ISO Certified Sterilization
                                     System</p>
                             </div>
@@ -254,10 +254,10 @@
                 class="flex flex-col items-center justify-between gap-8 mx-auto text-center max-w-7xl 2xl:max-w-[1500px] 3xl:max-w-[1680px] md:flex-row md:text-left">
                 <div class="flex flex-col gap-2">
                     <span class="text-sm font-black tracking-tighter uppercase text-slate-800">NUCTECH IRRADIATION</span>
-                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">© {{ date('Y') }}
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-widest">© {{ date('Y') }}
                         Advanced Irradiation Systems & Digital Operational Management.</p>
                 </div>
-                <div class="flex items-center gap-8 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                <div class="flex items-center gap-8 text-xs font-black text-slate-500 uppercase tracking-[0.2em]">
                     <a href="#" class="transition-colors hover:text-blue-600">Documentation</a>
                     <a href="#" class="transition-colors hover:text-blue-600">Support</a>
                     <a href="#" class="transition-colors hover:text-blue-600">Safety Protocol</a>

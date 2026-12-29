@@ -168,7 +168,7 @@ class CustomerProfileController extends Controller
             );
         });
 
-        return redirect()->route('customer.dashboard')->with('success', 'Profil berhasil dilengkapi.');
+        return redirect()->route('customer.dashboard')->with('success', 'Profile completed.');
     }
 
     /**
@@ -189,7 +189,7 @@ class CustomerProfileController extends Controller
         $customer = $user->customer;
 
         if (!$customer) {
-            return back()->withErrors(['error' => 'Profil customer tidak ditemukan']);
+            return back()->withErrors(['error' => 'Customer profile not found.']);
         }
 
         // ✅ VALIDASI (SUDAH FIX)
@@ -250,7 +250,7 @@ class CustomerProfileController extends Controller
             DB::commit();
 
             return redirect()->route('customer.profile')
-                ->with('success', 'Profil berhasil diperbarui!');
+                ->with('success', 'Profile updated.');
         } catch (\Exception $e) {
             DB::rollBack();
 
@@ -271,7 +271,7 @@ class CustomerProfileController extends Controller
         ]);
 
         Auth::guard('customer')->user()->update(['password' => Hash::make($validated['password'])]);
-        return back()->with('success', 'Password berhasil diperbarui.');
+        return back()->with('success', 'Password updated.');
     }
 
     public function updateAdmin(Request $request, $id)

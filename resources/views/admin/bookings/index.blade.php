@@ -157,7 +157,7 @@
 
         <header class="page-heading-card flex flex-wrap items-start justify-between gap-4">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[.15em] text-slate-400">Operations / Workspace</p>
+                <p class="text-xs font-semibold uppercase tracking-[.15em] text-slate-500">Operations / Workspace</p>
                 <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Order Management</h1>
                 <p class="mt-1 text-sm text-slate-500">Manage customer orders and operational progress in one workspace.</p>
             </div>
@@ -195,7 +195,7 @@
                     <label for="order-search" class="sr-only">Search orders</label>
                     <div class="relative min-w-[200px] flex-1">
                         <i
-                            class="absolute text-xs -translate-y-1/2 fa-solid fa-magnifying-glass left-4 top-1/2 text-slate-400"></i>
+                            class="absolute text-xs -translate-y-1/2 fa-solid fa-magnifying-glass left-4 top-1/2 text-slate-500"></i>
                         <input id="order-search" name="search" type="search" value="{{ $search }}"
                             placeholder="Search orders, customers or products"
                             class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 !pl-12 pr-4 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
@@ -213,7 +213,7 @@
                 <div class="min-w-0 border-r-0 border-slate-100 xl:border-r">
                     <div class="flex items-center justify-between px-5 py-3 border-b border-slate-100">
                         <h2 class="text-sm font-semibold text-slate-800">{{ $tabs[$view] }}</h2>
-                        <span class="text-xs text-slate-400">{{ $bookings->total() }} results</span>
+                        <span class="text-xs text-slate-500">{{ $bookings->total() }} results</span>
                     </div>
                     <div class="max-h-[780px] space-y-0 overflow-y-auto">
                         @forelse($bookings as $booking)
@@ -234,7 +234,7 @@
                                             <p class="text-sm font-medium truncate text-slate-700">{{ $customer }}</p>
                                             <p class="text-xs truncate text-slate-500">Contact:
                                                 {{ $contact ?: 'Not registered' }}</p>
-                                            <p class="text-xs text-slate-400">
+                                            <p class="text-xs text-slate-500">
                                                 {{ $booking->products->first()?->product_name ?? 'No product' }} ·
                                                 {{ $booking->created_at->format('d M Y') }}</p>
                                         </div>
@@ -245,18 +245,18 @@
 
                                             @if (\App\Services\WorkflowState::handedOver($booking))
                                                 <span
-                                                    class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700"><i
+                                                    class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700"><i
                                                         class="fa-solid fa-circle-check"></i> Goods Handed Over</span>
                                             @elseif ($booking->arrival_time !== null || $booking->placementDetails->isNotEmpty())
                                                 <span
                                                     class="inline-flex items-center gap-1.5
-                   text-[11px] font-medium text-emerald-700">
+                   text-xs font-medium text-emerald-700">
 
                                                     <i class="fa-solid fa-check-circle"></i>
                                                     Goods Received
                                                 </span>
                                             @elseif ($booking->status === 'pending')
-                                                <span class="text-[11px] font-medium text-amber-600">
+                                                <span class="text-xs font-medium text-amber-600">
                                                     Awaiting Goods
                                                 </span>
                                             @endif
@@ -354,7 +354,7 @@
                         class="flex min-h-[480px] flex-col items-center justify-center px-6 text-center">
 
                         <div class="flex items-center justify-center h-14 w-14 rounded-2xl bg-slate-100">
-                            <i class="text-xl fa-solid fa-file-lines text-slate-400"></i>
+                            <i class="text-xl fa-solid fa-file-lines text-slate-500"></i>
                         </div>
 
                         <h3 class="mt-5 text-base font-semibold text-slate-900">
@@ -375,7 +375,7 @@
 
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
-                                    <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                                    <p class="text-xs font-semibold uppercase tracking-widest text-slate-500">
                                         Order Details
                                     </p>
 
@@ -465,19 +465,19 @@
                                     <div class="p-4 border rounded-xl border-slate-200">
                                         <dl class="space-y-4 text-sm">
                                             <div>
-                                                <dt class="text-xs text-slate-400">Company</dt>
+                                                <dt class="text-xs text-slate-500">Company</dt>
                                                 <dd class="mt-1 font-semibold text-slate-800" x-text="selected?.customer">
                                                 </dd>
                                             </div>
 
                                             <div>
-                                                <dt class="text-xs text-slate-400">Contact Person</dt>
+                                                <dt class="text-xs text-slate-500">Contact Person</dt>
                                                 <dd class="mt-1 text-slate-700" x-text="selected?.contact">
                                                 </dd>
                                             </div>
 
                                             <div>
-                                                <dt class="text-xs text-slate-400">Email</dt>
+                                                <dt class="text-xs text-slate-500">Email</dt>
                                                 <dd class="mt-1 break-all text-slate-700"
                                                     x-text="display(selected?.email)">
                                                 </dd>
@@ -528,7 +528,7 @@
                                                 <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                                                     :class="selected?.received ?
                                                         'bg-emerald-50 text-emerald-600' :
-                                                        'bg-slate-100 text-slate-400'">
+                                                        'bg-slate-100 text-slate-500'">
 
                                                     <i class="text-xs fa-solid fa-box-open"></i>
                                                 </div>
@@ -573,7 +573,7 @@
                                                 <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                                                     :class="selected?.handedOver ?
                                                         'bg-emerald-50 text-emerald-600' :
-                                                        'bg-slate-100 text-slate-400'">
+                                                        'bg-slate-100 text-slate-500'">
 
                                                     <i class="text-xs fa-solid fa-truck-ramp-box"></i>
                                                 </div>
@@ -612,7 +612,7 @@
                                     <section class="overflow-hidden border rounded-xl border-slate-200">
 
                                         <div class="px-4 py-3 border-b border-slate-100 bg-slate-50">
-                                            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500"
                                                 x-text="'Product ' + (index + 1)">
                                             </p>
 
@@ -628,7 +628,7 @@
 
                                             <div class="grid grid-cols-2 gap-3">
                                                 <div>
-                                                    <p class="text-xs text-slate-400">Quantity</p>
+                                                    <p class="text-xs text-slate-500">Quantity</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900">
                                                         <span x-text="number(product.quantity, 0)"></span>
                                                         <span x-text="product.unit || ''"></span>
@@ -636,21 +636,21 @@
                                                 </div>
 
                                                 <div>
-                                                    <p class="text-xs text-slate-400">Temperature</p>
+                                                    <p class="text-xs text-slate-500">Temperature</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900"
                                                         x-text="display(product.temperature)">
                                                     </p>
                                                 </div>
 
                                                 <div>
-                                                    <p class="text-xs text-slate-400">Minimum Dose</p>
+                                                    <p class="text-xs text-slate-500">Minimum Dose</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900"
                                                         x-text="product.dmin == null ? '—' : number(product.dmin, 4) + ' kGy'">
                                                     </p>
                                                 </div>
 
                                                 <div>
-                                                    <p class="text-xs text-slate-400">Maximum Dose</p>
+                                                    <p class="text-xs text-slate-500">Maximum Dose</p>
                                                     <p class="mt-1 text-sm font-semibold text-slate-900"
                                                         x-text="product.dmax == null ? '—' : number(product.dmax, 4) + ' kGy'">
                                                     </p>
@@ -658,7 +658,7 @@
                                             </div>
 
                                             <div class="pt-3 border-t border-slate-100">
-                                                <p class="text-xs text-slate-400">Dimensions</p>
+                                                <p class="text-xs text-slate-500">Dimensions</p>
                                                 <p class="mt-1 text-sm font-medium text-slate-800"
                                                     x-text="product.dimension ? product.dimension + ' cm' : '—'">
                                                 </p>
@@ -671,14 +671,14 @@
 
                                                 <div class="grid grid-cols-2 gap-3">
                                                     <div>
-                                                        <p class="text-xs text-slate-400">Per Piece</p>
+                                                        <p class="text-xs text-slate-500">Per Piece</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="product.volumePcs == null ? '—' : number(product.volumePcs, 4) + ' cm³'">
                                                         </p>
                                                     </div>
 
                                                     <div>
-                                                        <p class="text-xs text-slate-400">Total</p>
+                                                        <p class="text-xs text-slate-500">Total</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="product.volumeTotal == null ? '—' : number(product.volumeTotal, 4) + ' cm³'">
                                                         </p>
@@ -698,14 +698,14 @@
                                                         </p>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-400">Per Piece</p>
+                                                            <p class="text-xs text-slate-500">Per Piece</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.netPcs == null ? '—' : number(product.netPcs, 4) + ' kg'">
                                                             </p>
                                                         </div>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-400">Total</p>
+                                                            <p class="text-xs text-slate-500">Total</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.netTotal == null ? '—' : number(product.netTotal, 4) + ' kg'">
                                                             </p>
@@ -718,14 +718,14 @@
                                                         </p>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-400">Per Piece</p>
+                                                            <p class="text-xs text-slate-500">Per Piece</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.grossPcs == null ? '—' : number(product.grossPcs, 4) + ' kg'">
                                                             </p>
                                                         </div>
 
                                                         <div>
-                                                            <p class="text-xs text-slate-400">Total</p>
+                                                            <p class="text-xs text-slate-500">Total</p>
                                                             <p class="text-sm font-medium"
                                                                 x-text="product.grossTotal == null ? '—' : number(product.grossTotal, 4) + ' kg'">
                                                             </p>
@@ -741,14 +741,14 @@
 
                                                 <div class="grid grid-cols-2 gap-3">
                                                     <div>
-                                                        <p class="text-xs text-slate-400">Net</p>
+                                                        <p class="text-xs text-slate-500">Net</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="number(product.densityNet, 6)">
                                                         </p>
                                                     </div>
 
                                                     <div>
-                                                        <p class="text-xs text-slate-400">Gross</p>
+                                                        <p class="text-xs text-slate-500">Gross</p>
                                                         <p class="mt-1 text-sm font-medium"
                                                             x-text="number(product.densityGross, 6)">
                                                         </p>
@@ -793,33 +793,33 @@
 
                                         <div class="grid grid-cols-2 gap-4 mt-4">
                                             <div>
-                                                <p class="text-xs text-slate-400">Quantity</p>
+                                                <p class="text-xs text-slate-500">Quantity</p>
                                                 <p class="mt-1 text-sm font-semibold" x-text="number(batch.quantity, 0)">
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p class="text-xs text-slate-400">Frequency</p>
+                                                <p class="text-xs text-slate-500">Frequency</p>
                                                 <p class="mt-1 text-sm font-semibold"
                                                     x-text="batch.frequency == null ? '—' : number(batch.frequency, 4) + ' Hz'">
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p class="text-xs text-slate-400">Beam Speed</p>
+                                                <p class="text-xs text-slate-500">Beam Speed</p>
                                                 <p class="mt-1 text-sm font-semibold"
                                                     x-text="batch.beamSpeed == null ? '—' : number(batch.beamSpeed, 4) + ' m/s'">
                                                 </p>
                                             </div>
 
                                             <div>
-                                                <p class="text-xs text-slate-400">Scan Gear</p>
+                                                <p class="text-xs text-slate-500">Scan Gear</p>
                                                 <p class="mt-1 text-sm font-semibold" x-text="number(batch.scanGear, 4)">
                                                 </p>
                                             </div>
 
                                             <div class="col-span-2">
-                                                <p class="text-xs text-slate-400">Loading Mode</p>
+                                                <p class="text-xs text-slate-500">Loading Mode</p>
                                                 <p class="mt-1 text-sm font-semibold" x-text="display(batch.loadingMode)">
                                                 </p>
                                             </div>
@@ -866,7 +866,7 @@
                 <p class="mb-3 text-xs font-medium leading-relaxed text-slate-600">Order <span id="deleteBookingCode" class="font-bold text-slate-800"></span> and its history will move to Trash.</p>
                 <div class="mb-8 w-full rounded-xl border border-amber-200 bg-amber-50 p-3 text-left text-xs leading-relaxed text-amber-900">
                     <p id="deleteWarehouseImpact" class="font-semibold"></p>
-                    <p class="mt-2">Barang fisik tidak dipindahkan. Stok milik order ini akan dikeluarkan dari catatan gudang dan jumlah slot dihitung ulang; stok order lain tetap tersimpan. Saat order dipulihkan, stok ini akan dicoba dikembalikan ke lokasi semula.</p>
+                    <p class="mt-2">Physical goods are not moved. This order's stock will be removed from warehouse records and slot counts recalculated; other orders' stock is kept. If the order is restored, its stock will be returned to its original location where possible.</p>
                 </div>
                 <div class="flex flex-col w-full gap-3">
                     <form id="deleteForm" data-delete-confirmed="true" method="POST" action="">
@@ -877,7 +877,7 @@
                             Move to Trash</button>
                     </form>
                     <button type="button" data-modal-dismiss onclick="closeDeleteModal()"
-                        class="w-full py-4 text-xs font-black tracking-widest uppercase text-slate-400 bg-slate-50 rounded-2xl active:scale-95">Cancel</button>
+                        class="w-full py-4 text-xs font-black tracking-widest uppercase text-slate-500 bg-slate-50 rounded-2xl active:scale-95">Cancel</button>
                 </div>
             </div>
         </div>
@@ -897,15 +897,15 @@
             const totals = {};
             const locations = new Set();
             (stockRows || []).forEach(row => {
-                const unit = row.unit || 'unit tidak diketahui';
+                const unit = row.unit || 'unknown unit';
                 totals[unit] = (totals[unit] || 0) + Number(row.quantity || 0);
                 if (row.line && row.slot) locations.add(`L${row.line}-S${row.slot}`);
             });
             const quantityText = Object.keys(totals).length
                 ? Object.entries(totals).map(([unit, quantity]) => `${quantity} ${unit}`).join(', ')
-                : 'Tidak ada stok aktif yang tercatat';
-            const locationText = locations.size ? ` Lokasi: ${Array.from(locations).join(', ')}.` : '';
-            document.getElementById('deleteWarehouseImpact').textContent = `Dampak gudang: ${quantityText} akan dikeluarkan dari inventaris aktif.${locationText}`;
+                : 'No active stock recorded';
+            const locationText = locations.size ? ` Location: ${Array.from(locations).join(', ')}.` : '';
+            document.getElementById('deleteWarehouseImpact').textContent = `Warehouse impact: ${quantityText} will be removed from active inventory.${locationText}`;
             document.getElementById('deleteForm').action = @json(route('admin.bookings.destroy', ['id' => '__ID__'])).replace('__ID__',
                 encodeURIComponent(id));
             document.getElementById('deleteBookingCode').innerText = code;

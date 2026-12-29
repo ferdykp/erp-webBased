@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
-    <script>try { if (sessionStorage.getItem('beamCustom.navigationPending') === 'true') document.documentElement.classList.add('navigation-entering'); document.documentElement.classList.toggle('sidebar-collapsed', localStorage.getItem('beamCustom.sidebarCollapsed') !== 'false'); } catch (_) {}</script>
+    <script>try { if (sessionStorage.getItem('beamCustom.navigationPending') === 'true') document.documentElement.classList.add('navigation-entering'); document.documentElement.classList.toggle('sidebar-collapsed', localStorage.getItem('beamCustom.sidebarCollapsed') === 'true'); } catch (_) {}</script>
     <title>Beam Admin - @yield('title')</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
@@ -24,7 +24,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body data-app-ui="{{ request()->routeIs('admin.bookings.create', 'admin.bookings.edit') ? 'protected' : 'standard' }}" class="min-h-[100dvh] overflow-x-hidden bg-slate-50 font-sans text-slate-900 antialiased lg:overflow-hidden" x-data="{ sidebarOpen: false, sidebarCollapsed: localStorage.getItem('beamCustom.sidebarCollapsed') !== 'false' }" @keydown.escape.window="sidebarOpen = false">
+<body data-app-ui="{{ request()->routeIs('admin.bookings.create', 'admin.bookings.edit') ? 'protected' : 'standard' }}" class="min-h-[100dvh] overflow-x-hidden bg-slate-50 font-sans text-slate-900 antialiased lg:overflow-hidden" x-data="{ sidebarOpen: false, sidebarCollapsed: localStorage.getItem('beamCustom.sidebarCollapsed') === 'true' }" @keydown.escape.window="sidebarOpen = false">
     <div class="flex min-h-[100dvh] w-full print:block print:h-auto print:min-h-0 lg:h-[100dvh] lg:overflow-hidden">
         @include('admin.layout.aside')
 

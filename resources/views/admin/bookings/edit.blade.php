@@ -29,7 +29,7 @@
         <div class="page-heading-card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-4">
                 <a href="{{ route('admin.bookings') }}"
-                    class="flex items-center justify-center transition bg-white border h-11 w-11 rounded-xl border-slate-200 text-slate-500 hover:border-blue-200 hover:text-blue-600">
+                    class="flex items-center justify-center transition bg-white border h-11 w-11 rounded-xl border-slate-200 text-slate-500 hover:border-blue-200 hover:text-blue-600" aria-label="Back">
                     <i class="fa-solid fa-arrow-left"></i>
                 </a>
 
@@ -70,15 +70,15 @@
 
                     <div>
                         <h2 class="text-sm font-bold text-amber-950">
-                            Booking sudah memasuki proses operasional
+                            This booking is already in operations
                         </h2>
 
                         <p class="mt-1 text-sm leading-relaxed text-amber-800">
-                            Data customer, produk, quantity, dimensi, berat,
-                            dosis, dan tanggal booking dikunci untuk menjaga
-                            konsistensi Warehouse, Production, dan Quality.
-                            Informasi pembayaran tetap dapat diperbarui oleh
-                            pengguna yang memiliki izin.
+                            Customer, product, quantity, dimensions, weight,
+                            dose and booking date are locked to keep
+                            Warehouse, Production and Quality consistent.
+                            Payment details can still be updated by
+                            authorized users.
                         </p>
                     </div>
                 </div>
@@ -100,11 +100,11 @@
                             </h2>
 
                             <p class="mt-1 text-xs text-slate-500">
-                                Informasi operasional tidak dapat diubah dari halaman ini.
+                                Operational details cannot be changed from this page.
                             </p>
                         </div>
 
-                        <i class="fa-solid fa-lock text-slate-400"></i>
+                        <i class="fa-solid fa-lock text-slate-500"></i>
                     </div>
                 </div>
 
@@ -199,7 +199,7 @@
                             </h2>
 
                             <p class="mt-1 text-xs text-slate-500">
-                                Perbarui harga dan status pembayaran.
+                                Update the price and payment status.
                             </p>
                         </div>
                     </div>
@@ -319,7 +319,7 @@
                                 {{ $booking->booking_code }}
                             </div>
 
-                            <p class="mt-2 text-xs text-slate-400">
+                            <p class="mt-2 text-xs text-slate-500">
                                 Booking code dikelola otomatis oleh sistem.
                             </p>
                         </div>
@@ -491,7 +491,7 @@
 
                         @foreach ([['id' => 'result_vol_pcs', 'label' => 'Volume / Pcs'], ['id' => 'result_vol_total', 'label' => 'Total Volume'], ['id' => 'result_net_total', 'label' => 'Total Nett'], ['id' => 'result_gross_total', 'label' => 'Total Gross'], ['id' => 'result_density_nett', 'label' => 'Density Nett'], ['id' => 'result_density_gross', 'label' => 'Density Gross']] as $metric)
                             <div class="p-4 bg-white border rounded-xl border-slate-200">
-                                <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                     {{ $metric['label'] }}
                                 </p>
 

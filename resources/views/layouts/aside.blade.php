@@ -7,11 +7,11 @@
                     src="{{ asset('img/ebeam-mark.svg') }}" alt="" aria-hidden="true" class="h-7 w-7"></div>
             <div>
                 <p class="text-[15px] font-extrabold tracking-tight text-slate-900">BeamApp</p>
-                <p class="mt-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500">Customer Portal</p>
+                <p class="mt-0.5 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Customer Portal</p>
             </div>
         </a>
         <button @click="sidebarOpen = false"
-            class="inline-flex items-center justify-center text-sm transition-colors bg-white border h-9 w-9 shrink-0 rounded-xl border-slate-200 text-slate-600 hover:bg-slate-50 lg:hidden">
+            class="inline-flex items-center justify-center text-sm transition-colors bg-white border h-9 w-9 shrink-0 rounded-xl border-slate-200 text-slate-600 hover:bg-slate-50 lg:hidden" aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
         </button>
         <button type="button" @click="sidebarCollapsed = !sidebarCollapsed; localStorage.setItem('beamCustom.sidebarCollapsed', sidebarCollapsed ? 'true' : 'false'); document.documentElement.classList.toggle('sidebar-collapsed', sidebarCollapsed)"
@@ -23,7 +23,7 @@
     </div>
 
     <nav class="flex-1 p-3 pt-5 overflow-y-auto">
-        <p class="mb-2 px-3 text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Services</p>
+        <p class="mb-2 px-3 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Services</p>
         <div class="space-y-1">
             <a href="{{ route('customer.dashboard') }}" title="Dashboard"
                 data-compact-label="Home"
@@ -47,7 +47,7 @@
             </a>
         </div>
 
-        <p class="mb-2 mt-7 px-3 text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Account</p>
+        <p class="mb-2 mt-7 px-3 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Account</p>
         <div class="space-y-1">
             <a href="{{ route('customer.profile') }}" title="My Profile"
                 data-compact-label="Profile"

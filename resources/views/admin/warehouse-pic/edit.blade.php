@@ -7,13 +7,13 @@
         {{-- BACK LINK & HEADER --}}
         <div>
             <a href="{{ route('admin.warehouse-pics.index') }}"
-                class="inline-flex items-center gap-1.5 text-[10px] font-bold text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors mb-3">
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-blue-600 uppercase tracking-widest transition-colors mb-3">
                 <i class="fa-solid fa-arrow-left"></i> Back to PIC Directory
             </a>
             <h2 class="text-2xl font-black tracking-tight text-slate-800">
                 Modify <span class="text-blue-600">PIC Profile</span>
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">Update duty schedules and contact access records for warehouse
+            <p class="text-xs text-slate-500 mt-0.5">Update duty schedules and contact access records for warehouse
                 personnel.</p>
         </div>
 
@@ -25,66 +25,66 @@
 
                 {{-- Input: Name --}}
                 <div class="space-y-1.5">
-                    <label for="name" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <label for="name" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Full Name <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-                            <i class="fa-solid fa-user text-slate-400 text-[11px]"></i>
+                            <i class="fa-solid fa-user text-slate-500 text-xs"></i>
                         </span>
                         <input type="text" name="name" id="name" value="{{ old('name', $warehousePic->name) }}"
                             required placeholder="e.g., Alexander Wright"
                             class="w-full pl-9 pr-4 py-2 text-xs font-semibold border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all shadow-2xs {{ $errors->has('name') ? 'border-rose-400 bg-rose-50/10 focus:ring-rose-500/10' : 'border-slate-200' }}">
                     </div>
                     @error('name')
-                        <p class="text-[10px] text-rose-500 font-medium mt-1">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Input: Email --}}
                 <div class="space-y-1.5">
-                    <label for="email" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <label for="email" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Email Address <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-                            <i class="fa-solid fa-envelope text-slate-400 text-[11px]"></i>
+                            <i class="fa-solid fa-envelope text-slate-500 text-xs"></i>
                         </span>
                         <input type="email" name="email" id="email" value="{{ old('email', $warehousePic->email) }}"
                             required placeholder="e.g., email@company.com"
                             class="w-full pl-9 pr-4 py-2 text-xs font-semibold border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all shadow-2xs {{ $errors->has('email') ? 'border-rose-400 bg-rose-50/10 focus:ring-rose-500/10' : 'border-slate-200' }}">
                     </div>
                     @error('email')
-                        <p class="text-[10px] text-rose-500 font-medium mt-1">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Input: Phone --}}
                 <div class="space-y-1.5">
-                    <label for="phone" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <label for="phone" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Phone Number
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-                            <i class="fa-solid fa-phone text-slate-400 text-[11px]"></i>
+                            <i class="fa-solid fa-phone text-slate-500 text-xs"></i>
                         </span>
                         <input type="text" name="phone" id="phone" value="{{ old('phone', $warehousePic->phone) }}"
                             placeholder="e.g., +628123456789"
                             class="w-full pl-9 pr-4 py-2 text-xs font-mono font-semibold border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all shadow-2xs {{ $errors->has('phone') ? 'border-rose-400 bg-rose-50/10 focus:ring-rose-500/10' : 'border-slate-200' }}">
                     </div>
                     @error('phone')
-                        <p class="text-[10px] text-rose-500 font-medium mt-1">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Input: Shift Kerja (Select) --}}
                 <div class="space-y-1.5">
-                    <label for="shift" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <label for="shift" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Operational Work Shift
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none z-10">
-                            <i class="fa-solid fa-clock-rotate-left text-slate-400 text-[11px]"></i>
+                            <i class="fa-solid fa-clock-rotate-left text-slate-500 text-xs"></i>
                         </span>
                         <select name="shift" id="shift"
                             class="w-full py-2 pr-4 text-xs font-semibold transition-all bg-white border appearance-none pl-9 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 shadow-2xs">
@@ -99,12 +99,12 @@
                                 Night (22:00 - 06:00)</option>
                         </select>
                         <span
-                            class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-400 text-[10px]">
+                            class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-500 text-xs">
                             <i class="fa-solid fa-chevron-down"></i>
                         </span>
                     </div>
                     @error('shift')
-                        <p class="text-[10px] text-rose-500 font-medium mt-1">{{ $message }}</p>
+                        <p class="text-xs text-rose-500 font-medium mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -120,7 +120,7 @@
                         <label for="is_active" class="block text-xs font-bold cursor-pointer select-none text-slate-700">
                             Active Account Ledger
                         </label>
-                        <p class="text-[10px] text-slate-400 leading-normal mt-0.5">
+                        <p class="text-xs text-slate-500 leading-normal mt-0.5">
                             Deactivate this profile if the supervisor is on medical leave, transitioning duties, or has
                             revoked facility access.
                         </p>

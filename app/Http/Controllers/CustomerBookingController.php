@@ -34,7 +34,7 @@ class CustomerBookingController extends Controller
         $user = Auth::guard('customer')->user();
         if (!$user?->customer || !$user->customer->profile_completed) {
             return redirect()->route('customer.profile.complete')
-                ->withErrors(['error' => 'Lengkapi profile customer sebelum membuat booking.']);
+                ->withErrors(['error' => 'Complete your customer profile before creating a booking.']);
         }
 
         return view('customer.booking.create');
@@ -44,7 +44,7 @@ class CustomerBookingController extends Controller
         $user = Auth::guard('customer')->user();
         if (!$user?->customer || !$user->customer->profile_completed) {
             return redirect()->route('customer.profile.complete')
-                ->withErrors(['error' => 'Lengkapi profile customer sebelum membuat booking.']);
+                ->withErrors(['error' => 'Complete your customer profile before creating a booking.']);
         }
 
         $validated = $request->validate([
@@ -109,7 +109,7 @@ class CustomerBookingController extends Controller
             return $booking;
         });
 
-        return redirect()->route('customer.dashboard')->with('success', 'Order #' . $booking->booking_code . ' berhasil dibuat.');
+        return redirect()->route('customer.dashboard')->with('success', 'Order #' . $booking->booking_code . ' created.');
     }
 
 

@@ -16,19 +16,19 @@
 <div class="space-y-5">
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div class="p-4 bg-slate-50 rounded-2xl">
-            <p class="text-[9px] font-black tracking-widest uppercase text-slate-400">Booking Code</p>
+            <p class="text-xs font-black tracking-widest uppercase text-slate-500">Booking Code</p>
             <p class="mt-1 text-sm font-black text-slate-800">#{{ $booking->booking_code }}</p>
         </div>
         <div class="p-4 bg-slate-50 rounded-2xl">
-            <p class="text-[9px] font-black tracking-widest uppercase text-slate-400">Type</p>
+            <p class="text-xs font-black tracking-widest uppercase text-slate-500">Type</p>
             <p class="mt-1 text-sm font-black text-slate-800">{{ $booking->booking_type === 'test' ? 'Product Test' : 'Regular Order' }}</p>
         </div>
         <div class="p-4 bg-slate-50 rounded-2xl">
-            <p class="text-[9px] font-black tracking-widest uppercase text-slate-400">Status</p>
+            <p class="text-xs font-black tracking-widest uppercase text-slate-500">Status</p>
             <p class="mt-1 text-sm font-black capitalize text-slate-800">{{ $booking->status }}</p>
         </div>
         <div class="p-4 bg-slate-50 rounded-2xl">
-            <p class="text-[9px] font-black tracking-widest uppercase text-slate-400">Arrival</p>
+            <p class="text-xs font-black tracking-widest uppercase text-slate-500">Arrival</p>
             <p class="mt-1 text-sm font-black text-slate-800">{{ $booking->arrival_time?->format('d M Y H:i') ?? '-' }}</p>
         </div>
     </div>

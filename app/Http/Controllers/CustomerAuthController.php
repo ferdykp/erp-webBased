@@ -110,7 +110,7 @@ class CustomerAuthController extends Controller
 
             DB::commit();
 
-            return redirect()->route('customer.login')->with('success', 'Registrasi Berhasil!');
+            return redirect()->route('customer.login')->with('success', 'Registration successful.');
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Customer registration failed', ['exception' => $e]);

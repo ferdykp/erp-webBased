@@ -7,7 +7,7 @@
         {{-- ═══ TOP BAR: BRANDING & SEARCH ═══ --}}
         <div class="page-heading-card flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-                <nav class="flex mb-2 text-[10px] font-bold tracking-widest text-slate-400 uppercase gap-2">
+                <nav class="flex mb-2 text-xs font-bold tracking-widest text-slate-500 uppercase gap-2">
                     <span>Logistics</span>
                     <span>&middot;</span>
                     <span class="text-blue-600">Inventory Management</span>
@@ -21,7 +21,7 @@
             <div class="flex items-center w-full gap-3 lg:w-auto">
                 <div class="relative min-w-0 flex-1 lg:w-80 lg:flex-none">
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-                        <i class="text-xs fa-solid fa-magnifying-glass text-slate-400"></i>
+                        <i class="text-xs fa-solid fa-magnifying-glass text-slate-500"></i>
                     </span>
                     <input x-model="searchQuery" type="text" placeholder="Filter product or booking code..."
                         class="w-full rounded-xl border border-slate-200 bg-white py-3 !pl-12 pr-4 text-sm font-medium shadow-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
@@ -31,7 +31,7 @@
                     :class="showConfig ? 'bg-slate-800 text-white' :
                         'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'"
                     class="flex items-center gap-2 px-4 py-2 text-xs font-bold transition-all shadow-sm rounded-xl whitespace-nowrap">
-                    <i class="fa-solid fa-sliders text-[11px]"></i>
+                    <i class="fa-solid fa-sliders text-xs"></i>
                     <span>Layout Settings</span>
                 </button>
             </div>
@@ -48,12 +48,12 @@
                 <form action="{{ route('admin.pallets.add-layout') }}" method="POST" class="flex items-end gap-2">
                     @csrf
                     <div class="flex-grow">
-                        <label class="block text-[9px] font-bold text-slate-400 uppercase mb-1">Line No.</label>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Line No.</label>
                         <input type="number" name="line_number" placeholder="e.g., 1" required
                             class="w-full px-3 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     </div>
                     <div class="flex-grow">
-                        <label class="block text-[9px] font-bold text-slate-400 uppercase mb-1">Total Slots</label>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Total Slots</label>
                         <input type="number" name="slot_count" placeholder="e.g., 10" required
                             class="w-full px-3 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     </div>
@@ -70,12 +70,12 @@
                 <form action="{{ route('admin.pallets.generate') }}" method="POST" class="flex items-end gap-2">
                     @csrf
                     <div class="flex-grow">
-                        <label class="block text-[9px] font-bold text-slate-400 uppercase mb-1">Lines Qty</label>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Lines Qty</label>
                         <input type="number" name="lines" value="2"
                             class="w-full px-3 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     </div>
                     <div class="flex-grow">
-                        <label class="block text-[9px] font-bold text-slate-400 uppercase mb-1">Slots/Line</label>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Slots/Line</label>
                         <input type="number" name="slots" value="5"
                             class="w-full px-3 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     </div>
@@ -90,14 +90,14 @@
                     <h4 class="text-xs font-black uppercase text-rose-700 mb-1 flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Danger Zone
                     </h4>
-                    <p class="text-[10px] text-slate-400 leading-tight mb-3">Deletes the current selected line structure if
+                    <p class="text-xs text-slate-500 leading-tight mb-3">Deletes the current selected line structure if
                         there are no items staged inside.</p>
                 </div>
                 <form :action="'/admin/pallets/line/' + activeLine" method="POST">
                     @csrf @method('DELETE')
                     <button type="submit"
                         class="w-full py-1.5 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-600 hover:text-white rounded-lg transition-all text-center">
-                        <i class="fa-solid fa-trash-can mr-1.5 text-[10px]"></i> Delete Line <span
+                        <i class="fa-solid fa-trash-can mr-1.5 text-xs"></i> Delete Line <span
                             x-text="activeLine"></span>
                     </button>
                 </form>
@@ -168,12 +168,12 @@
                                 {{-- Slot Identifier Badge --}}
                                 <div class="flex items-center justify-between pb-2 border-b border-slate-100/70">
                                     <span
-                                        class="text-[10px] font-bold px-2 py-0.5 rounded {{ $totalBoxes > 0 ? 'bg-blue-100 text-blue-700' : 'bg-slate-200 text-slate-600' }} tracking-wide">
+                                        class="text-xs font-bold px-2 py-0.5 rounded {{ $totalBoxes > 0 ? 'bg-blue-100 text-blue-700' : 'bg-slate-200 text-slate-600' }} tracking-wide">
                                         SLOT {{ $slot }}
                                     </span>
                                     <div class="text-right">
                                         <span
-                                            class="text-base font-extrabold {{ $totalBoxes > 0 ? 'text-blue-600' : 'text-slate-400' }}">{{ $contents->groupBy(fn($r) => $r->unit ?? 'unverified unit')->map(fn($rows,$unit) => $rows->sum('quantity').' '.$unit)->implode(', ') ?: '0' }}</span>
+                                            class="text-base font-extrabold {{ $totalBoxes > 0 ? 'text-blue-600' : 'text-slate-500' }}">{{ $contents->groupBy(fn($r) => $r->unit ?? 'unverified unit')->map(fn($rows,$unit) => $rows->sum('quantity').' '.$unit)->implode(', ') ?: '0' }}</span>
 
                                     </div>
                                 </div>
@@ -182,12 +182,12 @@
                                 <div class="my-3 flex-grow overflow-y-auto max-h-20 space-y-1.5 pr-1 no-scrollbar">
                                     @forelse ($contents as $item)
                                         <div class="p-2 bg-white border rounded-lg border-slate-100 shadow-2xs">
-                                            <p class="text-[11px] font-bold text-slate-800 truncate uppercase"
+                                            <p class="text-xs font-bold text-slate-800 truncate uppercase"
                                                 title="{{ $item->product_name }}">
                                                 {{ $item->product_name }}
                                             </p>
                                             <div
-                                                class="flex items-center justify-between text-[9px] font-medium text-slate-400 mt-0.5">
+                                                class="flex items-center justify-between text-xs font-medium text-slate-500 mt-0.5">
                                                 <span class="font-mono">#{{ $item->booking->booking_code }}</span>
                                                 <span
                                                     class="px-1 font-bold rounded text-slate-600 bg-slate-50">{{ $item->quantity }} {{ $item->unit ?? 'unverified unit' }}</span>
@@ -196,8 +196,8 @@
                                     @empty
                                         <div
                                             class="flex flex-col items-center justify-center h-full py-4 text-center text-slate-300">
-                                            <i class="text-[10px] fa-solid fa-box-open mb-1"></i>
-                                            <span class="text-[9px] font-semibold tracking-wider uppercase">Empty
+                                            <i class="text-xs fa-solid fa-box-open mb-1"></i>
+                                            <span class="text-xs font-semibold tracking-wider uppercase">Empty
                                                 Slot</span>
                                         </div>
                                     @endforelse
@@ -205,8 +205,8 @@
 
                                 {{-- Slot Bottom Controls --}}
                                 <div
-                                    class="pt-2 border-t border-slate-100/70 flex items-center justify-between text-[10px]">
-                                    <span class="text-[10px] font-medium text-slate-400">
+                                    class="pt-2 border-t border-slate-100/70 flex items-center justify-between text-xs">
+                                    <span class="text-xs font-medium text-slate-500">
                                         Status: <strong
                                             class="{{ $totalBoxes > 0 ? 'text-blue-600' : 'text-slate-500' }}">{{ $totalBoxes > 0 ? 'Staged' : 'Ready' }}</strong>
                                     </span>
@@ -215,7 +215,7 @@
                                             method="POST">
                                             @csrf @method('DELETE')
                                             <button type="submit"
-                                                class="font-bold transition-colors text-slate-400 hover:text-rose-600">Delete</button>
+                                                class="font-bold transition-colors text-slate-500 hover:text-rose-600">Delete</button>
                                         </form>
                                     @endif
                                 </div>
@@ -225,11 +225,11 @@
                 </div>
                 @empty
                     <div class="flex flex-col items-center justify-center p-16 text-center">
-                        <div class="flex items-center justify-center w-12 h-12 mb-3 rounded-full bg-slate-100 text-slate-400">
+                        <div class="flex items-center justify-center w-12 h-12 mb-3 rounded-full bg-slate-100 text-slate-500">
                             <i class="text-lg fa-solid fa-map-location-dot"></i>
                         </div>
                         <h4 class="text-sm font-bold text-slate-800">No Inventory Footprint Configured</h4>
-                        <p class="max-w-xs mt-1 text-xs text-slate-400">Click on 'Layout Settings' to initialize warehouse
+                        <p class="max-w-xs mt-1 text-xs text-slate-500">Click on 'Layout Settings' to initialize warehouse
                             allocations.</p>
                     </div>
                 @endforelse
@@ -243,7 +243,7 @@
                     <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-50">
                         <div>
                             <h3 class="text-sm font-black tracking-wider uppercase text-slate-800">Product Allocation</h3>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Summary of SKU locations and current volumes</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Summary of SKU locations and current volumes</p>
                         </div>
                         <i class="text-sm text-slate-300 fa-solid fa-boxes-stacked"></i>
                     </div>
@@ -251,7 +251,7 @@
                     <div class="overflow-x-auto max-h-[18rem] no-scrollbar">
                         <table class="app-data-table w-full text-xs text-left">
                             <thead>
-                                <tr class="text-[10px] font-bold text-slate-400 uppercase border-b border-slate-100">
+                                <tr class="text-xs font-bold text-slate-500 uppercase border-b border-slate-100">
                                     <th class="pb-2 pl-2">Product Details</th>
                                     <th class="pb-2">Zone Locations</th>
                                     <th class="pb-2 pr-2 text-right">Volume</th>
@@ -267,7 +267,7 @@
                                     <tr class="transition-colors hover:bg-slate-50/50">
                                         <td class="py-3 pl-2">
                                             <p class="font-bold uppercase text-slate-800">{{ $productName }}</p>
-                                            <p class="text-[10px] text-slate-400">{{ $items->count() }} active zones</p>
+                                            <p class="text-xs text-slate-500">{{ $items->count() }} active zones</p>
                                         </td>
                                         <td class="py-3">
                                             <div class="flex flex-wrap gap-1">
@@ -275,7 +275,7 @@
                                                     @php $p = $gItems->first()->pallet; @endphp
                                                     @if ($p)
                                                         <span
-                                                            class="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-slate-100 text-slate-700 rounded">L{{ $p->line }}-S{{ $p->slot_section }}</span>
+                                                            class="px-1.5 py-0.5 text-xs font-mono font-bold bg-slate-100 text-slate-700 rounded">L{{ $p->line }}-S{{ $p->slot_section }}</span>
                                                     @endif
                                                 @endforeach
                                             </div>
@@ -287,7 +287,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="3"
-                                            class="py-8 text-center text-[10px] text-slate-300 font-bold uppercase tracking-wider">
+                                            class="py-8 text-center text-xs text-slate-300 font-bold uppercase tracking-wider">
                                             No stock data available</td>
                                     </tr>
                                 @endforelse
@@ -304,13 +304,13 @@
                         <div class="flex p-0.5 bg-slate-100 rounded-lg max-w-full overflow-x-auto">
                             <button @click="summaryFilter = 'all'"
                                 :class="summaryFilter === 'all' ? 'bg-white shadow-xs text-slate-900 font-bold' :
-                                    'text-slate-400'"
-                                class="px-2.5 py-1 text-[9px] uppercase rounded-md transition-all">All</button>
+                                    'text-slate-500'"
+                                class="px-2.5 py-1 text-xs uppercase rounded-md transition-all">All</button>
                             @foreach ($lines as $lNum)
                                 <button @click="summaryFilter = '{{ $lNum }}'"
                                     :class="summaryFilter === '{{ $lNum }}' ?
-                                        'bg-white shadow-xs text-slate-900 font-bold' : 'text-slate-400'"
-                                    class="px-2.5 py-1 text-[9px] uppercase rounded-md transition-all whitespace-nowrap">Line
+                                        'bg-white shadow-xs text-slate-900 font-bold' : 'text-slate-500'"
+                                    class="px-2.5 py-1 text-xs uppercase rounded-md transition-all whitespace-nowrap">Line
                                     {{ $lNum }}</button>
                             @endforeach
                         </div>
@@ -319,7 +319,7 @@
                     <div class="overflow-x-auto max-h-[18rem] no-scrollbar">
                         <table class="app-data-table w-full text-xs text-left">
                             <thead>
-                                <tr class="text-[10px] font-bold text-slate-400 uppercase border-b border-slate-100">
+                                <tr class="text-xs font-bold text-slate-500 uppercase border-b border-slate-100">
                                     <th class="pb-2 pl-2">Location ID</th>
                                     <th class="pb-2">Staged SKUs</th>
                                     <th class="pb-2 pr-2 text-right">Load</th>
@@ -344,11 +344,11 @@
                                                 <div class="flex flex-wrap gap-1">
                                                     @foreach ($contents as $item)
                                                         <span
-                                                            class="px-1.5 py-0.5 text-[9px] font-bold bg-blue-50 text-blue-700 rounded border border-blue-100/40">{{ $item->product_name }}</span>
+                                                            class="px-1.5 py-0.5 text-xs font-bold bg-blue-50 text-blue-700 rounded border border-blue-100/40">{{ $item->product_name }}</span>
                                                     @endforeach
                                                 </div>
                                             @else
-                                                <span class="text-[10px] text-slate-300 font-medium italic">Vacant</span>
+                                                <span class="text-xs text-slate-300 font-medium italic">Vacant</span>
                                             @endif
                                         </td>
                                         <td

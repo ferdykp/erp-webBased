@@ -7,7 +7,7 @@
         <div aria-hidden="true" class="pointer-events-none absolute -left-32 -top-40 h-96 w-96 rounded-full bg-cyan-200/50 blur-3xl"></div>
         <div aria-hidden="true" class="pointer-events-none absolute -bottom-48 -right-24 h-[28rem] w-[28rem] rounded-full bg-blue-200/50 blur-3xl"></div>
 
-        <div class="relative grid w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-[0_32px_100px_-40px_rgba(15,23,42,0.35)] lg:min-h-[690px] lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="relative grid w-full max-w-6xl overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_32px_100px_-40px_rgba(15,23,42,0.35)] lg:min-h-[690px] lg:grid-cols-[1.05fr_0.95fr]">
             <section class="relative hidden flex-col justify-between overflow-hidden bg-slate-950 p-10 text-white sm:p-12 lg:flex xl:p-16">
                 <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_15%,rgba(6,182,212,0.34),transparent_45%),radial-gradient(ellipse_at_90%_85%,rgba(37,99,235,0.34),transparent_40%)]"></div>
                 <div aria-hidden="true" class="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.18)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"></div>
@@ -77,7 +77,7 @@
                     </form>
 
                     <p class="mt-7 text-center text-sm text-slate-500">New to BeamCustom? <a href="{{ route('customer.register') }}" class="font-semibold text-cyan-800 transition hover:text-cyan-950 hover:underline">Create an account</a></p>
-                    <p class="mt-6 border-t border-slate-100 pt-5 text-center text-xs leading-5 text-slate-400">Need help accessing your account?<br><span class="font-medium text-slate-500">Contact your BeamCustom representative.</span></p>
+                    <p class="mt-6 border-t border-slate-100 pt-5 text-center text-xs leading-5 text-slate-500">Need help accessing your account?<br><span class="font-medium text-slate-500">Contact your BeamCustom representative.</span></p>
                 </div>
             </section>
         </div>

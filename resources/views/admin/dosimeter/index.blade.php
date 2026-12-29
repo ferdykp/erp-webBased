@@ -18,7 +18,7 @@
                     <input type="text" id="search-input" value="{{ request('search') }}"
                         placeholder="Search booking, customer, product..."
                         class="w-full py-2.5 pl-4 pr-10 text-sm font-medium transition-all bg-gray-50 border border-gray-200 outline-none rounded-xl focus:bg-white focus:ring-4 focus:ring-blue-50 focus:border-blue-500">
-                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500">
                         <i class="fa-solid fa-magnifying-glass" id="search-icon"></i>
                     </div>
                 </div>

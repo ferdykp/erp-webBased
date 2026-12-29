@@ -8,7 +8,7 @@
         <div class="flex flex-col gap-6 px-2 md:flex-row md:items-center md:justify-between">
             <div class="text-center md:text-left">
                 <a href="{{ route('admin.business.index') }}"
-                    class="inline-flex items-center gap-2 mb-4 text-[10px] font-black text-indigo-500 uppercase transition-all hover:text-indigo-700 tracking-widest">
+                    class="inline-flex items-center gap-2 mb-4 text-xs font-black text-indigo-500 uppercase transition-all hover:text-indigo-700 tracking-widest">
                     <i class="fa-solid fa-arrow-left"></i> Back to Monitoring
                 </a>
                 <h2 class="text-2xl font-black tracking-tighter md:text-3xl text-slate-800">Order
@@ -37,12 +37,12 @@
                             class="absolute top-0 right-0 p-6 opacity-5 fa-solid fa-triangle-exclamation text-8xl text-rose-600"></i>
                         <div class="relative z-10">
                             <h4
-                                class="flex items-center gap-2 text-rose-800 font-black uppercase text-[10px] tracking-[0.2em] mb-4">
+                                class="flex items-center gap-2 text-rose-800 font-black uppercase text-xs tracking-[0.2em] mb-4">
                                 <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
                                 Anomaly Detection
                             </h4>
                             <p class="mb-6 text-sm font-semibold leading-relaxed text-left text-rose-700/80">
-                                Order ini memerlukan verifikasi manual karena melebihi parameter standar:
+                                This order needs manual verification because it exceeds standard parameters:
                             </p>
 
                             <div class="grid grid-cols-1 gap-3">
@@ -63,7 +63,7 @@
                             <i class="fa-solid fa-check-double text-emerald-500"></i>
                         </div>
                         <div>
-                            <h5 class="font-black text-emerald-800 uppercase text-[10px] tracking-widest">Safe Standard
+                            <h5 class="font-black text-emerald-800 uppercase text-xs tracking-widest">Safe Standard
                                 Order</h5>
                             <p class="text-xs font-medium text-emerald-600">All technical parameters are within normal
                                 operating range.</p>
@@ -81,20 +81,20 @@
                     @foreach ($booking->products as $product)
                         <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
                             <div class="p-4 border bg-slate-50/50 rounded-2xl border-slate-50">
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Product</p>
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Product</p>
                                 <p class="font-bold break-words text-slate-800">{{ $product->product_name }}</p>
                             </div>
                             <div class="p-4 border bg-slate-50/50 rounded-2xl border-slate-50">
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Dose Target
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Dose Target
                                 </p>
                                 <p class="font-black text-indigo-600">{{ \App\Support\NumberFormatter::smart($product->dmin, 4) }} - {{ \App\Support\NumberFormatter::smart($product->dmax, 4) }} kGy</p>
                             </div>
                             <div class="p-4 border bg-slate-50/50 rounded-2xl border-slate-50">
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Exp. Temp</p>
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Exp. Temp</p>
                                 <p class="font-bold text-slate-800">{{ $product->expect_temp ?? 'Ambient' }}°C</p>
                             </div>
                             <div class="p-4 border bg-slate-50/50 rounded-2xl border-slate-50">
-                                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Total
+                                <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Total
                                     Quantity</p>
                                 <p class="font-bold text-slate-800">{{ $booking->total_qty }} {{ $product->unit }}</p>
                             </div>
@@ -114,20 +114,20 @@
                 {{-- CUSTOMER CARD --}}
                 <div
                     class="p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm flex flex-col items-center text-center">
-                    <h4 class="mb-6 text-[10px] font-black tracking-widest uppercase text-slate-400">Requestor Entity</h4>
+                    <h4 class="mb-6 text-xs font-black tracking-widest uppercase text-slate-500">Requestor Entity</h4>
                     <div
                         class="flex items-center justify-center w-16 h-16 mb-4 text-xl font-black rounded-[1.5rem] bg-indigo-50 text-indigo-600 shadow-inner">
                         {{ substr(($booking->customer?->contacts->first()?->name ?? '-'), 0, 1) }}
                     </div>
                     <p class="font-black leading-tight text-slate-800">{{ ($booking->customer?->contacts->first()?->name ?? '-') }}
                     </p>
-                    <p class="mt-1 text-xs font-bold text-slate-400">
+                    <p class="mt-1 text-xs font-bold text-slate-500">
                         {{ $booking->customer->company_name ?? 'Individual Entity' }}</p>
 
                     <div class="w-full h-px my-6 bg-slate-50"></div>
 
                     <a href="mailto:{{ $booking->customer->email }}"
-                        class="text-[11px] font-black text-indigo-500 uppercase hover:underline">
+                        class="text-xs font-black text-indigo-500 uppercase hover:underline">
                         Send Message <i class="ml-1 fa-solid fa-paper-plane"></i>
                     </a>
                 </div>

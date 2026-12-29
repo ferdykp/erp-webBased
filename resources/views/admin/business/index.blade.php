@@ -18,7 +18,7 @@
                 <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search company or PIC..."
                     class="w-full rounded-2xl border border-slate-200 bg-white py-3.5 !pl-14 pr-4 text-sm shadow-sm outline-none transition-all focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 lg:w-80">
                 <i
-                    class="absolute transition-colors -translate-y-1/2 fa-solid fa-magnifying-glass left-5 top-1/2 text-slate-400 group-focus-within:text-indigo-500"></i>
+                    class="absolute transition-colors -translate-y-1/2 fa-solid fa-magnifying-glass left-5 top-1/2 text-slate-500 group-focus-within:text-indigo-500"></i>
             </form>
         </div>
 
@@ -27,7 +27,7 @@
             <div class="overflow-x-auto overflow-y-hidden">
                 <table class="app-data-table w-full text-left border-collapse min-w-[700px]">
                     <thead
-                        class="bg-slate-50/50 text-[10px] font-black uppercase text-slate-400 tracking-widest border-b border-slate-50">
+                        class="bg-slate-50/50 text-xs font-black uppercase text-slate-500 tracking-widest border-b border-slate-50">
                         <tr>
                             <th class="px-6 py-5 md:px-8">Company Info</th>
                             <th class="px-6 py-5">PIC Detail</th>
@@ -42,27 +42,27 @@
                                     <div class="flex flex-col">
                                         <span
                                             class="text-sm font-bold md:text-base text-slate-800">{{ $customer->company_name ?? 'Unnamed Company' }}</span>
-                                        <span class="text-[11px] text-slate-400 mt-0.5">{{ $customer->email }}</span>
+                                        <span class="text-xs text-slate-500 mt-0.5">{{ $customer->email }}</span>
                                     </div>
                                 </td>
                                 <td class="px-6 py-5">
                                     <div class="text-sm font-bold text-slate-600">
                                         {{ $customer->contacts->first()?->name ?? 'No PIC' }}
                                     </div>
-                                    <div class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-1">
-                                        <i class="fa-solid fa-phone text-[9px]"></i>
+                                    <div class="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
+                                        <i class="fa-solid fa-phone text-xs"></i>
                                         {{ $customer->contacts->first()?->phone ?? 'No Phone' }}
                                     </div>
                                 </td>
                                 <td class="px-6 py-5 text-center">
                                     <span
-                                        class="{{ $customer->status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600' }} px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-tight">
+                                        class="{{ $customer->status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600' }} px-3 py-1 rounded-lg text-xs font-black uppercase tracking-tight">
                                         {{ $customer->status ?? 'pending' }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-5 text-right md:px-8">
                                     <button @click="openModal = true; selectedCustomer = {{ json_encode($customer) }}"
-                                        class="px-4 py-2 text-[11px] font-black uppercase tracking-widest transition-all bg-white border shadow-sm border-slate-200 hover:border-indigo-500 hover:text-indigo-600 rounded-xl active:scale-95">
+                                        class="px-4 py-2 text-xs font-black uppercase tracking-widest transition-all bg-white border shadow-sm border-slate-200 hover:border-indigo-500 hover:text-indigo-600 rounded-xl active:scale-95">
                                         Detail
                                     </button>
                                 </td>
@@ -100,12 +100,12 @@
                         <div>
                             <h3 class="text-lg font-black leading-tight md:text-xl text-slate-800"
                                 x-text="selectedCustomer.company_name"></h3>
-                            <p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest"
+                            <p class="text-xs md:text-xs font-bold text-slate-500 uppercase tracking-widest"
                                 x-text="'ID: #' + selectedCustomer.id"></p>
                         </div>
                     </div>
                     <button @click="openModal = false"
-                        class="flex items-center justify-center w-10 h-10 transition-all rounded-full hover:bg-rose-50 hover:text-rose-500 text-slate-300">
+                        class="flex items-center justify-center w-10 h-10 transition-all rounded-full hover:bg-rose-50 hover:text-rose-500 text-slate-300" aria-label="Close">
                         <i class="text-xl fa-solid fa-circle-xmark"></i>
                     </button>
                 </div>
@@ -116,38 +116,38 @@
                         <div
                             class="lg:col-span-2 bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6">
                             <h4
-                                class="text-[10px] font-black text-indigo-500 uppercase tracking-widest flex items-center gap-2">
+                                class="text-xs font-black text-indigo-500 uppercase tracking-widest flex items-center gap-2">
                                 <span class="w-2 h-2 bg-indigo-500 rounded-full"></span> Company Profile
                             </h4>
                             <div class="grid grid-cols-1 gap-6 text-left sm:grid-cols-2">
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">PIC
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">PIC
                                         Name</label>
                                     <p class="text-sm font-bold text-slate-700"
                                         x-text="selectedCustomer.contacts?.[0]?.name || '-'"></p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">Email
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Email
                                         Address</label>
                                     <p class="text-sm font-bold break-all text-slate-700" x-text="selectedCustomer.email">
                                     </p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">Phone
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Phone
                                         Number</label>
                                     <p class="text-sm font-bold text-slate-700"
                                         x-text="selectedCustomer.contacts?.[0]?.phone || '-'"></p>
                                 </div>
                                 <div class="space-y-1">
                                     <label
-                                        class="text-[10px] text-slate-400 font-black uppercase block tracking-tighter">Status</label>
+                                        class="text-xs text-slate-500 font-black uppercase block tracking-tighter">Status</label>
                                     <span
                                         :class="selectedCustomer.profile_completed ? 'text-emerald-600 bg-emerald-50' :
                                             'text-amber-600 bg-amber-50'"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-black uppercase">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black uppercase">
                                         <i :class="selectedCustomer.profile_completed ? 'fa-circle-check' : 'fa-circle-exclamation'"
                                             class="fa-solid"></i>
                                         <span
@@ -160,7 +160,7 @@
                         <div
                             class="bg-indigo-600 p-6 md:p-8 rounded-[2rem] shadow-xl shadow-indigo-100 text-white relative overflow-hidden flex flex-col justify-between min-h-[160px]">
                             <div class="relative z-10">
-                                <h4 class="text-[10px] font-black text-indigo-200 uppercase tracking-[0.2em] mb-4">
+                                <h4 class="text-xs font-black text-indigo-200 uppercase tracking-[0.2em] mb-4">
                                     Registered Office</h4>
                                 <p class="text-sm italic font-medium leading-relaxed"
                                     x-text="selectedCustomer.address || 'No address provided yet.'"></p>
@@ -173,13 +173,13 @@
                     {{-- PRODUCT TABLE INSIDE MODAL --}}
                     <section class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm">
                         <h4
-                            class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-6 flex items-center gap-2">
+                            class="text-xs font-black text-emerald-500 uppercase tracking-widest mb-6 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Product History
                         </h4>
 
                         <div class="-mx-6 overflow-x-auto md:mx-0">
                             <table class="app-data-table w-full text-sm text-left min-w-[600px]">
-                                <thead class="text-[10px] font-black uppercase text-slate-400 border-b border-slate-50">
+                                <thead class="text-xs font-black uppercase text-slate-500 border-b border-slate-50">
                                     <tr>
                                         <th class="px-6 py-4">Product Info</th>
                                         <th class="px-4 py-4 text-center">Qty</th>
@@ -194,33 +194,33 @@
                                                 <td class="px-6 py-4">
                                                     <div class="font-bold text-slate-700" x-text="product.product_name">
                                                     </div>
-                                                    <div class="text-[10px] text-slate-400 font-medium"
+                                                    <div class="text-xs text-slate-500 font-medium"
                                                         x-text="'REF: ' + booking.booking_code"></div>
                                                 </td>
                                                 <td class="px-4 py-4 text-center">
                                                     <span
-                                                        class="px-2.5 py-1 bg-slate-100 rounded-lg font-black text-slate-600 text-[11px]"
+                                                        class="px-2.5 py-1 bg-slate-100 rounded-lg font-black text-slate-600 text-xs"
                                                         x-text="window.formatSmartNumber(product.quantity, 0, '0') + ' ' + (product.unit || 'Box')"></span>
                                                 </td>
                                                 <td class="px-4 py-4 text-center">
                                                     <span
-                                                        class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter"
+                                                        class="text-xs font-bold text-slate-500 uppercase tracking-tighter"
                                                         x-text="booking.status"></span>
                                                 </td>
                                                 <td class="px-6 py-4">
                                                     <div class="flex flex-col items-end gap-1.5">
                                                         <div class="flex items-center gap-2">
                                                             <span
-                                                                class="text-[8px] font-black text-slate-300 uppercase italic">Min</span>
+                                                                class="text-xs font-black text-slate-300 uppercase italic">Min</span>
                                                             <span
-                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-[10px] font-black text-slate-700 min-w-[55px] text-center"
+                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-black text-slate-700 min-w-[55px] text-center"
                                                                 x-text="window.formatSmartNumber(product.dmin, 4, '0') + ' kGy'"></span>
                                                         </div>
                                                         <div class="flex items-center gap-2">
                                                             <span
-                                                                class="text-[8px] font-black text-slate-300 uppercase italic">Max</span>
+                                                                class="text-xs font-black text-slate-300 uppercase italic">Max</span>
                                                             <span
-                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-[10px] font-black text-slate-700 min-w-[55px] text-center"
+                                                                class="px-2 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-black text-slate-700 min-w-[55px] text-center"
                                                                 x-text="window.formatSmartNumber(product.dmax, 4, '0') + ' kGy'"></span>
                                                         </div>
                                                     </div>

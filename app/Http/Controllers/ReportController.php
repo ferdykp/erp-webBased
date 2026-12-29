@@ -115,7 +115,7 @@ class ReportController extends Controller
     public function jtsView(string $type)
     {
         $definition = self::JTS_REPORTS[$type] ?? null;
-        abort_unless($definition, 404, 'Jenis laporan JTS tidak ditemukan.');
+        abort_unless($definition, 404, 'JTS report type not found.');
         $this->authorizeReportFamily('jts');
 
         return view('admin.report.index', [
@@ -132,7 +132,7 @@ class ReportController extends Controller
     public function nuctechView(string $type)
     {
         $definition = self::NUCTECH_REPORTS[$type] ?? null;
-        abort_unless($definition, 404, 'Jenis laporan Nuctech tidak ditemukan.');
+        abort_unless($definition, 404, 'Nuctech report type not found.');
         $this->authorizeReportFamily('nuctech');
 
         return view('admin.report.index', [
@@ -149,7 +149,7 @@ class ReportController extends Controller
     public function exportExcel(int $id, string $type)
     {
         $family = $this->reportFamilyFromExportType($type);
-        abort_unless($family, 404, 'Format laporan tidak terdaftar.');
+        abort_unless($family, 404, 'Report format is not registered.');
         $this->authorizeReportFamily($family);
 
         $report = Booking::with(['products', 'customer.contacts'])
@@ -216,6 +216,6 @@ class ReportController extends Controller
             default => [],
         };
 
-        abort_unless(in_array($role, $allowed, true), 403, 'Anda tidak memiliki akses ke jenis laporan ini.');
+        abort_unless(in_array($role, $allowed, true), 403, 'You do not have access to this report type.');
     }
 }

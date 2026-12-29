@@ -10,7 +10,7 @@
             <h3 class="text-2xl font-black tracking-tighter text-slate-800 md:text-3xl">
                 Edit <span class="text-blue-600">Profile</span>
             </h3>
-            <p class="mt-1 text-xs font-bold tracking-widest uppercase text-slate-400">
+            <p class="mt-1 text-xs font-bold tracking-widest uppercase text-slate-500">
                 {{ (int) $user->id === (int) auth('admin')->id() ? 'Update your account information and password' : 'Update the selected staff account information' }}
             </p>
         </div>
@@ -34,7 +34,7 @@
                 <div class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
                     <div class="group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Full
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Full
                             Name</label>
                         <input type="text" name="name" value="{{ old('name', $user->name) }}" required
                             class="w-full px-5 py-4 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600">
@@ -47,7 +47,7 @@
 
                     <div class="group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Email
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Email
                             Address</label>
                         <input type="email" name="email" value="{{ old('email', $user->email) }}" required
                             class="w-full px-5 py-4 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600">
@@ -93,14 +93,14 @@
                     {{-- CURRENT PASSWORD --}}
                     <div class="group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-amber-600">
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-amber-600">
                             Current Password
                         </label>
                         <div class="relative flex items-center">
                             <input type="password" id="current_password" name="current_password" required
                                 class="w-full px-5 py-4 pr-12 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-amber-100/50 focus:border-amber-500">
                             <button type="button" onclick="togglePassword('current_password', 'icon-current')"
-                                class="absolute z-10 mt-2 right-4 text-slate-400 hover:text-amber-600 focus:outline-none">
+                                class="absolute z-10 mt-2 right-4 text-slate-500 hover:text-amber-600 focus:outline-none" aria-label="View details">
                                 <i id="icon-current" class="text-base fa-solid fa-eye"></i>
                             </button>
                         </div>
@@ -117,42 +117,42 @@
                         {{-- NEW PASSWORD --}}
                         <div class="group">
                             <label
-                                class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">
+                                class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">
                                 New Password
                             </label>
                             <div class="relative flex items-center">
                                 <input type="password" id="password" name="password" required minlength="12"
                                     class="w-full px-5 py-4 pr-12 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600">
                                 <button type="button" onclick="togglePassword('password', 'icon-new')"
-                                    class="absolute z-10 mt-2 right-4 text-slate-400 hover:text-blue-600 focus:outline-none">
+                                    class="absolute z-10 mt-2 right-4 text-slate-500 hover:text-blue-600 focus:outline-none" aria-label="View details">
                                     <i id="icon-new" class="text-base fa-solid fa-eye"></i>
                                 </button>
                             </div>
                             {{-- Minimum Requirement --}}
                             <p id="length-info"
-                                class="mt-2 ml-1 text-xs font-bold text-slate-400 transition-colors flex items-center gap-1.5">
-                                <i class="fa-solid fa-circle-info text-[10px]"></i> Minimum 12 characters
+                                class="mt-2 ml-1 text-xs font-bold text-slate-500 transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-info text-xs"></i> Minimum 12 characters
                             </p>
                         </div>
 
                         {{-- CONFIRM PASSWORD --}}
                         <div class="group">
                             <label
-                                class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">
+                                class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">
                                 Confirm New Password
                             </label>
                             <div class="relative flex items-center">
                                 <input type="password" id="password_confirmation" name="password_confirmation" required
                                     class="w-full px-5 py-4 pr-12 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600">
                                 <button type="button" onclick="togglePassword('password_confirmation', 'icon-confirm')"
-                                    class="absolute z-10 mt-2 right-4 text-slate-400 hover:text-blue-600 focus:outline-none">
+                                    class="absolute z-10 mt-2 right-4 text-slate-500 hover:text-blue-600 focus:outline-none" aria-label="View details">
                                     <i id="icon-confirm" class="text-base fa-solid fa-eye"></i>
                                 </button>
                             </div>
                             {{-- Match Status --}}
                             <p id="match-info"
-                                class="mt-2 ml-1 text-xs font-bold text-slate-400 transition-colors flex items-center gap-1.5 opacity-0">
-                                <i id="match-icon" class="fa-solid fa-circle-info text-[10px]"></i> <span
+                                class="mt-2 ml-1 text-xs font-bold text-slate-500 transition-colors flex items-center gap-1.5 opacity-0">
+                                <i id="match-icon" class="fa-solid fa-circle-info text-xs"></i> <span
                                     id="match-text">Passwords do not match</span>
                             </p>
                         </div>
@@ -166,7 +166,7 @@
 
                     <div class="flex flex-col-reverse gap-4 pt-4 sm:flex-row sm:items-center">
                         <a href="{{ route('admin.profile') }}"
-                            class="flex items-center justify-center px-8 py-4 text-sm font-black tracking-widest uppercase transition-all text-slate-400 hover:text-slate-600">
+                            class="flex items-center justify-center px-8 py-4 text-sm font-black tracking-widest uppercase transition-all text-slate-500 hover:text-slate-600">
                             Cancel
                         </a>
                         <button type="submit" id="btn-submit-password"
@@ -182,7 +182,7 @@
         </div>
 
         <div class="pt-4 text-center">
-            <p class="text-[10px] font-bold text-slate-300 uppercase tracking-[0.2em]">
+            <p class="text-xs font-bold text-slate-300 uppercase tracking-[0.2em]">
                 Beam • Account Settings
             </p>
         </div>
@@ -220,31 +220,31 @@
 
             // 1. Minimum 12 Characters Checker
             if (passVal.length >= 12) {
-                lengthInfo.classList.remove('text-slate-400', 'text-red-500');
+                lengthInfo.classList.remove('text-slate-500', 'text-red-500');
                 lengthInfo.classList.add('text-emerald-600');
-                lengthInfo.querySelector('i').className = 'fa-solid fa-circle-check text-[10px]';
+                lengthInfo.querySelector('i').className = 'fa-solid fa-circle-check text-xs';
             } else if (passVal.length > 0) {
-                lengthInfo.classList.remove('text-slate-400', 'text-emerald-600');
+                lengthInfo.classList.remove('text-slate-500', 'text-emerald-600');
                 lengthInfo.classList.add('text-red-500');
-                lengthInfo.querySelector('i').className = 'fa-solid fa-circle-xmark text-[10px]';
+                lengthInfo.querySelector('i').className = 'fa-solid fa-circle-xmark text-xs';
             } else {
                 lengthInfo.className =
-                    'mt-2 ml-1 text-xs font-bold text-slate-400 transition-colors flex items-center gap-1.5';
-                lengthInfo.querySelector('i').className = 'fa-solid fa-circle-info text-[10px]';
+                    'mt-2 ml-1 text-xs font-bold text-slate-500 transition-colors flex items-center gap-1.5';
+                lengthInfo.querySelector('i').className = 'fa-solid fa-circle-info text-xs';
             }
 
             // 2. Password Similarity Match Checker
             if (confirmVal.length > 0) {
                 matchInfo.classList.remove('opacity-0');
                 if (passVal === confirmVal) {
-                    matchInfo.classList.remove('text-slate-400', 'text-red-500');
+                    matchInfo.classList.remove('text-slate-500', 'text-red-500');
                     matchInfo.classList.add('text-emerald-600');
-                    matchIcon.className = 'fa-solid fa-circle-check text-[10px]';
+                    matchIcon.className = 'fa-solid fa-circle-check text-xs';
                     matchText.innerText = 'Passwords match';
                 } else {
-                    matchInfo.classList.remove('text-slate-400', 'text-emerald-600');
+                    matchInfo.classList.remove('text-slate-500', 'text-emerald-600');
                     matchInfo.classList.add('text-red-500');
-                    matchIcon.className = 'fa-solid fa-circle-xmark text-[10px]';
+                    matchIcon.className = 'fa-solid fa-circle-xmark text-xs';
                     matchText.innerText = 'Passwords do not match';
                 }
             } else {

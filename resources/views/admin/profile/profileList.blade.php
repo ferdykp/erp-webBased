@@ -15,7 +15,7 @@
                     <h2 class="text-2xl font-black tracking-tighter text-slate-800 md:text-3xl">
                         Staff <span class="text-blue-600">Accounts</span>
                     </h2>
-                    <p class="mt-1 text-xs font-bold tracking-widest uppercase text-slate-400">
+                    <p class="mt-1 text-xs font-bold tracking-widest uppercase text-slate-500">
                         Staff Roles and Access
                     </p>
                 </div>
@@ -35,16 +35,16 @@
                         <thead class="bg-slate-50/50">
                             <tr>
                                 <th
-                                    class="px-4 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 text-center rounded-l-xl">
+                                    class="px-4 py-4 text-xs font-black uppercase tracking-[0.2em] text-slate-500 text-center rounded-l-xl">
                                     No</th>
-                                <th class="px-4 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">User
+                                <th class="px-4 py-4 text-xs font-black uppercase tracking-[0.2em] text-slate-500">User
                                     Details</th>
                                 <th
-                                    class="px-4 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 hidden md:table-cell text-center">
+                                    class="px-4 py-4 text-xs font-black uppercase tracking-[0.2em] text-slate-500 hidden md:table-cell text-center">
                                     Role</th>
                                 @if (in_array(auth('admin')->user()->role, ['superadmin']))
                                     <th
-                                        class="px-4 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 text-center rounded-r-xl">
+                                        class="px-4 py-4 text-xs font-black uppercase tracking-[0.2em] text-slate-500 text-center rounded-r-xl">
                                         Action</th>
                                 @endif
                             </tr>
@@ -55,7 +55,7 @@
                                 <tr class="transition-all group hover:bg-slate-50">
                                     {{-- NO --}}
                                     <td
-                                        class="px-4 py-4 text-sm font-bold text-center border-l border-y border-slate-50 rounded-l-2xl text-slate-400">
+                                        class="px-4 py-4 text-sm font-bold text-center border-l border-y border-slate-50 rounded-l-2xl text-slate-500">
                                         {{ $index + 1 }}
                                     </td>
 
@@ -70,11 +70,11 @@
                                                 <span
                                                     class="text-sm font-black leading-tight uppercase truncate text-slate-800">{{ $user->name }}</span>
                                                 <span
-                                                    class="text-[11px] font-medium text-slate-400 truncate">{{ $user->email }}</span>
+                                                    class="text-xs font-medium text-slate-500 truncate">{{ $user->email }}</span>
                                                 {{-- Mobile-only badge --}}
                                                 <div class="mt-1 md:hidden">
                                                     <span
-                                                        class="px-2 py-0.5 text-[9px] font-black uppercase rounded-md {{ $user->role === 'superadmin' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500' }}">
+                                                        class="px-2 py-0.5 text-xs font-black uppercase rounded-md {{ $user->role === 'superadmin' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500' }}">
                                                         {{ ucwords(str_replace('_', ' ', $user->role)) }}
                                                     </span>
                                                 </div>
@@ -85,7 +85,7 @@
                                     {{-- ROLE (Desktop Only) --}}
                                     <td class="hidden px-4 py-4 text-center border-y border-slate-50 md:table-cell">
                                         <span
-                                            class="px-3 py-1 text-[10px] font-black uppercase rounded-lg {{ $user->role === 'superadmin' ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-slate-50 text-slate-500 border border-slate-100' }}">
+                                            class="px-3 py-1 text-xs font-black uppercase rounded-lg {{ $user->role === 'superadmin' ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-slate-50 text-slate-500 border border-slate-100' }}">
                                             {{ ucwords(str_replace('_', ' ', $user->role)) }}
                                         </span>
                                     </td>
@@ -120,7 +120,7 @@
                                         class="px-4 py-12 text-center border border-dashed border-slate-100 rounded-3xl">
                                         <div class="flex flex-col items-center">
                                             <i class="mb-3 text-4xl text-slate-200 fa-solid fa-user-slash"></i>
-                                            <p class="text-sm font-bold tracking-widest uppercase text-slate-400">No
+                                            <p class="text-sm font-bold tracking-widest uppercase text-slate-500">No
                                                 staff accounts found</p>
                                         </div>
                                     </td>
@@ -135,7 +135,7 @@
 
         {{-- INFO FOOTER --}}
         <div class="text-center">
-            <p class="text-[10px] font-bold text-slate-300 uppercase tracking-[0.2em]">
+            <p class="text-xs font-bold text-slate-300 uppercase tracking-[0.2em]">
                 Total staff accounts: {{ count($admins) }}
             </p>
         </div>

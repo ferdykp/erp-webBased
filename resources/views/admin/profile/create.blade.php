@@ -6,10 +6,10 @@
         {{-- HEADER --}}
         <div class="px-6 py-6 bg-white border border-slate-100 shadow-sm rounded-[1.5rem] sm:rounded-[2.5rem] md:px-10">
             <h3 class="text-2xl font-black tracking-tighter text-slate-800 md:text-3xl">
-                Tambah <span class="text-blue-600">Admin Baru</span>
+                Add <span class="text-blue-600">New Admin</span>
             </h3>
-            <p class="mt-1 text-xs font-bold tracking-widest uppercase text-slate-400">
-                Daftarkan akun administrator baru ke dalam sistem
+            <p class="mt-1 text-xs font-bold tracking-widest uppercase text-slate-500">
+                Register a new administrator account
             </p>
         </div>
 
@@ -23,14 +23,14 @@
                     <div class="flex items-center justify-center w-10 h-10 text-blue-600 bg-blue-50 rounded-xl">
                         <i class="text-sm fa-solid fa-user-plus"></i>
                     </div>
-                    <h4 class="text-lg font-black text-slate-800">Informasi Akun Baru</h4>
+                    <h4 class="text-lg font-black text-slate-800">New Account Details</h4>
                 </div>
 
                 <div class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
                     {{-- Nama --}}
                     <div class="group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Full
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Full
                             Name</label>
                         <input type="text" name="name" value="{{ old('name') }}" required
                             placeholder="Enter full name"
@@ -45,7 +45,7 @@
                     {{-- Email --}}
                     <div class="group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Email
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Email
                             Address</label>
                         <input type="email" name="email" value="{{ old('email') }}" required
                             placeholder="admin@example.com"
@@ -60,7 +60,7 @@
                     {{-- Password --}}
                     <div class="group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Password</label>
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Password</label>
                         <input type="password" name="password" required minlength="12" placeholder="12 characters minimum"
                             class="w-full px-5 py-4 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600">
                     </div>
@@ -68,7 +68,7 @@
                     {{-- Confirm Password --}}
                     <div class="group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Confirm
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Confirm
                             Password</label>
                         <input type="password" name="password_confirmation" required minlength="12" placeholder="Confirm password"
                             class="w-full px-5 py-4 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600">
@@ -77,23 +77,23 @@
                     {{-- KOLOM ROLE --}}
                     <div class="md:col-span-2 group">
                         <label
-                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Akses
+                            class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-blue-600">Akses
                             Role</label>
                         <div class="relative">
                             <select name="role" required
                                 class="w-full px-5 py-4 mt-2 font-bold transition-all border-2 border-transparent outline-none appearance-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600">
                                 <option value="" disabled selected>Select staff role</option>
                                 <option value="superadmin" {{ old('role') == 'superadmin' ? 'selected' : '' }}>Superadmin
-                                    (Semua Akses)</option>
-                                <option value="manager" {{ old('role') == 'manager' ? 'selected' : '' }}>Manager (Bisnis &
-                                    Report)</option>
+                                    (Full Access)</option>
+                                <option value="manager" {{ old('role') == 'manager' ? 'selected' : '' }}>Manager (Business &
+                                    Reports)</option>
                                 <option value="cargo_admin" {{ old('role') == 'cargo_admin' ? 'selected' : '' }}>Admin Cargo
                                     (Order Management)</option>
                                 <option value="production" {{ old('role') == 'production' ? 'selected' : '' }}>Staff
                                     Production (Operations)</option>
                             </select>
                             <div class="absolute inset-y-0 flex items-center mt-2 pointer-events-none right-5">
-                                <i class="text-xs fa-solid fa-chevron-down text-slate-400"></i>
+                                <i class="text-xs fa-solid fa-chevron-down text-slate-500"></i>
                             </div>
                         </div>
                         @error('role')
@@ -107,7 +107,7 @@
                 {{-- BUTTONS --}}
                 <div class="flex flex-col-reverse gap-4 pt-10 sm:flex-row sm:items-center">
                     <a href="{{ route('admin.profile') }}"
-                        class="flex items-center justify-center px-8 py-4 text-sm font-black tracking-widest uppercase transition-all text-slate-400 hover:text-slate-600">
+                        class="flex items-center justify-center px-8 py-4 text-sm font-black tracking-widest uppercase transition-all text-slate-500 hover:text-slate-600">
                         Cancel
                     </a>
                     <button type="submit"
@@ -120,8 +120,8 @@
 
         {{-- INFO FOOTER --}}
         <div class="text-center">
-            <p class="text-[10px] font-bold text-slate-300 uppercase tracking-[0.2em]">
-                Pastikan data yang dimasukkan sudah valid & sesuai prosedur perusahaan
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-[0.2em]">
+                Make sure the data is valid and follows company procedure
             </p>
         </div>
     </div>

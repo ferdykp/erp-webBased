@@ -339,7 +339,7 @@ class AdminBookingController extends Controller
 
         $line = strtoupper(trim($validated['line']));
         if ($line === '') {
-            throw \Illuminate\Validation\ValidationException::withMessages(['line' => 'Line tidak boleh kosong.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['line' => 'Line is required.']);
         }
 
         $created = DB::table('pallets')->insertOrIgnore([
@@ -352,8 +352,8 @@ class AdminBookingController extends Controller
         ]);
 
         return back()->with('success', $created
-            ? 'Lokasi pallet berhasil dibuat.'
-            : 'Lokasi sudah ada. Data pallet lama tetap dipertahankan.');
+            ? 'Pallet location created.'
+            : 'Location already exists. Existing pallet data was kept.');
     }
 
 
@@ -407,9 +407,9 @@ class AdminBookingController extends Controller
 
         return back()->with(
             'success',
-            "Generate selesai: {$result['created']} lokasi baru, "
-                . "{$result['restored']} lokasi dipulihkan, "
-                . "{$result['existing']} lokasi sudah tersedia."
+            "Generation complete: {$result['created']} new locations, "
+                . "{$result['restored']} restored, "
+                . "{$result['existing']} already existed."
         );
     }
 
@@ -423,12 +423,12 @@ class AdminBookingController extends Controller
                 $pallet->delete();
             }, 3);
 
-            return back()->with('success', 'Lokasi pallet berhasil dihapus.');
+            return back()->with('success', 'Pallet location deleted.');
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()->with('error', $e->validator->errors()->first());
         } catch (\Illuminate\Database\QueryException $e) {
             report($e);
-            return back()->with('error', 'Lokasi masih direferensikan data lain dan tidak dapat dihapus.');
+            return back()->with('error', 'This location is still referenced by other records and cannot be deleted.');
         }
     }
 
@@ -448,12 +448,12 @@ class AdminBookingController extends Controller
                 return $slots->count();
             }, 3);
 
-            return back()->with('success', "Line {$line} dan {$count} slot berhasil dihapus.");
+            return back()->with('success', "Line {$line} and {$count} slots deleted.");
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()->with('error', $e->validator->errors()->first());
         } catch (\Illuminate\Database\QueryException $e) {
             report($e);
-            return back()->with('error', 'Line masih direferensikan data lain dan tidak dapat dihapus.');
+            return back()->with('error', 'This line is still referenced by other records and cannot be deleted.');
         }
     }
 
@@ -615,7 +615,7 @@ class AdminBookingController extends Controller
             }
         }
 
-        return redirect()->route('admin.bookings')->with('success', 'Order #' . $booking->booking_code . ' berhasil dibuat.');
+        return redirect()->route('admin.bookings')->with('success', 'Order #' . $booking->booking_code . ' created.');
     }
 
     /**
@@ -873,7 +873,7 @@ class AdminBookingController extends Controller
 
                     if (! $same) {
 
-                        $errors[$field] = 'Data ini terkunci setelah penerimaan atau proses operasional. Gunakan workflow koreksi yang berwenang.';
+                        $errors[$field] = 'This field is locked after receiving or operations. Use the authorized correction workflow.';
                     }
                 }
 
@@ -885,7 +885,7 @@ class AdminBookingController extends Controller
 
                 ) {
 
-                    $errors['created_at'] = 'Tanggal booking tidak dapat diubah setelah receiving.';
+                    $errors['created_at'] = 'The booking date cannot be changed after receiving.';
                 }
 
                 if ($errors !== []) {
@@ -913,7 +913,7 @@ class AdminBookingController extends Controller
 
                     throw \Illuminate\Validation\ValidationException::withMessages([
 
-                        'payment_status' => 'Tidak ada informasi administratif yang dikirim untuk diperbarui.',
+                        'payment_status' => 'No administrative changes were submitted.',
 
                     ]);
                 }
@@ -1060,9 +1060,9 @@ class AdminBookingController extends Controller
 
             $result === 'administrative'
 
-                ? 'Informasi pembayaran dan harga berhasil diperbarui. Data operasional tidak berubah.'
+                ? 'Payment and price updated. Operational data was not changed.'
 
-                : 'Order berhasil diperbarui.'
+                : 'Order updated.'
 
         );
     }
@@ -1214,7 +1214,7 @@ class AdminBookingController extends Controller
 
             return "<div style='padding:40px; text-align:center; font-weight:bold; color:red;'>
 
-                    Invoice belum tersedia. Barang belum check-in.
+                    Invoice not available yet. Goods have not been checked in.
 
                 </div>";
         }
@@ -1230,7 +1230,7 @@ class AdminBookingController extends Controller
 
         // Gunakan relokasi resmi pada OperationsEnhancementController.
 
-        return back()->with('error', 'Gunakan menu Gudang → Pemindahan Barang untuk menjaga riwayat lokasi dan stok.');
+        return back()->with('error', 'Use Warehouse → Goods Transfer to keep location and stock history.');
     }
 
     public function finishIndex()
@@ -1306,7 +1306,7 @@ class AdminBookingController extends Controller
             }
         }, 3);
 
-        return back()->with('success', "{$added} slot baru ditambahkan ke Line {$line}. Lokasi lama tidak diubah.");
+        return back()->with('success', "{$added} new slots added to Line {$line}. Existing locations were not changed.");
     }
 
     public function destroy(int $id)

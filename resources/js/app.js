@@ -34,6 +34,9 @@ initializeModalLifecycle();
 import { initializeFormSubmissions } from './form-submission';
 initializeFormSubmissions();
 
+import { initializeFormLabels } from './form-labels';
+initializeFormLabels();
+
 const navigationPendingKey = 'beamCustom.navigationPending';
 const navigationRoot = document.documentElement;
 

@@ -9,12 +9,12 @@
             {{-- Header Ringkas --}}
             <div class="flex flex-col justify-between gap-4 mb-8 md:flex-row md:items-center">
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-gray-900">Profil Akun</h1>
-                    <p class="text-sm text-gray-500">Perbarui informasi perusahaan dan kontak utama Anda.</p>
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Account Profile</h1>
+                    <p class="text-sm text-slate-500">Update your company information and primary contact.</p>
                 </div>
                 <div class="flex gap-3">
                     <button type="button"
-                        class="px-5 py-2 text-sm font-semibold text-gray-600 transition-all bg-white border border-gray-300 rounded-lg hover:bg-gray-50">
+                        class="px-5 py-2 text-sm font-semibold text-slate-600 transition-all bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
                         Cancel
                     </button>
                     <button type="submit"
@@ -29,46 +29,46 @@
                 {{-- Kolom Kiri: Informasi Login & PIC --}}
                 <div class="space-y-6 lg:col-span-1">
                     {{-- Section: Akun --}}
-                    <div class="p-5 bg-white border border-gray-200 shadow-sm rounded-xl">
+                    <div class="p-5 bg-white border border-slate-200 shadow-sm rounded-xl">
                         <h2 class="mb-4 text-xs font-bold tracking-wider text-blue-600 uppercase">Informasi Login</h2>
                         <div class="space-y-4">
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Username</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Username</label>
                                 <input type="text" name="username" value="{{ old('username', $user->username) }}"
-                                    class="w-full px-3 py-2 text-sm transition-all border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                                    class="w-full px-3 py-2 text-sm transition-all border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Email Address</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Email Address</label>
                                 <input type="email" name="email" value="{{ old('email', $user->email) }}"
-                                    class="w-full px-3 py-2 text-sm transition-all border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                                    class="w-full px-3 py-2 text-sm transition-all border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
                             </div>
                         </div>
                     </div>
 
                     {{-- Section: PIC --}}
-                    <div class="p-5 bg-white border border-gray-200 shadow-sm rounded-xl">
+                    <div class="p-5 bg-white border border-slate-200 shadow-sm rounded-xl">
                         <h2 class="mb-4 text-xs font-bold tracking-wider text-blue-600 uppercase">Kontak PIC</h2>
                         <div class="grid grid-cols-1 gap-4">
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Nama & Jabatan</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Nama & Jabatan</label>
                                 <div class="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
                                     <input type="text" name="contact_name" placeholder="Nama"
                                         value="{{ old('contact_name', $user->customer->contacts->where('is_primary', true)->first()->name ?? '') }}"
-                                        class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                        class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                                     <input type="text" name="contact_position" placeholder="Jabatan"
                                         value="{{ old('contact_position', $user->customer->contacts->where('is_primary', true)->first()->position ?? '') }}"
-                                        class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                        class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                                 </div>
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Telepon / WA</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Telepon / WA</label>
                                 <div class="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
                                     <input type="text" name="contact_phone" placeholder="Telepon"
                                         value="{{ old('contact_phone', $user->customer->contacts->where('is_primary', true)->first()->phone ?? '') }}"
-                                        class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                        class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                                     <input type="text" name="contact_whatsapp" placeholder="WhatsApp"
                                         value="{{ old('contact_whatsapp', $user->customer->contacts->where('is_primary', true)->first()->whatsapp ?? '') }}"
-                                        class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                        class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                                 </div>
                             </div>
                         </div>
@@ -77,40 +77,40 @@
 
                 {{-- Kolom Kanan: Data Company --}}
                 <div class="lg:col-span-2">
-                    <div class="h-full p-6 bg-white border border-gray-200 shadow-sm rounded-xl">
+                    <div class="h-full p-6 bg-white border border-slate-200 shadow-sm rounded-xl">
                         <h2 class="mb-5 text-xs font-bold tracking-wider text-blue-600 uppercase">Data Company</h2>
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Nama Company</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Nama Company</label>
                                 <input type="text" name="company_name"
                                     value="{{ old('company_name', $user->customer->company_name ?? '') }}"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Industri</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Industri</label>
                                 <input type="text" name="industry"
                                     value="{{ old('industry', $user->customer->industry ?? '') }}"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                             </div>
                             <div class="space-y-1 md:col-span-2">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Alamat Kantor</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Alamat Kantor</label>
                                 <textarea name="address_line" rows="3"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">{{ old('address_line', $user->customer->addresses->where('type', 'office')->first()->address_line ?? '') }}</textarea>
+                                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">{{ old('address_line', $user->customer->addresses->where('type', 'office')->first()->address_line ?? '') }}</textarea>
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">Kota</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Kota</label>
                                 <input type="text" name="city"
                                     value="{{ old('city', $user->customer->addresses->where('type', 'office')->first()->city ?? '') }}"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[11px] font-bold text-gray-400 uppercase">NPWP</label>
+                                <label class="text-xs font-bold text-slate-500 uppercase">NPWP</label>
                                 <input type="text" name="npwp" value="{{ old('npwp', $user->customer->npwp ?? '') }}"
-                                    class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-500">
+                                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                             </div>
                         </div>
 
-                        <div class="pt-6 mt-8 border-t border-gray-100">
+                        <div class="pt-6 mt-8 border-t border-slate-100">
                             <button type="button"
                                 class="text-xs font-semibold text-red-400 transition-colors hover:text-red-600">
                                 Delete Akun?

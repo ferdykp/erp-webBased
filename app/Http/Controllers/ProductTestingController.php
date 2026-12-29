@@ -64,7 +64,7 @@ class ProductTestingController extends Controller
 
         return redirect()
             ->route('admin.testing.parameters', $test)
-            ->with('success', 'Data product test tersimpan. Lanjutkan dengan process parameter.');
+            ->with('success', 'Product test saved. Continue with the process parameters.');
     }
 
     public function edit(ProductTest $test)
@@ -90,7 +90,7 @@ class ProductTestingController extends Controller
             ? route('admin.testing.report', $test)
             : route('admin.testing.parameters', $test);
 
-        return redirect($nextRoute)->with('success', 'Data product test berhasil diperbarui.');
+        return redirect($nextRoute)->with('success', 'Product test updated.');
     }
 
     public function parameters(ProductTest $test)
@@ -133,14 +133,14 @@ class ProductTestingController extends Controller
 
         return redirect()
             ->route('admin.testing.report', $test)
-            ->with('success', 'Process parameter tersimpan. Product test selesai dan report sudah siap.');
+            ->with('success', 'Process parameters saved. The product test is complete and the report is ready.');
     }
 
     public function report(ProductTest $test)
     {
         if ($test->status !== 'completed' && !(request()->isMethod('GET') ? SuperadminAccess::isSuperadmin() : SuperadminAccess::overriding())) {
             return redirect()->route('admin.testing.parameters', $test)
-                ->with('error', 'Lengkapi process parameter sebelum membuka report.');
+                ->with('error', 'Complete the process parameters before opening the report.');
         }
 
         $test->load(['productionLine', 'dosimeters']);
@@ -169,7 +169,7 @@ class ProductTestingController extends Controller
     {
         if ($test->status !== 'completed' && !(request()->isMethod('GET') ? SuperadminAccess::isSuperadmin() : SuperadminAccess::overriding())) {
             return redirect()->route('admin.testing.parameters', $test)
-                ->with('error', 'Lengkapi process parameter sebelum mengisi dosimeter.');
+                ->with('error', 'Complete the process parameters before entering dosimeter data.');
         }
 
         $validated = $request->validate([
@@ -217,7 +217,7 @@ class ProductTestingController extends Controller
 
         return redirect()
             ->route('admin.testing.report', $test)
-            ->with('success', 'Data dosimeter dan absorbance berhasil disimpan.');
+            ->with('success', 'Dosimeter and absorbance data saved.');
     }
 
     public function destroy(ProductTest $test)

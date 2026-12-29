@@ -51,7 +51,7 @@
                         </div>
                         <div class="space-y-1">
                             <h3 class="text-lg font-black text-slate-600">No Batch In Irradiation</h3>
-                            <p class="text-xs font-medium text-slate-400">Mulai proses dari menu Process Parameter untuk
+                            <p class="text-xs font-medium text-slate-500">Mulai proses dari menu Process Parameter untuk
                                 membuat batch baru.</p>
                         </div>
                     </div>
@@ -69,29 +69,29 @@
                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                                 <div class="flex items-center gap-3">
                                     <div
-                                        class="flex items-center justify-center text-[10px] font-black text-blue-700 w-8 h-8 rounded-lg bg-blue-100">
+                                        class="flex items-center justify-center text-xs font-black text-blue-700 w-8 h-8 rounded-lg bg-blue-100">
                                         {{ strtoupper(substr($booking->customer->company_name ?? '?', 0, 1)) }}
                                     </div>
                                     <div>
                                         <p class="text-xs font-black text-slate-800">#{{ $booking->booking_code }}</p>
-                                        <p class="text-[9px] font-bold text-blue-600 uppercase">Batch
+                                        <p class="text-xs font-bold text-blue-600 uppercase">Batch
                                             #{{ $batch->batch_number }}</p>
                                     </div>
                                 </div>
                                 <span
-                                    class="px-2 py-1 text-[9px] font-black bg-blue-50 text-blue-600 rounded-md animate-pulse">
+                                    class="px-2 py-1 text-xs font-black bg-blue-50 text-blue-600 rounded-md animate-pulse">
                                     IRRADIATING
                                 </span>
                             </div>
 
                             <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                                 <div>
-                                    <p class="text-[9px] font-black text-slate-400 uppercase">Product</p>
+                                    <p class="text-xs font-black text-slate-500 uppercase">Product</p>
                                     <p class="text-xs font-bold truncate text-slate-700">{{ $product->product_name ?? '-' }}
                                     </p>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] font-black text-slate-400 uppercase text-right">Target Dose</p>
+                                    <p class="text-xs font-black text-slate-500 uppercase text-right">Target Dose</p>
                                     <p class="text-xs font-bold text-right text-slate-700">{{ $batch->target_dose !== null ? \App\Support\NumberFormatter::smart($batch->target_dose, 4) : '-' }}
                                         kGy</p>
                                 </div>
@@ -119,7 +119,7 @@
                 <div class="hidden overflow-x-auto lg:block">
                     <table class="app-data-table w-full text-left border-separate border-spacing-y-3">
                         <thead>
-                            <tr class="text-[10px] font-black tracking-[0.18em] text-slate-400 uppercase">
+                            <tr class="text-xs font-black tracking-[0.18em] text-slate-500 uppercase">
                                 <th class="px-6 py-3">Booking & Batch</th>
                                 <th class="px-6 py-3">Customer</th>
                                 <th class="px-6 py-3">Product</th>
@@ -146,7 +146,7 @@
                                             <div>
                                                 <p class="text-sm font-black text-slate-800">#{{ $booking->booking_code }}
                                                 </p>
-                                                <p class="text-[10px] font-bold text-blue-600">BATCH
+                                                <p class="text-xs font-bold text-blue-600">BATCH
                                                     #{{ $batch->batch_number }}</p>
                                             </div>
                                         </div>
@@ -154,7 +154,7 @@
                                     <td class="px-6 py-4 border-y border-slate-100">
                                         <p class="text-sm font-bold text-slate-700">
                                             {{ $booking->customer->company_name ?? '-' }}</p>
-                                        <p class="text-[10px] text-slate-400 font-bold italic">
+                                        <p class="text-xs text-slate-500 font-bold italic">
                                             {{ $booking->customer->contacts->first()->name ?? 'Guest' }}</p>
                                     </td>
                                     <td class="px-6 py-4 border-y border-slate-100">
@@ -167,11 +167,11 @@
                                     </td>
                                     <td class="px-6 py-4 text-center border-y border-slate-100">
                                         <p class="text-sm font-black text-slate-700">{{ $batch->target_dose !== null ? \App\Support\NumberFormatter::smart($batch->target_dose, 4) : '-' }} <span
-                                                class="text-[10px] text-slate-400">kGy</span></p>
+                                                class="text-xs text-slate-500">kGy</span></p>
                                     </td>
                                     <td class="px-6 py-4 text-center border-y border-slate-100">
                                         <span
-                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[9px] font-black text-blue-600 uppercase bg-blue-50 rounded-lg">
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black text-blue-600 uppercase bg-blue-50 rounded-lg">
                                             <i class="fa-solid fa-spinner fa-spin"></i> Irradiating
                                         </span>
                                     </td>
@@ -189,7 +189,7 @@
                                             data-scangear="{{ $batch->scan_gear !== null ? \App\Support\NumberFormatter::smart($batch->scan_gear, 4) : '' }}"
                                             data-loading-mode="{{ $batch->loading_mode ?? '' }}"
                                             data-offline-at="{{ $batch->offline_at }}" {{-- Tambahkan ini --}}
-                                            class="inline-flex items-center gap-2 px-4 py-2.5 text-[10px] font-black uppercase border-2 border-slate-200 rounded-xl hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all active:scale-95">
+                                            class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-black uppercase border-2 border-slate-200 rounded-xl hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all active:scale-95">
                                             <i class="fa-solid fa-eye"></i> Finish
                                         </button>
                                     </td>
@@ -222,11 +222,11 @@
                             <h3 class="text-lg font-black md:text-xl text-slate-800"
                                 x-text="step === 1 ? 'Review Parameters' : 'Quality Assurance'"></h3>
                             <p id="headerBookingCode"
-                                class="text-[10px] font-black tracking-widest text-blue-600 uppercase">Loading...</p>
+                                class="text-xs font-black tracking-widest text-blue-600 uppercase">Loading...</p>
                         </div>
                     </div>
                     <button data-modal-dismiss type="button" onclick="closeBatchDetailModal()"
-                        class="flex items-center justify-center w-8 h-8 transition-colors rounded-xl bg-slate-50 text-slate-400 hover:text-red-500">
+                        class="flex items-center justify-center w-8 h-8 transition-colors rounded-xl bg-slate-50 text-slate-500 hover:text-red-500" aria-label="Close">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -256,12 +256,12 @@
                         <div class="p-5 border border-blue-100 bg-blue-50/40 rounded-[1.5rem] shadow-sm shadow-blue-50">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <p class="text-[10px] font-black text-blue-400 uppercase tracking-wider mb-1">Current
+                                    <p class="text-xs font-black text-blue-400 uppercase tracking-wider mb-1">Current
                                         Irradiation Duration</p>
                                     <div class="flex items-baseline gap-2">
                                         <p id="realtimeTimer" class="text-3xl font-black tracking-tighter text-blue-700">
                                             00:00:00</p>
-                                        <span class="text-[10px] font-bold text-blue-400 uppercase">Elapsed</span>
+                                        <span class="text-xs font-bold text-blue-400 uppercase">Elapsed</span>
                                     </div>
                                 </div>
                                 <div
@@ -276,18 +276,18 @@
                             {{-- Left: Customer & Product --}}
                             <div class="px-1 space-y-5">
                                 <div>
-                                    <p class="text-[9px] font-black text-slate-400 uppercase mb-1 tracking-widest">Customer
+                                    <p class="text-xs font-black text-slate-500 uppercase mb-1 tracking-widest">Customer
                                     </p>
                                     <p id="detailCompanyName" class="text-sm font-black leading-tight text-slate-700">-
                                     </p>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] font-black text-slate-400 uppercase mb-1 tracking-widest">Product
+                                    <p class="text-xs font-black text-slate-500 uppercase mb-1 tracking-widest">Product
                                         Item</p>
                                     <p id="detailProductName" class="text-sm font-bold text-slate-600">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] font-black text-slate-400 uppercase mb-1 tracking-widest">
+                                    <p class="text-xs font-black text-slate-500 uppercase mb-1 tracking-widest">
                                         Processing Quantity</p>
                                     <div class="flex items-center gap-2">
                                         <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
@@ -298,25 +298,25 @@
 
                             {{-- Right: Parameters Card --}}
                             <div class="p-5 space-y-3.5 border bg-slate-50/50 border-slate-100 rounded-[1.5rem]">
-                                <p class="text-[9px] font-black text-slate-400 uppercase mb-2 tracking-widest text-center">
+                                <p class="text-xs font-black text-slate-500 uppercase mb-2 tracking-widest text-center">
                                     Process Parameters</p>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-slate-500 font-bold uppercase text-[9px]">Target Dose</span>
+                                    <span class="text-slate-500 font-bold uppercase text-xs">Target Dose</span>
                                     <span id="detailTargetDose"
                                         class="px-2.5 py-1 text-xs font-black bg-white border border-slate-100 text-slate-800 rounded-lg">-</span>
                                 </div>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-slate-500 font-bold uppercase text-[9px]">Beam Speed</span>
+                                    <span class="text-slate-500 font-bold uppercase text-xs">Beam Speed</span>
                                     <span id="detailBeamSpeed" class="text-xs font-black text-slate-800">-</span>
                                 </div>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-slate-500 font-bold uppercase text-[9px]">Frequency</span>
+                                    <span class="text-slate-500 font-bold uppercase text-xs">Frequency</span>
                                     <span id="detailFrequency" class="text-xs font-black text-slate-800">-</span>
                                 </div>
                                 <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                                    <span class="text-slate-500 font-bold uppercase text-[9px]">Loading Mode</span>
+                                    <span class="text-slate-500 font-bold uppercase text-xs">Loading Mode</span>
                                     <span id="detailLoadingMode"
-                                        class="text-[10px] font-black text-blue-600 uppercase">-</span>
+                                        class="text-xs font-black text-blue-600 uppercase">-</span>
                                 </div>
                             </div>
                         </div>
@@ -328,7 +328,7 @@
                         x-transition:enter-end="opacity-100 translate-x-0" class="space-y-5">
                         <div class="p-4 mb-6 border bg-emerald-50/30 rounded-2xl border-emerald-100">
                             <label
-                                class="block mb-2 text-[10px] font-black uppercase text-emerald-600 tracking-wider text-center">Actual
+                                class="block mb-2 text-xs font-black uppercase text-emerald-600 tracking-wider text-center">Actual
                                 Dose Measured (kGy)</label>
                             <input type="number" step="0.1" name="actual_dose" required placeholder="0.0"
                                 class="w-full px-5 py-4 text-2xl font-black text-center transition-all bg-white border-2 outline-none border-emerald-100 rounded-xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 text-emerald-700">
@@ -336,7 +336,7 @@
 
                         <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                             <div class="space-y-1.5">
-                                <label class="block px-1 text-[10px] font-black uppercase text-slate-400">Visual
+                                <label class="block px-1 text-xs font-black uppercase text-slate-500">Visual
                                     Check</label>
                                 <select name="visual_check"
                                     class="w-full px-4 py-3.5 text-sm font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500 transition-all">
@@ -345,7 +345,7 @@
                                 </select>
                             </div>
                             <div class="space-y-1.5">
-                                <label class="block px-1 text-[10px] font-black uppercase text-slate-400">Indicator
+                                <label class="block px-1 text-xs font-black uppercase text-slate-500">Indicator
                                     Change</label>
                                 <select name="indicator_check"
                                     class="w-full px-4 py-3.5 text-sm font-bold border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500 transition-all">
@@ -357,7 +357,7 @@
 
                         <div class="p-5 border-2 border-dashed border-slate-200 rounded-[1.5rem] bg-slate-50/50">
                             <label
-                                class="block mb-4 text-[10px] font-black uppercase text-slate-500 text-center tracking-widest">Package
+                                class="block mb-4 text-xs font-black uppercase text-slate-500 text-center tracking-widest">Package
                                 Integrity Assessment</label>
                             <div class="flex justify-center gap-8">
                                 <label class="flex items-center gap-3 cursor-pointer group">
@@ -379,12 +379,12 @@
                             <div x-cloak x-show="hasDamage === 'yes'" x-transition.opacity.duration.150ms
                                 class="grid grid-cols-4 gap-3 pt-5 mt-5 border-t border-slate-200">
                                 <div class="col-span-1">
-                                    <label class="block mb-1.5 text-[9px] font-black uppercase text-red-500">Qty</label>
+                                    <label class="block mb-1.5 text-xs font-black uppercase text-red-500">Qty</label>
                                     <input type="number" min="1" step="1" name="damaged_qty" placeholder="0"
                                         class="w-full p-3 text-xs font-bold bg-white border border-red-100 outline-none rounded-xl focus:ring-2 focus:ring-red-500">
                                 </div>
                                 <div class="col-span-3">
-                                    <label class="block mb-1.5 text-[9px] font-black uppercase text-red-500">Damage
+                                    <label class="block mb-1.5 text-xs font-black uppercase text-red-500">Damage
                                         Explanation</label>
                                     <input type="text" name="damage_description"
                                         placeholder="e.g. Box ripped during loading"
@@ -394,7 +394,7 @@
                         </div>
 
                         <div class="space-y-1.5">
-                            <label class="block px-1 text-[10px] font-black uppercase text-slate-400">General Production
+                            <label class="block px-1 text-xs font-black uppercase text-slate-500">General Production
                                 Notes</label>
                             <textarea name="qa_notes" rows="2" placeholder="Add any additional observations..."
                                 class="w-full px-5 py-3 text-sm font-bold transition-all border-none bg-slate-100 rounded-xl focus:ring-2 focus:ring-blue-500"></textarea>
@@ -406,11 +406,11 @@
                 <div class="flex items-center justify-between p-6 border-t md:p-8 bg-slate-50 shrink-0 border-slate-100">
                     <div x-cloak x-show="step === 1">
                         <button data-modal-dismiss type="button" onclick="closeBatchDetailModal()"
-                            class="px-5 py-3 text-xs font-black uppercase transition-all text-slate-400 hover:text-red-500">Cancel</button>
+                            class="px-5 py-3 text-xs font-black uppercase transition-all text-slate-500 hover:text-red-500">Cancel</button>
                     </div>
                     <div x-cloak x-show="step === 2">
                         <button type="button" @click="step = 1"
-                            class="flex items-center gap-2 px-5 py-3 text-xs font-black uppercase transition-all text-slate-400 hover:text-slate-600">
+                            class="flex items-center gap-2 px-5 py-3 text-xs font-black uppercase transition-all text-slate-500 hover:text-slate-600">
                             <i class="fa-solid fa-arrow-left"></i> Parameters
                         </button>
                     </div>
@@ -418,7 +418,7 @@
                     <div x-cloak x-show="step === 1">
                         <button type="button" @click="step = 2"
                             class="flex items-center gap-2 px-8 py-4 text-xs font-black text-white uppercase transition-all shadow-xl bg-slate-900 rounded-2xl hover:bg-blue-600 active:scale-95 shadow-slate-200">
-                            Open QA Form <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            Open QA Form <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>
                     </div>
                     <div x-cloak x-show="step === 2">

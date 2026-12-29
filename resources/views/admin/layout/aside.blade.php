@@ -12,8 +12,8 @@
     $navActive = 'bg-blue-600 text-white shadow-lg shadow-blue-950/20';
     $navParent = 'bg-slate-900 text-slate-100';
     $subBase =
-        'block rounded-lg px-3 py-2 text-[11px] font-medium transition-colors duration-200 3xl:px-4 3xl:py-2.5 3xl:text-xs';
-    $subIdle = 'text-slate-500 hover:bg-slate-900 hover:text-slate-200';
+        'block rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-200 3xl:px-4 3xl:py-2.5 3xl:text-xs';
+    $subIdle = 'text-slate-400 hover:bg-slate-900 hover:text-slate-200';
     $subActive = 'bg-slate-900 text-blue-400';
 @endphp
 
@@ -29,7 +29,7 @@
             </div>
             <div class="min-w-0">
                 <p class="truncate text-[15px] font-extrabold 3xl:text-base tracking-tight text-white">Beam Admin</p>
-                <p class="mt-0.5 truncate text-[10px] font-medium tracking-wide 3xl:text-[11px] text-slate-500">E-BEAM
+                <p class="mt-0.5 truncate text-xs font-medium tracking-wide 3xl:text-xs text-slate-400">E-BEAM
                     OPERATIONS</p>
             </div>
         </a>
@@ -48,7 +48,7 @@
 
     <nav class="flex-1 overflow-y-auto px-3 py-5 3xl:px-4 3xl:py-6 [scrollbar-width:thin]">
         <div class="mb-6 space-y-1">
-            <p class="mb-2 px-3 text-[9px] font-extrabold uppercase 3xl:text-[10px] tracking-[0.16em] text-slate-600">
+            <p class="mb-2 px-3 text-xs font-extrabold uppercase 3xl:text-xs tracking-[0.16em] text-slate-400">
                 Workspace</p>
 
             <a href="{{ route('admin.dashboard') }}" title="Dashboard"
@@ -66,7 +66,7 @@
                 <i class="fa-solid fa-clipboard-list w-5 shrink-0 text-center text-[13px] 3xl:text-sm"></i>
                 <span>Order Management</span>
                 @if ($pendingOrders > 0)
-                    <span class="ml-auto rounded-md bg-blue-500/15 px-1.5 py-0.5 text-[9px] font-bold text-blue-300">{{ $pendingOrders }}</span>
+                    <span class="ml-auto rounded-md bg-blue-500/15 px-1.5 py-0.5 text-xs font-bold text-blue-300">{{ $pendingOrders }}</span>
                 @endif
             </a>
 
@@ -79,7 +79,7 @@
                 <span>Product Testing</span>
                 @if ($pendingTests > 0)
                     <span
-                        class="ml-auto rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-300">{{ $pendingTests }}</span>
+                        class="ml-auto rounded-md bg-amber-500/15 px-1.5 py-0.5 text-xs font-extrabold text-amber-300">{{ $pendingTests }}</span>
                 @endif
             </a>
             @endif
@@ -92,7 +92,7 @@
         </div>
 
         <div class="mb-6 space-y-1">
-            <p class="mb-2 px-3 text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate-600">Management</p>
+            <p class="mb-2 px-3 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400">Management</p>
             @if(in_array($role,['superadmin','cargo_admin']))
                 <a href="{{ route('admin.pallets.index') }}" title="Warehouse" data-compact-label="Warehouse" class="{{ $navBase }} {{ request()->routeIs('admin.pallets.*') ? $navActive : $navIdle }}"><i class="fa-solid fa-warehouse w-5 text-center"></i><span>Warehouse</span></a>
             @endif

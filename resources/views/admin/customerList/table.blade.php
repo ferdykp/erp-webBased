@@ -1,7 +1,7 @@
 <div class="overflow-x-auto">
     <table class="app-data-table w-full text-left border-collapse min-w-[800px] lg:min-w-full">
         <thead
-            class="bg-slate-50/50 text-[10px] font-black uppercase text-slate-400 tracking-widest border-b border-slate-50">
+            class="bg-slate-50/50 text-xs font-black uppercase text-slate-500 tracking-widest border-b border-slate-50">
             <tr>
                 <th class="px-6 py-5 md:px-8">Company</th>
                 <th class="px-6 py-5">PIC Info</th>
@@ -20,7 +20,7 @@
                             </div>
                             <div class="flex flex-col">
                                 <span class="font-bold text-slate-800">{{ $customer->company_name ?? '-' }}</span>
-                                <span class="text-xs text-slate-400">{{ $customer->email }}</span>
+                                <span class="text-xs text-slate-500">{{ $customer->email }}</span>
                             </div>
                         </div>
                     </td>
@@ -30,23 +30,23 @@
                     </td>
                     <td class="px-6 py-5 text-center">
                         <span
-                            class="px-3 py-1 rounded-lg text-[10px] font-black uppercase {{ $customer->status == 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600' }}">
+                            class="px-3 py-1 rounded-lg text-xs font-black uppercase {{ $customer->status == 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600' }}">
                             {{ $customer->status }}
                         </span>
                     </td>
                     <td class="px-6 py-5 text-right md:px-8">
                         <div class="flex justify-end gap-2">
                             <button aria-label="View {{ $customer->company_name }}" @click="openProfile = true; selectedCustomer = {{ json_encode($customer) }}"
-                                class="p-2.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
+                                class="p-2.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
                                 <i class="fa-solid fa-eye"></i>
                             </button>
                             @if (in_array(auth('admin')->user()->role, ['superadmin']))
                                 <button aria-label="Edit {{ $customer->company_name }}" @click="selectedCustomer = {{ json_encode($customer) }}; selectedCustomer.address_line = selectedCustomer.addresses?.find(address => address.type === 'office')?.address_line ?? selectedCustomer.addresses?.[0]?.address_line ?? ''; openEdit = true"
-                                    class="p-2.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-xl transition-all">
+                                    class="p-2.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-xl transition-all">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
                                 <button aria-label="Delete {{ $customer->company_name }}" @click="selectedCustomer = {{ json_encode($customer) }}; openDelete = true"
-                                    class="p-2.5 transition-all bg-white rounded-xl text-slate-400 border-slate-200 hover:text-rose-600 hover:border-rose-100 hover:bg-rose-50">
+                                    class="p-2.5 transition-all bg-white rounded-xl text-slate-500 border-slate-200 hover:text-rose-600 hover:border-rose-100 hover:bg-rose-50">
                                     <i class="text-md fa-solid fa-trash-can"></i>
                                 </button>
                             @endif
@@ -55,7 +55,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="py-20 text-center text-slate-400">No customers found.</td>
+                    <td colspan="4" class="py-20 text-center text-slate-500">No customers found.</td>
                 </tr>
             @endforelse
         </tbody>

@@ -46,8 +46,8 @@
                         {{ auth('admin')->user()->name }}</h2>
                     <div class="flex flex-col items-center gap-1 sm:flex-row sm:gap-2">
                         <span
-                            class="px-3 py-1 mt-1 text-[10px] font-black tracking-widest text-blue-600 uppercase bg-blue-50 rounded-full w-fit">Administrator</span>
-                        <p class="text-xs italic font-medium text-slate-400">ID:
+                            class="px-3 py-1 mt-1 text-xs font-black tracking-widest text-blue-600 uppercase bg-blue-50 rounded-full w-fit">Administrator</span>
+                        <p class="text-xs italic font-medium text-slate-500">ID:
                             #{{ str_pad(auth('admin')->id(), 5, '0', STR_PAD_LEFT) }}</p>
                     </div>
                 </div>
@@ -69,12 +69,12 @@
 
                 <div class="grid grid-cols-1 gap-4 sm:gap-6">
                     <div class="pb-4 border-b border-slate-50">
-                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">Email
+                        <label class="text-xs font-black text-slate-500 uppercase tracking-[0.15em]">Email
                             Address</label>
                         <p class="mt-1 font-bold break-all text-slate-800">{{ auth('admin')->user()->email }}</p>
                     </div>
                     <div>
-                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">Phone
+                        <label class="text-xs font-black text-slate-500 uppercase tracking-[0.15em]">Phone
                             Number</label>
                         <p class="mt-1 font-bold text-slate-800">{{ auth('admin')->user()->phone ?? '+62 812-3456-7890' }}
                         </p>
@@ -94,11 +94,11 @@
 
                 <div class="space-y-4">
                     <div class="pb-4 border-b border-slate-50">
-                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">Password</label>
+                        <label class="text-xs font-black text-slate-500 uppercase tracking-[0.15em]">Password</label>
                         <div class="flex items-center justify-between mt-1">
                             <p class="font-bold tracking-widest text-slate-800">••••••••••••</p>
                             <span
-                                class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Secure</span>
+                                class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Secure</span>
                         </div>
                     </div>
 
@@ -116,7 +116,7 @@
 
         {{-- FOOTER / SYSTEM INFO (Optional) --}}
         <div class="text-center">
-            <p class="text-[10px] font-bold text-slate-300 uppercase tracking-widest">
+            <p class="text-xs font-bold text-slate-300 uppercase tracking-widest">
                 Last login: {{ now()->format('d M Y, H:i') }} • Server Time (WIB)
             </p>
         </div>

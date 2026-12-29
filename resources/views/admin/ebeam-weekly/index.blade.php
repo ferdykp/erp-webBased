@@ -12,7 +12,7 @@
         <div>
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">E-Beam Operations</p>
             <h1 class="mt-2 text-2xl font-black tracking-tight text-slate-900">Weekly Monitoring</h1>
-            <p class="mt-1 text-sm text-slate-500">Satu Weekly Record per mesin untuk setiap minggu.</p>
+            <p class="mt-1 text-sm text-slate-500">One weekly record per machine for each week.</p>
         </div>
         @if($canEdit)
             <a href="{{ route('admin.ebeam-weekly.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700">
@@ -22,12 +22,12 @@
     </div>
 
     <form method="GET" class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label class="text-xs font-bold text-slate-600">Minggu (pilih tanggal dalam minggu)
+        <label class="text-xs font-bold text-slate-600">Week (pick any date in the week)
             <input type="date" name="week" value="{{ request('week') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
         </label>
-        <label class="text-xs font-bold text-slate-600">Mesin
+        <label class="text-xs font-bold text-slate-600">Machine
             <select name="machine" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                <option value="">Semua mesin</option>
+                <option value="">All machines</option>
                 @foreach($machines as $machine)
                     <option value="{{ $machine->id }}" @selected(request('machine') == $machine->id)>{{ $machine->name }}</option>
                 @endforeach
@@ -42,20 +42,20 @@
     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div class="overflow-x-auto">
             <table class="app-data-table min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead class="bg-slate-50 text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
-                    <tr><th class="px-5 py-3">Mesin</th><th class="px-5 py-3">Minggu</th><th class="px-5 py-3">Tanggal Weekly Record</th><th class="px-5 py-3 text-right">Aksi</th></tr>
+                <thead class="bg-slate-50 text-xs font-extrabold uppercase tracking-wide text-slate-500">
+                    <tr><th class="px-5 py-3">Machine</th><th class="px-5 py-3">Week</th><th class="px-5 py-3">Weekly Record Date</th><th class="px-5 py-3 text-right">Actions</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($records as $record)
                         <tr class="hover:bg-slate-50/70">
-                            <td class="px-5 py-4 font-bold text-slate-800">{{ $record->productionLine?->name ?? 'Mesin diarsipkan' }}</td>
+                            <td class="px-5 py-4 font-bold text-slate-800">{{ $record->productionLine?->name ?? 'Archived machine' }}</td>
                             <td class="px-5 py-4 text-slate-600">{{ $record->week_start->format('Y-m-d') }} – {{ $record->week_start->copy()->addDays(6)->format('Y-m-d') }}</td>
                             <td class="px-5 py-4 text-slate-600">{{ $record->record_date->format('Y-m-d') }}</td>
                             <td class="px-5 py-4">
                                 <div class="flex justify-end gap-2">
                                     @if($canEdit)<a href="{{ route('admin.ebeam-weekly.edit', $record) }}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">Buka / Edit</a>@endif
                                     <a href="{{ route('admin.ebeam-weekly.preview', $record) }}" target="_blank" rel="noopener" data-no-page-transition class="rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50"><i class="fa-solid fa-eye mr-1"></i> Preview / Print</a>
-                                    <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition onclick="return confirm('Are you sure you want to download this Weekly Record PDF?')" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100"><i class="fa-solid fa-download mr-1"></i> PDF</a>
+                                    <a href="{{ route('admin.ebeam-weekly.download', $record) }}" data-no-page-transition class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100"><i class="fa-solid fa-download mr-1"></i> PDF</a>
                                     @if($canTrash)
                                         <form method="POST" action="{{ route('admin.ebeam-weekly.destroy', $record) }}" data-confirm-action="Move this Weekly Record to Trash? It can be restored later." data-record-name="{{ $record->getTrashLabel() }}">@csrf @method('DELETE')
                                             <button type="submit" title="Move to Trash" class="rounded-lg border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50"><i class="fa-solid fa-trash-can mr-1"></i> Move to Trash</button>
@@ -65,7 +65,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="px-5 py-12 text-center text-sm text-slate-500">Belum ada Weekly Record untuk filter ini.</td></tr>
+                        <tr><td colspan="4" class="px-5 py-12 text-center text-sm text-slate-500">No weekly records match this filter.</td></tr>
                     @endforelse
                 </tbody>
             </table>

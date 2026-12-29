@@ -6,32 +6,32 @@
         {{-- WELCOME STATS --}}
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div
-                class="bg-gradient-to-br from-blue-600 to-indigo-700 p-6 rounded-[2rem] text-white shadow-xl shadow-blue-200 relative overflow-hidden group">
+                class="bg-gradient-to-br from-blue-600 to-indigo-700 p-6 rounded-2xl text-white shadow-xl shadow-blue-200 relative overflow-hidden group">
                 <i
                     class="fa-solid fa-calendar-check absolute right-[-10%] bottom-[-10%] text-9xl opacity-10 group-hover:scale-110 transition-transform"></i>
                 <p class="text-sm font-bold tracking-wider text-blue-100 uppercase">Total Bookings</p>
                 <h3 class="mt-2 text-4xl font-black">{{ $data->total() }}</h3>
-                <p class="inline-block px-3 py-1 mt-4 text-xs rounded-full bg-white/20 backdrop-blur-sm">Active Sessions</p>
+                <p class="inline-block px-3 py-1 mt-4 text-xs rounded-full bg-white/20 backdrop-blur-sm">All time</p>
             </div>
 
-            <div class="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col justify-center">
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-center">
                 <div class="flex items-center gap-4">
-                    <div class="flex items-center justify-center w-12 h-12 text-green-600 bg-green-50 rounded-2xl">
-                        <i class="text-xl fa-solid fa-circle-check"></i>
+                    <div class="flex items-center justify-center w-12 h-12 text-blue-600 bg-blue-50 rounded-2xl">
+                        <i class="text-xl fa-solid fa-ticket" aria-hidden="true"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-gray-400 uppercase">Latest Ticket</p>
-                        <p class="font-black text-gray-900">{{ $data->first()->booking_code ?? '-' }}</p>
+                        <p class="text-xs font-bold text-slate-500 uppercase">Latest Ticket</p>
+                        <p class="font-black text-slate-900">{{ $data->first()->booking_code ?? '-' }}</p>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col justify-center">
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-center">
                 <a href="{{ route('customer.booking.create') }}"
                     class="flex items-center justify-between transition-colors group hover:text-blue-600">
                     <div>
-                        <p class="text-lg font-black text-gray-900">Need a service?</p>
-                        <p class="text-sm text-gray-400">Create new booking now</p>
+                        <p class="text-lg font-black text-slate-900">Need a service?</p>
+                        <p class="text-sm text-slate-500">Create new booking now</p>
                     </div>
                     <div
                         class="flex items-center justify-center w-12 h-12 text-white transition-transform bg-blue-600 shadow-lg rounded-2xl shadow-blue-200 group-hover:rotate-12">
@@ -42,20 +42,20 @@
         </div>
 
         {{-- MAIN TABLE CARD --}}
-        <div class="bg-white shadow-sm border border-gray-100 rounded-[2rem] overflow-hidden">
+        <div class="bg-white shadow-sm border border-slate-100 rounded-2xl overflow-hidden">
 
-            <div class="flex flex-col justify-between gap-4 p-8 border-b border-gray-50 md:flex-row md:items-center">
+            <div class="flex flex-col justify-between gap-4 p-8 border-b border-slate-50 md:flex-row md:items-center">
                 <div>
-                    <h2 class="text-2xl font-black tracking-tight text-gray-900">Your History</h2>
-                    <p class="mt-1 text-sm text-gray-400">Manage and track your service tickets</p>
+                    <h2 class="text-2xl font-black tracking-tight text-slate-900">Your History</h2>
+                    <p class="mt-1 text-sm text-slate-500">Manage and track your service tickets</p>
                 </div>
 
                 {{-- SEARCH --}}
                 <div class="relative group">
                     <i
-                        class="absolute text-gray-400 transition-colors -translate-y-1/2 fa-solid fa-magnifying-glass left-4 top-1/2 group-focus-within:text-blue-600"></i>
+                        class="absolute text-slate-500 transition-colors -translate-y-1/2 fa-solid fa-magnifying-glass left-4 top-1/2 group-focus-within:text-blue-600"></i>
                     <input type="text" id="search" name="search" placeholder="Search by ticket code..."
-                        class="w-full rounded-2xl border-transparent bg-gray-50 py-3.5 !pl-12 pr-4 text-sm outline-none transition-all focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-100 md:w-80">
+                        class="w-full rounded-2xl border-transparent bg-slate-50 py-3.5 !pl-12 pr-4 text-sm outline-none transition-all focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-100 md:w-80">
                 </div>
             </div>
 
@@ -68,17 +68,17 @@
 
 <div data-ui-modal role="dialog" aria-modal="true" tabindex="-1" id="detailModal"
     class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all duration-300">
-    <div class="w-full max-w-2xl bg-white shadow-2xl rounded-[2.5rem] overflow-hidden transform transition-all scale-95 opacity-0"
+    <div class="w-full max-w-2xl bg-white shadow-2xl rounded-2xl overflow-hidden transform transition-all scale-95 opacity-0"
         id="modalContainer">
 
-        <div class="flex items-center justify-between p-8 border-b border-gray-50">
+        <div class="flex items-center justify-between p-8 border-b border-slate-50">
             <div>
-                <h3 class="text-xl font-black text-gray-900">Booking Summary</h3>
-                {{-- <p class="mt-1 text-xs font-bold tracking-widest text-gray-400 uppercase" id="modalTicketCode">Ticket:
+                <h3 class="text-xl font-black text-slate-900">Booking Summary</h3>
+                {{-- <p class="mt-1 text-xs font-bold tracking-widest text-slate-500 uppercase" id="modalTicketCode">Ticket:
                     Loading...</p> --}}
             </div>
             <button type="button" data-modal-dismiss onclick="closeModal()"
-                class="flex items-center justify-center w-10 h-10 text-gray-400 transition-colors rounded-full bg-gray-50 hover:text-red-500">
+                class="flex items-center justify-center w-10 h-10 text-slate-500 transition-colors rounded-full bg-slate-50 hover:text-red-500" aria-label="Close">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -87,8 +87,8 @@
             {{-- Content from AJAX --}}
         </div>
 
-        <div class="flex items-center justify-between p-8 bg-gray-50">
-            <button type="button" data-modal-dismiss onclick="closeModal()" class="text-sm font-bold text-gray-500 hover:text-gray-700">Close
+        <div class="flex items-center justify-between p-8 bg-slate-50">
+            <button type="button" data-modal-dismiss onclick="closeModal()" class="text-sm font-bold text-slate-500 hover:text-slate-700">Close
                 Window</button>
             <a id="printBtn" href="#" target="_blank"
                 class="flex items-center gap-2 px-8 py-3 text-sm font-black text-white transition-all bg-blue-600 shadow-lg rounded-2xl shadow-blue-200 hover:bg-blue-700 active:scale-95">
@@ -136,7 +136,7 @@
                 // document.getElementById('modalTicketCode').innerText = 'Ticket: ' + code;
             }).catch(error => {
                 if (error.name !== 'AbortError' && !request.signal.aborted) {
-                    content.textContent = 'Detail gagal dimuat. Tutup dan coba lagi.';
+                    content.textContent = 'Could not load details. Close and try again.';
                 }
             });
     }

@@ -8,13 +8,13 @@
             <div class="flex flex-col gap-4 mb-6 md:flex-row md:items-center md:justify-between md:mb-8">
                 <div>
                     <h3 class="text-xl font-black md:text-3xl text-slate-800">Check-in Process</h3>
-                    <p class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-slate-500">
+                    <p class="text-xs md:text-xs font-medium tracking-widest uppercase text-slate-500">
                         Code: <span id="display_booking_code" class="text-blue-600"></span>
                     </p>
                 </div>
                 <button type="button" data-modal-dismiss onclick="closeWarehouseModal()"
-                    class="absolute p-3 transition-all top-6 right-6 md:static bg-slate-50 hover:bg-red-50 rounded-2xl group">
-                    <i class="fa-solid fa-xmark text-slate-400 group-hover:text-red-500"></i>
+                    class="absolute p-3 transition-all top-6 right-6 md:static bg-slate-50 hover:bg-red-50 rounded-2xl group" aria-label="Close">
+                    <i class="fa-solid fa-xmark text-slate-500 group-hover:text-red-500"></i>
                 </button>
             </div>
 
@@ -25,11 +25,11 @@
                     <div class="flex flex-col items-center gap-2 step-item {{ $index == 0 ? 'active' : '' }}"
                         data-step="{{ $step[1] }}">
                         <div
-                            class="flex items-center justify-center w-8 h-8 text-xs font-bold transition-all rounded-full md:w-10 md:h-10 md:text-sm step-circle {{ $index == 0 ? 'bg-blue-600 text-white shadow-lg shadow-blue-100' : 'bg-slate-100 text-slate-400' }}">
+                            class="flex items-center justify-center w-8 h-8 text-xs font-bold transition-all rounded-full md:w-10 md:h-10 md:text-sm step-circle {{ $index == 0 ? 'bg-blue-600 text-white shadow-lg shadow-blue-100' : 'bg-slate-100 text-slate-500' }}">
                             {{ $step[1] }}
                         </div>
                         <span
-                            class="text-[8px] md:text-[10px] font-black uppercase text-slate-400">{{ $step[0] }}</span>
+                            class="text-xs md:text-xs font-black uppercase text-slate-500">{{ $step[0] }}</span>
                     </div>
                     @if (!$loop->last)
                         <div class="flex-1 h-px mx-2 bg-slate-100 md:mx-4"></div>
@@ -64,13 +64,13 @@
                             @foreach ($infoFields as $field)
                                 <div>
                                     <p
-                                        class="text-[8px] md:text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                                        class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-widest mb-1">
                                         {{ $field[0] }}</p>
                                     <p id="{{ $field[1] }}"
                                         class="text-xs font-black md:text-base {{ $field[2] }} truncate">-</p>
                                     @if (isset($field[3]))
                                         <span id="{{ $field[3] }}"
-                                            class="text-[10px] font-bold text-slate-500"></span>
+                                            class="text-xs font-bold text-slate-500"></span>
                                     @endif
                                 </div>
                             @endforeach
@@ -79,14 +79,14 @@
                         <div class="grid grid-cols-1 gap-4 pt-6 border-t border-blue-100/50 sm:grid-cols-2 md:gap-6">
                             <div>
                                 <p
-                                    class="text-[8px] md:text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                                    class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-widest mb-1">
                                     Dose Range</p>
                                 <p class="text-xs font-black md:text-sm text-emerald-600"><span id="check_dmin">-</span>
                                     - <span id="check_dmax">-</span> kGy</p>
                             </div>
                             <div>
                                 <p
-                                    class="text-[8px] md:text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                                    class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-widest mb-1">
                                     Dimension / Pack</p>
                                 <p class="text-xs font-bold md:text-sm text-slate-700"><span
                                         id="check_dimension">-</span> Cm</p>
@@ -143,15 +143,15 @@
                         @foreach ($inputs as $input)
                             <div class="space-y-1.5">
                                 <label
-                                    class="text-[9px] md:text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">{{ $input[1] }}</label>
+                                    class="text-xs md:text-xs font-black text-gray-500 uppercase tracking-widest ml-1">{{ $input[1] }}</label>
                                 <div class="relative">
                                     <i
-                                        class="absolute text-gray-400 -translate-y-1/2 left-4 top-1/2 fa-solid {{ $input[2] }} text-xs"></i>
+                                        class="absolute text-gray-500 -translate-y-1/2 left-4 top-1/2 fa-solid {{ $input[2] }} text-xs"></i>
                                     <input type="text" name="{{ $input[0] }}" id="{{ $input[5] }}"
                                         {{ $input[4] }}
                                         class="w-full pl-10 pr-10 py-3 md:py-3.5 text-sm bg-gray-50 border border-gray-100 rounded-2xl focus:ring-4 focus:ring-blue-100 focus:bg-white focus:border-blue-500 transition-all outline-none font-bold text-gray-700">
                                     <span
-                                        class="absolute text-[10px] font-bold text-gray-400 -translate-y-1/2 right-4 top-1/2">{{ $input[3] }}</span>
+                                        class="absolute text-xs font-bold text-gray-500 -translate-y-1/2 right-4 top-1/2">{{ $input[3] }}</span>
                                 </div>
                             </div>
                         @endforeach
@@ -163,7 +163,7 @@
                             <input type="checkbox" required
                                 class="w-5 h-5 mt-0.5 text-blue-600 transition-all border-gray-200 rounded-lg focus:ring-blue-500">
                             <span
-                                class="text-[10px] md:text-xs font-bold leading-relaxed text-slate-600 group-hover:text-slate-800">
+                                class="text-xs md:text-xs font-bold leading-relaxed text-slate-600 group-hover:text-slate-800">
                                 I confirm that the physical data that arrives is in accordance with the technical
                                 specifications
                                 above.
@@ -176,7 +176,7 @@
                 <div class="hidden step-content" id="step2">
                     <div class="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-2 md:gap-6">
                         <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">
+                            <label class="text-xs font-black uppercase tracking-widest text-gray-500 ml-1">
                                 PIC Warehouse
                             </label>
                             <select name="pic_warehouse" required
@@ -189,7 +189,7 @@
                             </select>
                         </div>
                         <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">Porter
+                            <label class="text-xs font-black uppercase tracking-widest text-gray-500 ml-1">Porter
                                 Team</label>
                             <div id="porterContainer" class="space-y-2">
                                 <select name="porter_name"
@@ -205,17 +205,17 @@
 
                     <div
                         class="p-6 md:p-8 mb-8 border border-slate-100 bg-slate-50/50 rounded-[2rem] md:rounded-[2.5rem]">
-                        <h4 class="mb-6 text-[10px] md:text-sm font-black tracking-widest uppercase text-slate-400">
+                        <h4 class="mb-6 text-xs md:text-sm font-black tracking-widest uppercase text-slate-500">
                             Pallet Planning (Auto Calculation)</h4>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
                             <div class="space-y-1">
-                                <label class="text-[9px] md:text-[10px] font-black text-slate-500 uppercase ml-1">Qty
+                                <label class="text-xs md:text-xs font-black text-slate-500 uppercase ml-1">Qty
                                     per Palet</label>
                                 <input type="number" id="per_pallet" min="1"
                                     class="w-full px-5 py-3.5 text-sm font-bold bg-white border-none shadow-sm rounded-2xl focus:ring-2 focus:ring-blue-500">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[9px] md:text-[10px] font-black text-slate-500 uppercase ml-1">Number
+                                <label class="text-xs md:text-xs font-black text-slate-500 uppercase ml-1">Number
                                     of Pallets</label>
                                 <input type="number" id="pallet_count" min="1"
                                     class="w-full px-5 py-3.5 text-sm font-bold bg-white border-none shadow-sm rounded-2xl focus:ring-2 focus:ring-blue-500">
@@ -223,7 +223,7 @@
 
                             <div class="space-y-1">
                                 <label
-                                    class="text-[9px] md:text-[10px] font-black text-slate-500 uppercase ml-1">Remaining
+                                    class="text-xs md:text-xs font-black text-slate-500 uppercase ml-1">Remaining
                                     Qty</label>
                                 <input type="number" id="pallet_remainder" readonly
                                     class="w-full px-5 py-3.5 text-sm font-bold border-none bg-slate-100 rounded-2xl text-slate-500">
@@ -233,12 +233,12 @@
                         <div id="pallet_summary"
                             class="hidden p-5 mt-8 bg-white border shadow-sm border-emerald-100 rounded-3xl">
                             <h5
-                                class="text-[9px] md:text-xs font-black tracking-widest uppercase text-emerald-600 mb-4">
+                                class="text-xs md:text-xs font-black tracking-widest uppercase text-emerald-600 mb-4">
                                 Distribution Logic</h5>
                             <div class="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
                                 @foreach (['Total Qty' => 'sum_qty', 'Pallets' => 'sum_pallet', 'Isi/Pallet' => 'sum_per_pallet', 'Sisa' => 'sum_remainder'] as $label => $id)
                                     <div class="p-3 bg-slate-50 rounded-xl">
-                                        <p class="text-[8px] font-black text-slate-400 uppercase mb-0.5">
+                                        <p class="text-xs font-black text-slate-500 uppercase mb-0.5">
                                             {{ $label }}</p>
                                         <p id="{{ $id }}" class="text-xs font-black text-slate-800">0</p>
                                     </div>
@@ -254,7 +254,7 @@
                     <div class="mb-6">
                         <h4 class="text-xs font-black tracking-widest uppercase md:text-sm text-slate-800">Assign
                             Location</h4>
-                        <p class="mt-1 text-[10px] md:text-xs font-bold text-slate-400">Determine the location of the
+                        <p class="mt-1 text-xs md:text-xs font-bold text-slate-500">Determine the location of the
                             shelves for
                             each batch/pallet.</p>
                     </div>
@@ -267,12 +267,12 @@
                         <div>
                             <h4 class="text-xs font-black tracking-widest uppercase md:text-sm text-slate-800">Assign
                                 Location</h4>
-                            <p class="mt-1 text-[10px] md:text-xs font-bold text-slate-400">Group placements
+                            <p class="mt-1 text-xs md:text-xs font-bold text-slate-500">Group placements
                                 palettes based on Line and Grid.</p>
                         </div>
                         {{-- Info Status Alokasi Palet --}}
                         <div class="p-3 text-right border border-blue-100 bg-blue-50 rounded-2xl">
-                            <p class="text-[10px] font-black uppercase text-slate-400">Alocation Placement Status</p>
+                            <p class="text-xs font-black uppercase text-slate-500">Alocation Placement Status</p>
                             <p class="text-xs font-black text-slate-700">
                                 <span id="allocated_pallets_display" class="text-blue-600">0</span> / <span
                                     id="total_pallets_needed_display">0</span> Palet
@@ -296,15 +296,15 @@
             {{-- Navigation Buttons --}}
             <div class="flex flex-col gap-3 px-6 py-6 border-t md:px-12 bg-slate-50/50 sm:flex-row sm:gap-4 md:py-8">
                 <button type="button" id="prevBtn" onclick="changeStep(-1)"
-                    class="flex-1 order-2 py-4 text-[10px] md:text-xs font-black uppercase transition-all bg-white border sm:order-1 text-slate-500 border-slate-200 rounded-2xl md:rounded-3xl hover:bg-slate-100">
+                    class="flex-1 order-2 py-4 text-xs md:text-xs font-black uppercase transition-all bg-white border sm:order-1 text-slate-500 border-slate-200 rounded-2xl md:rounded-3xl hover:bg-slate-100">
                     <i class="mr-2 fa-solid fa-arrow-left"></i> Previous
                 </button>
                 <button type="button" id="nextBtn" onclick="changeStep(1)"
-                    class="flex-[2] order-1 py-4 text-[10px] md:text-xs font-black text-white uppercase bg-blue-600 shadow-xl shadow-blue-100 sm:order-2 rounded-2xl md:rounded-3xl hover:bg-blue-700 transition-all">
+                    class="flex-[2] order-1 py-4 text-xs md:text-xs font-black text-white uppercase bg-blue-600 shadow-xl shadow-blue-100 sm:order-2 rounded-2xl md:rounded-3xl hover:bg-blue-700 transition-all">
                     Continue <i class="ml-2 fa-solid fa-arrow-right"></i>
                 </button>
                 <button type="submit" id="finalSubmitBtn"
-                    class="flex-[2] order-1 hidden py-4 text-[10px] md:text-xs font-black text-white uppercase bg-emerald-500 sm:order-2 rounded-2xl md:rounded-3xl shadow-xl shadow-emerald-100">
+                    class="flex-[2] order-1 hidden py-4 text-xs md:text-xs font-black text-white uppercase bg-emerald-500 sm:order-2 rounded-2xl md:rounded-3xl shadow-xl shadow-emerald-100">
                     Confirm & Complete Check-in
                 </button>
             </div>

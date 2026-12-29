@@ -48,7 +48,7 @@
                                     {{ $booking->customer->contacts->first()->name ?? 'Guest' }}
                                 </p>
                                 <span
-                                    class="inline-block px-2 py-1 mt-1 font-mono text-[10px] font-bold rounded-lg bg-slate-100 text-slate-500">
+                                    class="inline-block px-2 py-1 mt-1 font-mono text-xs font-bold rounded-lg bg-slate-100 text-slate-500">
                                     #{{ $booking->booking_code }}
                                 </span>
                             </div>
@@ -56,24 +56,24 @@
 
                         <div class="flex flex-wrap items-center gap-4 md:gap-8 lg:justify-end">
                             <div class="flex-1 min-w-[100px] lg:flex-none lg:text-right">
-                                <p class="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                                <p class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-wider">
                                     Product</p>
                                 <p class="text-xs md:text-sm font-bold text-slate-700 truncate max-w-[150px]">
                                     {{ $product->product_name ?? '-' }}</p>
                             </div>
                             <div class="flex-1 min-w-[80px] lg:flex-none lg:text-right">
-                                <p class="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                                <p class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-wider">
                                     Total Qty</p>
                                 <p class="text-xs font-bold md:text-sm text-slate-700">{{ $totalProductQty }}
                                     {{ $product->unit ?? '' }}</p>
                             </div>
                             <div class="flex-shrink-0 lg:text-right">
-                                <p class="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                                <p class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-wider">
                                     Batch</p>
                                 <p class="text-xs font-bold md:text-sm text-slate-700">{{ $booking->batches->count() }}</p>
                             </div>
                             <div class="flex items-center justify-center w-8 h-8 ml-2 rounded-full bg-slate-50 lg:ml-4">
-                                <i class="text-xs transition-transform duration-300 fa-solid fa-chevron-down text-slate-400"
+                                <i class="text-xs transition-transform duration-300 fa-solid fa-chevron-down text-slate-500"
                                     :class="expanded ? 'rotate-180' : ''"></i>
                             </div>
                         </div>
@@ -86,9 +86,9 @@
                             <div class="p-5 border bg-slate-50/50 border-slate-100 rounded-[1.5rem] md:rounded-2xl">
                                 <div class="flex flex-col gap-2 mb-3 sm:flex-row sm:items-center sm:justify-between">
                                     <span
-                                        class="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Kapasitas
+                                        class="text-xs md:text-xs font-black text-slate-500 uppercase tracking-widest">Kapasitas
                                         Batching</span>
-                                    <span class="text-[10px] md:text-xs font-bold text-slate-400">
+                                    <span class="text-xs md:text-xs font-bold text-slate-500">
                                         {{ $totalBatchQty }} / {{ $totalProductQty }} {{ $product->unit ?? '' }}
                                         ({{ $pct }}%)
                                     </span>
@@ -112,7 +112,7 @@
                                                     <span class="block text-sm font-black text-slate-800">Batch
                                                         #{{ $batch->batch_number }}</span>
                                                     <div
-                                                        class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold text-slate-400">
+                                                        class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-slate-500">
                                                         <span>{{ \App\Support\NumberFormatter::integer($batch->quantity) }} {{ $batch->unit }}</span>
                                                         @if ($batch->productionLine)
                                                             <span class="text-slate-300">•</span>
@@ -126,14 +126,14 @@
                                             <div
                                                 class="flex items-center justify-between gap-3 pt-3 border-t sm:pt-0 sm:border-t-0 sm:justify-end">
                                                 <span
-                                                    class="px-2.5 py-1 text-[9px] font-black text-amber-600 uppercase bg-amber-50/50 border border-amber-100 rounded-lg tracking-wider">
+                                                    class="px-2.5 py-1 text-xs font-black text-amber-600 uppercase bg-amber-50/50 border border-amber-100 rounded-lg tracking-wider">
                                                     Waiting
                                                 </span>
 
                                                 {{-- Trigger Modal Konfirmasi --}}
                                                 <a href="{{ route('admin.workspace.production-board', ['search' => $batch->booking?->booking_code]) }}"
-                                                    class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 text-[10px] font-black uppercase bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-95 shadow-lg shadow-blue-100 transition-all">
-                                                    <i class="fa-solid fa-play text-[8px]"></i>
+                                                    class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-black uppercase bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-95 shadow-lg shadow-blue-100 transition-all">
+                                                    <i class="fa-solid fa-play text-xs"></i>
                                                     <span>Open Production Center</span>
                                                 </a>
                                             </div>

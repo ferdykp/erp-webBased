@@ -21,7 +21,7 @@
             }
         }">
 
-        <div class="w-full max-w-2xl overflow-hidden bg-white shadow-2xl rounded-[2.5rem] border border-white">
+        <div class="w-full max-w-2xl overflow-hidden bg-white shadow-2xl rounded-2xl border border-white">
 
             {{-- STEP TRACKER --}}
             <div class="px-10 pt-12 pb-8 bg-gradient-to-b from-slate-50 to-white">
@@ -35,7 +35,7 @@
                     {{-- Step 1 Indicator --}}
                     <div class="relative z-10 flex flex-col items-start pr-4 bg-white">
                         <div :class="step >= 1 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' :
-                            'bg-white border-slate-200 text-slate-400'"
+                            'bg-white border-slate-200 text-slate-500'"
                             class="flex items-center justify-center w-10 h-10 transition-all duration-500 border-2 rounded-2xl">
                             <template x-if="step > 1">
                                 <i class="text-xs fa-solid fa-check"></i>
@@ -45,8 +45,8 @@
                             </template>
                         </div>
                         <div class="mt-3">
-                            <p class="text-[10px] font-black uppercase tracking-[0.2em]"
-                                :class="step >= 1 ? 'text-blue-600' : 'text-slate-400'">Step 1</p>
+                            <p class="text-xs font-black uppercase tracking-[0.2em]"
+                                :class="step >= 1 ? 'text-blue-600' : 'text-slate-500'">Step 1</p>
                             <p class="text-sm font-bold text-slate-800">Company</p>
                         </div>
                     </div>
@@ -54,13 +54,13 @@
                     {{-- Step 2 Indicator --}}
                     <div class="relative z-10 flex flex-col items-end pl-4 text-right bg-white">
                         <div :class="step >= 2 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' :
-                            'bg-white border-slate-200 text-slate-400'"
+                            'bg-white border-slate-200 text-slate-500'"
                             class="flex items-center justify-center w-10 h-10 ml-auto transition-all duration-500 border-2 rounded-2xl">
                             <span class="text-xs font-black">02</span>
                         </div>
                         <div class="mt-3">
-                            <p class="text-[10px] font-black uppercase tracking-[0.2em]"
-                                :class="step >= 2 ? 'text-blue-600' : 'text-slate-400'">Step 2</p>
+                            <p class="text-xs font-black uppercase tracking-[0.2em]"
+                                :class="step >= 2 ? 'text-blue-600' : 'text-slate-500'">Step 2</p>
                             <p class="text-sm font-bold text-slate-800">Contact</p>
                         </div>
                     </div>
@@ -78,14 +78,14 @@
                     class="space-y-6">
 
                     <div>
-                        <label class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">Company
+                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Company
                             Name</label>
                         <input type="text" name="company_name" required value="{{ old('company_name') }}"
                             placeholder="Enter legal company name"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                     </div>
                     <div>
-                        <label class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">Company
+                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Company
                             Company Email</label>
                         <input type="email" name="email" required value="{{ old('email') }}"
                             placeholder="example@company.com"
@@ -99,14 +99,14 @@
                     <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">Industry</label>
+                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Industry</label>
                             <input type="text" name="industry" required value="{{ old('industry') }}"
                                 placeholder="e.g. Technology"
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">NPWP</label>
+                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">NPWP</label>
                             <input type="text" name="npwp" value="{{ old('npwp') }}" placeholder="00.000..."
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
@@ -114,12 +114,12 @@
                     <div class="mt-4 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">City</label>
+                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">City</label>
                             <input type="text" name="city" value="{{ old('city') }}" required
                                 class="w-full px-5 py-3.5 text-sm font-medium bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 outline-none">
                         </div>
                         <div class="col-span-1">
-                            <label class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">Postal
+                            <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Postal
                                 Code</label>
                             <input type="text" name="postal_code" value="{{ old('postal_code') }}"
                                 class="w-full px-5 py-3.5 text-sm font-medium bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 outline-none">
@@ -127,7 +127,7 @@
                     </div>
 
                     <div>
-                        <label class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">Full
+                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Full
                             Address</label>
                         <textarea name="address_line" rows="3" required placeholder="Street, City, Province, and Postal Code"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">{{ old('address_line') }}</textarea>
@@ -140,14 +140,14 @@
                     class="space-y-6">
 
                     <div>
-                        <label class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">PIC Name
+                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">PIC Name
                             (Full Name)</label>
                         <input type="text" name="pic_name" required value="{{ old('pic_name') }}"
                             placeholder="Person in charge name"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                     </div>
                     <div class="col-span-1">
-                        <label class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">PIC
+                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">PIC
                             Email</label>
                         <input type="email" name="pic_email" value="{{ old('pic_email') }}" required
                             class="w-full px-5 py-3.5 text-sm font-medium bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 outline-none">
@@ -156,25 +156,25 @@
                     <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                         <div class="col-span-1">
                             <label
-                                class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">Phone/WhatsApp</label>
+                                class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">Phone/WhatsApp</label>
                             <input type="text" name="phone" required value="{{ old('phone') }}"
                                 placeholder="0812..."
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
                         <div class="col-span-1">
-                            <label class="block mb-2 text-[11px] font-black uppercase tracking-widest text-slate-400">PIC
+                            <label class="block mb-2 text-xs font-black uppercase tracking-widest text-slate-500">PIC
                                 Position</label>
                             <input type="text" name="position" placeholder="e.g. Manager"
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
                     </div>
 
-                    <div class="p-5 rounded-[2rem] bg-indigo-50 border border-indigo-100">
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-100">
                         <div class="flex gap-4">
                             <i class="mt-1 text-indigo-500 fa-solid fa-circle-info"></i>
                             <p class="text-xs leading-relaxed text-indigo-700/80">
-                                <strong>Note:</strong> Pastikan data yang dimasukkan sudah benar. Data ini akan digunakan
-                                untuk keperluan verifikasi akun dan komunikasi bisnis ke depannya.
+                                <strong>Note:</strong> Make sure the details are correct. They will be used
+                                for account verification and future business communication.
                             </p>
                         </div>
                     </div>
@@ -183,9 +183,9 @@
                 {{-- BUTTONS --}}
                 <div class="flex items-center justify-between mt-12">
                     <button type="button" x-cloak x-show="step > 1" @click="step--"
-                        class="flex items-center gap-2 px-6 py-3 text-sm font-bold transition-all text-slate-400 hover:text-slate-800 group">
+                        class="flex items-center gap-2 px-6 py-3 text-sm font-bold transition-all text-slate-500 hover:text-slate-800 group">
                         <i
-                            class="fa-solid fa-chevron-left text-[10px] group-hover:-translate-x-1 transition-transform"></i>
+                            class="fa-solid fa-chevron-left text-xs group-hover:-translate-x-1 transition-transform"></i>
                         Back
                     </button>
                     <div x-cloak x-show="step === 1"></div>

@@ -74,14 +74,14 @@ class EbeamWeeklyRecordController extends Controller
         } catch (QueryException $exception) {
             if ($this->isUniqueViolation($exception)) {
                 return back()->withInput()->withErrors([
-                    'production_line_id' => 'Weekly Record untuk mesin ini pada minggu tersebut sudah ada. Buka laporan yang ada untuk mengubahnya.',
+                    'production_line_id' => 'A weekly record for this machine and week already exists. Open the existing record to change it.',
                 ]);
             }
             throw $exception;
         }
 
         return redirect()->route('admin.ebeam-weekly.index')
-            ->with('success', 'Weekly Record berhasil disimpan.');
+            ->with('success', 'Weekly record saved.');
     }
 
     public function edit(EbeamWeeklyRecord $record)
@@ -107,14 +107,14 @@ class EbeamWeeklyRecordController extends Controller
         } catch (QueryException $exception) {
             if ($this->isUniqueViolation($exception)) {
                 return back()->withInput()->withErrors([
-                    'production_line_id' => 'Weekly Record untuk mesin ini pada minggu tersebut sudah ada.',
+                    'production_line_id' => 'A weekly record for this machine and week already exists.',
                 ]);
             }
             throw $exception;
         }
 
         return redirect()->route('admin.ebeam-weekly.index')
-            ->with('success', 'Weekly Record berhasil diperbarui.');
+            ->with('success', 'Weekly record updated.');
     }
 
     public function download(EbeamWeeklyRecord $record)

@@ -15,7 +15,7 @@
                     Step 4 of 4
                 </div>
                 <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">Product Finish</h1>
-                <p class="mt-1 text-sm text-gray-400">
+                <p class="mt-1 text-sm text-gray-500">
                     Batches with <span class="font-medium text-emerald-600">Finish</span> status that have passed Quality
                     Control.
                 </p>
@@ -52,7 +52,7 @@
                     </div>
                     <div>
                         <h2 class="text-sm font-semibold text-gray-800">Completed Batch List</h2>
-                        <p class="text-xs text-gray-400">{{ count($doneRows) }} batch available</p>
+                        <p class="text-xs text-gray-500">{{ count($doneRows) }} batch available</p>
                     </div>
                 </div>
             </div>
@@ -69,7 +69,7 @@
                     </div>
                     <div>
                         <h3 class="text-sm font-semibold text-gray-600">No Batch Finished Yet</h3>
-                        <p class="max-w-xs mt-1 text-xs text-gray-400">Batches that have passed Quality Control will
+                        <p class="max-w-xs mt-1 text-xs text-gray-500">Batches that have passed Quality Control will
                             automatically appears here.</p>
                     </div>
                 </div>
@@ -80,22 +80,22 @@
                         <thead>
                             <tr class="border-b border-gray-50 bg-gray-50/60">
                                 <th
-                                    class="px-6 py-3 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Booking & Customer</th>
                                 <th
-                                    class="px-6 py-3 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Product</th>
                                 <th
-                                    class="px-6 py-3 text-center text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Batch</th>
                                 <th
-                                    class="px-6 py-3 text-center text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Target / Actual Dose</th>
                                 <th
-                                    class="px-6 py-3 text-center text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     QA</th>
                                 <th
-                                    class="px-6 py-3 text-right text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                    class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
                                     Action</th>
                             </tr>
                         </thead>
@@ -127,40 +127,40 @@
                                             <div>
                                                 <p class="text-sm font-semibold text-gray-800">#{{ $booking->booking_code }}
                                                 </p>
-                                                <p class="text-xs text-gray-400 mt-0.5">
+                                                <p class="text-xs text-gray-500 mt-0.5">
                                                     {{ $booking->customer->company_name ?? 'Guest' }}</p>
                                             </div>
                                         </div>
                                     </td>
                                     <td class="px-6 py-4 align-middle">
                                         <p class="text-sm font-medium text-gray-800">{{ $product->product_name ?? '-' }}</p>
-                                        <p class="text-xs text-gray-400 mt-0.5">{{ $batch->productionLine->name ?? '-' }}
+                                        <p class="text-xs text-gray-500 mt-0.5">{{ $batch->productionLine->name ?? '-' }}
                                         </p>
                                     </td>
                                     <td class="px-6 py-4 text-center align-middle">
                                         <p class="text-sm font-semibold text-gray-800">Batch #{{ $batch->batch_number }}</p>
-                                        <p class="text-xs text-gray-400 mt-0.5">{{ \App\Support\NumberFormatter::integer($batch->quantity) }}
+                                        <p class="text-xs text-gray-500 mt-0.5">{{ \App\Support\NumberFormatter::integer($batch->quantity) }}
                                             {{ $batch->unit }}</p>
                                     </td>
                                     <td class="px-6 py-4 text-center align-middle">
                                         <div class="inline-flex items-center gap-1.5 text-xs">
-                                            <span class="text-gray-400">T: {{ \App\Support\NumberFormatter::smart($batch->target_dose, 4) }}</span>
+                                            <span class="text-gray-500">T: {{ \App\Support\NumberFormatter::smart($batch->target_dose, 4) }}</span>
                                             <span class="text-gray-200">/</span>
                                             <span class="font-semibold text-emerald-600">A:
                                                 {{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}</span>
                                         </div>
-                                        <p class="text-[10px] text-gray-300 mt-0.5">kGy</p>
+                                        <p class="text-xs text-gray-300 mt-0.5">kGy</p>
                                     </td>
                                     <td class="px-6 py-4 text-center align-middle">
                                         @if ($qa && $qa->visual_check == 'pass')
                                             <span
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full">
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full">
                                                 <span
                                                     class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Passed
                                             </span>
                                         @else
                                             <span
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full">
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full">
                                                 <span
                                                     class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>Rejected
                                             </span>
@@ -203,8 +203,8 @@
                                                 data-offline-at="{{ $batch->offline_at }}"
                                                 data-finished-at="{{ $batch->finished_at }}"
                                                 data-total-duration="{{ $batch->total_duration }}"
-                                                class="inline-flex items-center justify-center w-8 h-8 text-gray-400 transition-colors rounded-lg hover:bg-emerald-50 hover:text-emerald-600"
-                                                title="Lihat Detail">
+                                                class="inline-flex items-center justify-center w-8 h-8 text-gray-500 transition-colors rounded-lg hover:bg-emerald-50 hover:text-emerald-600"
+                                                title="View Details" aria-label="View Details">
                                                 <i class="fa-solid fa-eye"></i>
 
                                             </button>
@@ -244,18 +244,18 @@
                                     </div>
                                     <div>
                                         <p class="text-sm font-semibold text-gray-800">#{{ $booking->booking_code }}</p>
-                                        <p class="text-xs text-gray-400">{{ $booking->customer->company_name ?? 'Guest' }}
+                                        <p class="text-xs text-gray-500">{{ $booking->customer->company_name ?? 'Guest' }}
                                         </p>
                                     </div>
                                 </div>
                                 @if ($qa && $qa->visual_check == 'pass')
                                     <span
-                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full flex-shrink-0">
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full flex-shrink-0">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Passed
                                     </span>
                                 @else
                                     <span
-                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full flex-shrink-0">
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full flex-shrink-0">
                                         <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>Rejected
                                     </span>
                                 @endif
@@ -263,16 +263,16 @@
 
                             <div class="grid grid-cols-3 gap-3 p-4 bg-gray-50 rounded-xl">
                                 <div>
-                                    <p class="text-[10px] text-gray-400 uppercase tracking-wider font-medium">Product</p>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Product</p>
                                     <p class="text-xs font-semibold text-gray-700 mt-0.5 truncate">
                                         {{ $product->product_name ?? '-' }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] text-gray-400 uppercase tracking-wider font-medium">Batch</p>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Batch</p>
                                     <p class="text-xs font-semibold text-gray-700 mt-0.5">#{{ $batch->batch_number }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] text-gray-400 uppercase tracking-wider font-medium">Dose</p>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Dose</p>
                                     <p class="text-xs font-semibold text-emerald-600 mt-0.5">{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}
                                         kGy</p>
                                 </div>
@@ -354,12 +354,12 @@
                         <div class="flex items-center gap-2 mt-0.5">
                             <span id="finishBookingCode" class="text-xs font-semibold text-emerald-600">ORDER #---</span>
                             <span class="text-gray-200">·</span>
-                            <span id="finishBatchNo" class="text-xs text-gray-400">BATCH #--</span>
+                            <span id="finishBatchNo" class="text-xs text-gray-500">BATCH #--</span>
                         </div>
                     </div>
                 </div>
                 <button data-modal-dismiss type="button" onclick="closeFinishDetailModal()"
-                    class="flex items-center justify-center w-8 h-8 text-gray-400 transition-colors rounded-lg hover:bg-red-50 hover:text-red-500">
+                    class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors rounded-lg hover:bg-red-50 hover:text-red-500">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -387,20 +387,20 @@
                                 </div>
                                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                     <div>
-                                        <label class="text-[11px] font-semibold text-gray-500 block mb-1">Entry Time
+                                        <label class="text-xs font-semibold text-gray-500 block mb-1">Entry Time
                                             (Offline / Start)</label>
                                         <input type="datetime-local" id="editOfflineAt" readonly name="offline_at" step="1"
                                             class="w-full px-3 py-2 text-xs transition-all bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400">
                                     </div>
                                     <div>
-                                        <label class="text-[11px] font-semibold text-gray-500 block mb-1">Finish Time
+                                        <label class="text-xs font-semibold text-gray-500 block mb-1">Finish Time
                                             (Finished / End)</label>
                                         <input type="datetime-local" id="editFinishedAt" readonly name="finished_at"
                                             step="1"
                                             class="w-full px-3 py-2 text-xs transition-all bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400">
                                     </div>
                                     <div>
-                                        <label class="text-[11px] font-bold text-emerald-700 block mb-1">Total Duration
+                                        <label class="text-xs font-bold text-emerald-700 block mb-1">Total Duration
                                             (Minute)</label>
                                         <input type="number" id="editTotalDuration" name="total_duration" readonly
                                             min="0" required
@@ -413,42 +413,42 @@
                             <div
                                 class="grid grid-cols-1 gap-4 p-5 border border-gray-100 min-[420px]:grid-cols-2 sm:grid-cols-4 bg-gray-50 rounded-xl">
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                                         Customer</p>
                                     <p id="finishCustomerName" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                                         Product</p>
                                     <p id="finishProductName" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                                         Quantity</p>
                                     <p id="finishBatchInfo" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Line
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Line
                                     </p>
                                     <p id="finishLine" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                                         Frequency</p>
                                     <p id="finishFreq" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Beam
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Beam
                                         Speed</p>
                                     <p id="finishSpeed" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Scan
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Scan
                                         Gear</p>
                                     <p id="finishGear" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                                         Loading Mode</p>
                                     <p id="finishLoading" class="text-sm font-semibold text-gray-800">-</p>
                                 </div>
@@ -457,7 +457,7 @@
                             {{-- QA Results --}}
                             <div class="p-5 border border-gray-100 rounded-xl">
                                 <p
-                                    class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                                    class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
                                     <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor"
                                         stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -466,24 +466,24 @@
                                 </p>
                                 <div class="grid grid-cols-3 gap-4">
                                     <div class="p-3 rounded-lg bg-gray-50">
-                                        <p class="text-[10px] text-gray-400 uppercase font-medium tracking-wider mb-1">
+                                        <p class="text-xs text-gray-500 uppercase font-medium tracking-wider mb-1">
                                             Visual</p>
                                         <p id="finishVisual" class="text-sm font-semibold text-gray-800">-</p>
                                     </div>
                                     <div class="p-3 rounded-lg bg-gray-50">
-                                        <p class="text-[10px] text-gray-400 uppercase font-medium tracking-wider mb-1">
+                                        <p class="text-xs text-gray-500 uppercase font-medium tracking-wider mb-1">
                                             Indicator</p>
                                         <p id="finishIndicator" class="text-sm font-semibold text-gray-800">-</p>
                                     </div>
                                     <div class="p-3 rounded-lg bg-gray-50">
-                                        <p class="text-[10px] text-gray-400 uppercase font-medium tracking-wider mb-1">
+                                        <p class="text-xs text-gray-500 uppercase font-medium tracking-wider mb-1">
                                             Damaged</p>
                                         <p id="finishDamaged" class="text-sm font-semibold text-red-600">-</p>
                                     </div>
                                 </div>
                                 <div id="damageDescWrapper"
                                     class="hidden p-3 mt-3 border border-red-100 rounded-lg bg-red-50">
-                                    <p class="text-[10px] font-semibold text-red-400 uppercase tracking-wider mb-1">Detail
+                                    <p class="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1">Detail
                                         Damage</p>
                                     <p id="finishDamageDesc" class="text-sm italic font-medium text-red-700">-</p>
                                 </div>
@@ -491,7 +491,7 @@
 
                             {{-- QA Notes --}}
                             <div class="p-4 border border-blue-100 bg-blue-50/60 rounded-xl">
-                                <p class="text-[10px] font-semibold text-blue-400 uppercase tracking-wider mb-1">QA Notes
+                                <p class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">QA Notes
                                 </p>
                                 <p id="finishQaNotes" class="text-sm italic text-gray-600">--</p>
                             </div>
@@ -502,13 +502,13 @@
                             {{-- Dose Card --}}
                             <div class="p-5 text-white bg-gray-900 rounded-xl">
                                 <div class="mb-4">
-                                    <p class="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Target
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Target
                                         Dose</p>
                                     <p id="finishTargetDose" class="text-xl font-semibold">-- <span
                                             class="text-xs font-normal text-gray-500">kGy</span></p>
                                 </div>
                                 <div class="pt-4 border-t border-gray-800">
-                                    <p class="text-[10px] font-semibold text-emerald-500 uppercase tracking-wider mb-1">
+                                    <p class="text-xs font-semibold text-emerald-500 uppercase tracking-wider mb-1">
                                         Actual Dose</p>
                                     <p id="finishActualDose" class="text-3xl font-bold text-emerald-400">-- <span
                                             class="text-xs font-normal uppercase text-emerald-600">kGy</span></p>
@@ -522,14 +522,14 @@
                                 <div class="flex flex-col items-center gap-3 text-center">
                                     <div id="paymentIcon"
                                         class="flex items-center justify-center w-10 h-10 border border-gray-100 rounded-xl bg-gray-50">
-                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor"
+                                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor"
                                             stroke-width="1.5" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
                                         </svg>
                                     </div>
                                     <div class="w-full">
-                                        <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                                             Billing Status</p>
 
                                         {{-- Tampilan text jika sudah Paid --}}
@@ -564,7 +564,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs font-semibold text-red-600">Certificate Locked</p>
-                                    <p class="text-[11px] text-red-400">Payment Unfinished.</p>
+                                    <p class="text-xs text-red-400">Payment Unfinished.</p>
                                 </div>
                             </div>
                         </div>
@@ -574,7 +574,7 @@
                 {{-- Footer Modal Action --}}
                 <div
                     class="flex flex-col gap-3 px-6 py-5 border-t border-gray-100 sm:flex-row sm:items-center sm:justify-between bg-gray-50/60">
-                    <p class="text-xs text-gray-400">Actual times come from recorded irradiation runs. Completed history is locked.</p>
+                    <p class="text-xs text-gray-500">Actual times come from recorded irradiation runs. Completed history is locked.</p>
                     <div class="flex items-center gap-3">
                         <button data-modal-dismiss type="button" onclick="closeFinishDetailModal()"
                             class="px-5 text-xs font-medium text-gray-500 transition-colors rounded-lg h-9 hover:text-gray-800 hover:bg-gray-100">
@@ -606,7 +606,7 @@
                     <p id="modal_batch_title" class="text-xs text-emerald-600 font-medium mt-0.5">BATCH #---</p>
                 </div>
                 <button type="button" data-modal-dismiss onclick="closeRelocationModal()"
-                    class="flex items-center justify-center w-8 h-8 text-gray-400 transition-colors rounded-lg hover:bg-red-50 hover:text-red-500">
+                    class="flex items-center justify-center w-8 h-8 text-gray-500 transition-colors rounded-lg hover:bg-red-50 hover:text-red-500">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -618,10 +618,10 @@
                 <div
                     class="flex flex-col w-full p-5 overflow-y-auto border-b border-gray-100 md:w-1/2 md:border-b-0 md:border-r bg-gray-50/50">
                     <div class="flex items-center justify-between mb-3 shrink-0">
-                        <p class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Choose Pallet</p>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Choose Pallet</p>
                         {{-- Tombol Aksi Massal Baru --}}
                         <button type="button" id="btn_relocate_all"
-                            class="text-[11px] font-bold text-blue-600 hover:text-blue-700 uppercase tracking-wider hidden">
+                            class="text-xs font-bold text-blue-600 hover:text-blue-700 uppercase tracking-wider hidden">
                             ⚡ Empty All
                         </button>
                     </div>
@@ -640,7 +640,7 @@
                                     d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zm-7.518-.267A8.25 8.25 0 1120.25 10.5M8.288 14.212A5.25 5.25 0 1117.25 10.5" />
                             </svg>
                         </div>
-                        <p class="text-xs text-gray-400">Select a pallet from the left<br>or use the bulk feature to get
+                        <p class="text-xs text-gray-500">Select a pallet from the left<br>or use the bulk feature to get
                             started
                         </p>
                     </div>
@@ -654,23 +654,23 @@
 
                         <div id="selected_pallet_card" class="p-4 border bg-emerald-50 border-emerald-100 rounded-xl">
                             <p id="selected_card_label"
-                                class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider mb-2">Pallet
+                                class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-2">Pallet
                                 Chosen</p>
                             <div class="flex items-end justify-between">
                                 <div>
                                     <p id="selected_pallet_loc" class="text-sm font-semibold text-gray-800">-</p>
-                                    <p id="selected_pallet_loc_sub" class="text-[11px] text-gray-400 mt-0.5">Current
+                                    <p id="selected_pallet_loc_sub" class="text-xs text-gray-500 mt-0.5">Current
                                         Location</p>
                                 </div>
                                 <div class="text-right">
                                     <p id="selected_pallet_qty" class="text-sm font-semibold text-emerald-700">-</p>
-                                    <p class="text-[11px] text-gray-400 mt-0.5">Total</p>
+                                    <p class="text-xs text-gray-500 mt-0.5">Total</p>
                                 </div>
                             </div>
                         </div>
 
                         <div class="space-y-1.5">
-                            <label class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">New Place /
+                            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">New Place /
                                 Slot Empty</label>
                             <select name="new_pallet_id" required
                                 class="w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl bg-gray-50 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 outline-none transition-all">
@@ -729,12 +729,12 @@
                     item.innerHTML = `
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-3">
-                                <div class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-500 group-hover:bg-emerald-100 group-hover:text-emerald-600">
+                                <div class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500 group-hover:bg-emerald-100 group-hover:text-emerald-600">
                                     P${index + 1}
                                 </div>
                                 <div>
                                     <p class="text-sm font-medium text-gray-800">${p.loc}</p>
-                                    <p class="text-[10px] text-gray-400">Pre-Irradiation</p>
+                                    <p class="text-xs text-gray-500">Pre-Irradiation</p>
                                 </div>
                             </div>
                             <p class="text-sm font-semibold text-emerald-600">${p.qty} Box</p>
@@ -744,7 +744,7 @@
                 });
             } else {
                 bulkBtn.classList.add('hidden');
-                container.innerHTML = '<p class="py-4 text-xs text-center text-gray-400">No active stored goods</p>';
+                container.innerHTML = '<p class="py-4 text-xs text-center text-gray-500">No active stored goods</p>';
             }
 
             document.getElementById('relocationForm').classList.add('hidden');
@@ -770,7 +770,7 @@
 
             document.getElementById('selected_card_label').innerText = "Selected Pallet";
             document.getElementById('selected_card_label').className =
-                "text-[10px] font-semibold text-emerald-600 uppercase tracking-wider mb-2";
+                "text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-2";
             document.getElementById('selected_pallet_card').className =
                 "p-4 border bg-emerald-50 border-emerald-100 rounded-xl";
             document.getElementById('selected_pallet_loc').innerText = loc;
@@ -795,12 +795,12 @@
             document.getElementById('relocate_content_id').value = allIds;
             document.getElementById('relocate_is_bulk').value = "1";
 
-            document.getElementById('selected_card_label').innerText = `🚚 KOSONGKAN BATCH (${count} PALLET)`;
+            document.getElementById('selected_card_label').innerText = `🚚 CLEAR BATCH (${count} PALLETS)`;
             document.getElementById('selected_card_label').className =
-                "text-[10px] font-semibold text-red-600 uppercase tracking-wider mb-2";
+                "text-xs font-semibold text-red-600 uppercase tracking-wider mb-2";
             document.getElementById('selected_pallet_card').className = "p-4 border bg-red-50 border-red-100 rounded-xl";
-            document.getElementById('selected_pallet_loc').innerText = "KOSONGKAN & SET SUDAH DIKIRIM";
-            document.getElementById('selected_pallet_loc_sub').innerText = "Pallet asal: " + locations;
+            document.getElementById('selected_pallet_loc').innerText = "CLEAR & MARK AS SHIPPED";
+            document.getElementById('selected_pallet_loc_sub').innerText = "Source pallets: " + locations;
             document.getElementById('selected_pallet_qty').innerText = totalQty + ' Boxes';
             document.getElementById('btn_submit_relocation').innerText = "Open Dispatch";
             document.getElementById('btn_submit_relocation').className =
