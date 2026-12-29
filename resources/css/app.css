@@ -216,7 +216,7 @@ body[data-app-ui] main ::placeholder {
 
 .page-navigation-skeleton {
     position: absolute;
-    z-index: 30;
+    z-index: 20; /* below the sticky navbar (z-30); modals and overlays sit above both */
     inset: 0;
     display: none;
     min-height: 100%;

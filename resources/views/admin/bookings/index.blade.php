@@ -75,6 +75,7 @@
                     return [
                         'id' => $batch->id,
                         'status' => $batch->status,
+                        'statusLabel' => __(ucfirst(str_replace('_', ' ', $batch->status))),
                         'quantity' => $batch->quantity,
                         'frequency' => $batch->freq,
                         'beamSpeed' => $batch->beam_speed,
@@ -90,9 +91,10 @@
                     'id' => $booking->id,
                     'code' => $booking->booking_code,
                     'customer' => $booking->customer?->company_name ?: 'Company not specified',
-                    'contact' => $contact?->name ?? 'Not registered',
+                    'contact' => $contact?->name ?? __('Not registered'),
                     'email' => $booking->customer?->email,
                     'status' => $booking->status,
+                    'statusLabel' => __(ucfirst(str_replace('_', ' ', $booking->status))),
                     'created' => $booking->created_at?->translatedFormat('d M Y H:i'),
                     'arrival' => $booking->arrival_time
                         ? \Carbon\Carbon::parse($booking->arrival_time)->translatedFormat('d M Y H:i')
@@ -317,7 +319,7 @@
                             <div class="flex flex-wrap items-center gap-2 mt-4">
                                 <span
                                     class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold capitalize text-blue-700"
-                                    x-text="selected?.status?.replaceAll('_', ' ')">
+                                    x-text="selected?.statusLabel">
                                 </span>
 
                                 <span x-show="selected?.handedOver"
@@ -353,9 +355,9 @@
 
                                 <template
                                     x-for="tab in [
-                    {id: 'overview', label: 'Overview'},
-                    {id: 'products', label: 'Products'},
-                    {id: 'production', label: 'Production'}
+                    {id: 'overview', label: @js(__('Overview'))},
+                    {id: 'products', label: @js(__('Products'))},
+                    {id: 'production', label: @js(__('Production'))}
                 ]"
                                     :key="tab.id">
 
@@ -459,8 +461,8 @@
 
                                                     <p class="mt-0.5 text-xs text-slate-500"
                                                         x-text="selected?.received
-                                            ? 'Goods received'
-                                            : 'Awaiting goods'">
+                                            ? @js(__('Goods received'))
+                                            : @js(__('Awaiting goods'))">
                                                     </p>
                                                 </div>
                                             </div>
@@ -532,7 +534,7 @@
 
                                         <div class="px-4 py-3 border-b border-slate-100 bg-slate-50">
                                             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500"
-                                                x-text="'Product ' + (index + 1)">
+                                                x-text="@js(__('Product')) + ' ' + (index + 1)">
                                             </p>
 
                                             <h4 class="mt-1 text-sm font-bold break-words text-slate-900"
@@ -706,7 +708,7 @@
 
                                             <span
                                                 class="px-2 py-1 text-xs font-semibold text-blue-700 capitalize rounded-lg bg-blue-50"
-                                                x-text="display(batch.status).replaceAll('_', ' ')">
+                                                x-text="batch.statusLabel">
                                             </span>
                                         </div>
 

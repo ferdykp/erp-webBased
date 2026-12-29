@@ -40,7 +40,7 @@
 
         <div data-app-scroll class="relative flex min-w-0 flex-1 flex-col bg-slate-50 print:block print:h-auto print:overflow-visible lg:h-[100dvh] lg:overflow-y-auto lg:overscroll-contain">
             @include('admin.layout.navbar')
-            <main data-page-main class="relative isolate w-full flex-1 print:p-0">
+            <main data-page-main class="relative w-full flex-1 print:p-0">
                 @include('shared.page-navigation-skeleton')
                 <div data-page-content class="mx-auto min-h-[calc(100dvh-8rem)] w-full max-w-none px-[clamp(1rem,2vw,2.5rem)] py-[clamp(1rem,1.5vw,2rem)] print:min-h-0 print:max-w-none print:p-0">
                     @yield('content')
