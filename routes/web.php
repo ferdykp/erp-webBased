@@ -179,7 +179,6 @@ Route::prefix('admin')
         Route::get('/profile', [UserAdminController::class, 'index'])->name('admin.profile');
         Route::put('/profile/password', [UserAdminController::class, 'updatePassword'])->name('admin.profile.password');
 
-        // Route::middleware('role:superadmin')
 
         /*
         |------------------------------------------------------------------
@@ -221,7 +220,6 @@ Route::prefix('admin')
             Route::get('/production/batches/{id}/certificate', [AdminProductionController::class, 'printCertificate'])->name('admin.production.certificate');
 
             // Reporting Teknis Nuctech
-            // Route::get('/report/nuctech/{type}', [ReportController::class, 'nuctechView'])->name('admin.report.nuctech');
             Route::post('/production/batches/update-duration', [AdminProductionController::class, 'updateDuration'])->name('admin.production.update-duration');
         });
 
@@ -321,7 +319,6 @@ Route::prefix('admin')
 
             Route::get('/bookings/create', [AdminBookingController::class, 'create'])->name('admin.bookings.create');
             Route::get('/bookings/generate-code', [AdminBookingController::class, 'generateCode']);
-            // Route::get('/bookings/status/{status}', [AdminBookingController::class, 'statusPage'])->name('admin.bookings.status');
             Route::post('/bookings/store', [AdminBookingController::class, 'store'])->name('admin.bookings.store');
             Route::put('/bookings/{id}/status', [AdminBookingController::class, 'updateStatus'])->name('admin.bookings.update-status');
             Route::get('/bookings/{id}/invoice', [AdminBookingController::class, 'previewInvoice'])->name('admin.bookings.invoice');
