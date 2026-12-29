@@ -3,7 +3,7 @@
 @section('title', __('Edit Profile'))
 
 @section('content')
-    <div class="w-full px-2 py-4 mx-auto space-y-6 sm:px-4 md:px-6 lg:py-8">
+    <div class="w-full space-y-6">
 
         <a href="{{ route('admin.unified.settings') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ __('Settings & Master Data') }}</a>
         <x-page-header eyebrow="{{ __('Account') }}" title="{{ __('Edit Profile') }}" description="{{ __((int) $user->id === (int) auth('admin')->id() ? 'Update your account information and password' : 'Update the selected staff account information') }}" />

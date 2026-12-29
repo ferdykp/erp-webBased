@@ -6,7 +6,7 @@
 
         <div class="bg-white shadow-sm border border-slate-100 rounded-2xl overflow-hidden">
             {{-- FORM HEADER --}}
-            <div class="px-8 py-8 border-b border-slate-50 bg-gradient-to-r from-slate-50 to-white">
+            <div class="px-5 py-6 sm:px-8 sm:py-8 border-b border-slate-50 bg-gradient-to-r from-slate-50 to-white">
                 <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                     <div class="flex items-center gap-4">
                         <div
@@ -23,7 +23,7 @@
             </div>
 
             {{-- BODY --}}
-            <div class="p-8">
+            <div class="p-5 sm:p-8">
                 {{-- Customer ID read by the booking script --}}
                 <input type="hidden" id="in_customer_id" value="{{ auth('customer')->user()->id }}">
 

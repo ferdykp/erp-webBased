@@ -24,7 +24,7 @@
     @endphp
 
     <div x-data="receivingAssistant" data-expected="{{ $expected }}" data-unit="{{ $unit }}"
-        data-slots="{{ $slotOptions->toJson() }}" class="max-w-6xl pb-12 mx-auto space-y-6">
+        data-slots="{{ $slotOptions->toJson() }}" class="w-full pb-12 space-y-6">
 
         <header class="page-heading-card"><a href="{{ route('admin.workspace.show', ['booking' => $booking, 'stage' => 'receiving']) }}"
                 class="text-sm font-medium text-blue-600">{{ __('← Back to Order') }}</a>
@@ -50,7 +50,7 @@
                                 class="w-full px-4 py-3 mt-2 border rounded-xl border-slate-300"
                                 placeholder="{{ __('Enter actual quantity') }}"></label><button type="button"
                             x-on:click="matchBookingQuantity()"
-                            class="px-4 py-2 mt-2 text-sm font-semibold rounded-lg bg-emerald-50 text-emerald-800">{{ __('✓ Quantity Matches Order') }}</button></div>
+                            class="px-4 py-2 mt-2 text-sm font-semibold rounded-lg bg-emerald-50 text-emerald-800">{{ __('Use ordered quantity') }}</button></div>
                     <div class="p-4 rounded-xl bg-slate-50">
                         <p class="text-xs text-slate-500">{{ __('Difference') }}</p>
                         <p class="mt-2 text-2xl font-bold"

@@ -2,14 +2,14 @@
 @section('title', __('Edit Warehouse PIC'))
 
 @section('content')
-    <div class="mx-auto w-full max-w-3xl space-y-6 pb-16 xl:max-w-4xl 2xl:max-w-5xl 3xl:max-w-6xl">
+    <div class="w-full space-y-6 pb-16">
 
         <a href="{{ route('admin.warehouse-pics.index') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ __('Warehouse PICs') }}</a>
         <x-page-header eyebrow="{{ __('Warehouse staff') }}" title="{{ __('Edit Warehouse PIC') }}" description="{{ __('Update duty schedules and contact access records for warehouse personnel.') }}" />
 
         {{-- FORM CARD --}}
         <div class="p-6 overflow-hidden bg-white border shadow-sm border-slate-200/70 rounded-2xl sm:p-8">
-            <form action="{{ route('admin.warehouse-pics.update', $warehousePic->id) }}" method="POST" class="space-y-6">
+            <form action="{{ route('admin.warehouse-pics.update', $warehousePic->id) }}" method="POST" class="grid gap-6 md:grid-cols-2">
                 @csrf
                 @method('PUT')
 
@@ -23,7 +23,7 @@
                             <i class="fa-solid fa-user text-slate-500 text-xs"></i>
                         </span>
                         <input type="text" name="name" id="name" value="{{ old('name', $warehousePic->name) }}"
-                            required placeholder="e.g., Alexander Wright"
+                            required placeholder="{{ __('e.g., Alexander Wright') }}"
                             class="w-full pl-9 pr-4 py-2 text-xs font-semibold border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all shadow-2xs {{ $errors->has('name') ? 'border-rose-400 bg-rose-50/10 focus:ring-rose-500/10' : 'border-slate-200' }}">
                     </div>
                     @error('name')
@@ -59,7 +59,7 @@
                             <i class="fa-solid fa-phone text-slate-500 text-xs"></i>
                         </span>
                         <input type="text" name="phone" id="phone" value="{{ old('phone', $warehousePic->phone) }}"
-                            placeholder="e.g., +628123456789"
+                            placeholder="{{ __('e.g. +628123456789') }}"
                             class="w-full pl-9 pr-4 py-2 text-xs font-mono font-semibold border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all shadow-2xs {{ $errors->has('phone') ? 'border-rose-400 bg-rose-50/10 focus:ring-rose-500/10' : 'border-slate-200' }}">
                     </div>
                     @error('phone')
@@ -97,7 +97,7 @@
                 </div>
 
                 {{-- Checkbox Toggle: Active Status --}}
-                <div class="p-4 bg-slate-50/60 border border-slate-100 rounded-xl flex items-start gap-3.5 group">
+                <div class="p-4 bg-slate-50/60 border border-slate-100 rounded-xl flex items-start gap-3.5 group md:col-span-2">
                     <div class="flex items-center h-5 mt-0.5">
                         <input type="hidden" name="is_active" value="0">
                         <input id="is_active" name="is_active" type="checkbox" value="1"
@@ -115,7 +115,7 @@
                 </div>
 
                 {{-- FORM ACTIONS --}}
-                <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-100">
+                <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-100 md:col-span-2">
                     <a href="{{ route('admin.warehouse-pics.index') }}"
                         class="px-4 py-2 text-xs font-bold transition-colors bg-white border text-slate-600 border-slate-200 rounded-xl hover:bg-slate-50 shadow-2xs">
                         {{ __('Cancel') }}

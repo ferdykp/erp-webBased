@@ -18,7 +18,7 @@
 @section('title', __($isEdit ? 'Edit Weekly Record' : 'New Weekly Record'))
 
 @section('content')
-<div class="mx-auto max-w-6xl space-y-5">
+<div class="w-full space-y-5">
     <div class="page-heading-card flex flex-wrap items-end justify-between gap-3">
         <div>
             <a href="{{ route('admin.ebeam-weekly.index') }}" class="text-xs font-bold text-blue-700 hover:underline">{{ __('← Weekly Monitoring') }}</a>
@@ -108,7 +108,7 @@
                             <input type="text" inputmode="decimal" name="readings[equipment_time][{{ $event }}_meter]" value="{{ old("readings.equipment_time.{$event}_meter", $equipmentTime["{$event}_meter"] ?? '') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm">
                         </label>
                         <label class="block text-xs font-semibold text-slate-600">{{ __('Time') }}
-                            <input type="text" inputmode="text" placeholder="HH:MM or -" name="readings[equipment_time][{{ $event }}_time]" value="{{ old("readings.equipment_time.{$event}_time", $equipmentTime["{$event}_time"] ?? '') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm">
+                            <input type="text" inputmode="text" placeholder="{{ __('HH:MM or -') }}" name="readings[equipment_time][{{ $event }}_time]" value="{{ old("readings.equipment_time.{$event}_time", $equipmentTime["{$event}_time"] ?? '') }}" class="mt-1.5 w-full rounded-xl border-slate-300 text-sm shadow-sm">
                         </label>
                     </fieldset>
                 @endforeach

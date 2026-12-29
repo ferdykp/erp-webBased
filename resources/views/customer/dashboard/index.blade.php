@@ -8,7 +8,7 @@
         </x-page-header>
 
         {{-- WELCOME STATS --}}
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div
                 class="bg-gradient-to-br from-blue-600 to-blue-700 p-6 rounded-2xl text-white shadow-xl shadow-blue-200 relative overflow-hidden group">
                 <i
@@ -30,19 +30,6 @@
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-center">
-                <a href="{{ route('customer.booking.create') }}"
-                    class="flex items-center justify-between transition-colors group hover:text-blue-600">
-                    <div>
-                        <p class="text-lg font-bold text-slate-900">{{ __('Need a service?') }}</p>
-                        <p class="text-sm text-slate-500">{{ __('Create new booking now') }}</p>
-                    </div>
-                    <div
-                        class="flex items-center justify-center w-12 h-12 text-white transition-transform bg-blue-600 shadow-lg rounded-2xl shadow-blue-200 group-hover:rotate-12">
-                        <i class="text-xl fa-solid fa-plus"></i>
-                    </div>
-                </a>
-            </div>
         </div>
 
         <div class="space-y-4">
@@ -54,7 +41,7 @@
             <x-list-filters search-id="search" placeholder="{{ __('Search ticket code or product') }}" date-label="{{ __('Booked') }}"
                 :statuses="\App\Models\Booking::CUSTOMER_STATUSES" />
 
-            {-- Refreshed by async-table.js while typing --}
+            {{-- Refreshed by async-table.js while typing --}}
             <div id="table-container" data-async-table="{{ route('customer.dashboard') }}" data-search-input="search" data-list-shell>
                 @include('customer.dashboard.table', ['data' => $data])
             </div>

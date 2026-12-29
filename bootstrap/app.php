@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'confirm.delete' => \App\Http\Middleware\ConfirmDeletion::class,
             'role' => CheckAdminRole::class,
             'customer.only' => EnsureCustomerAccount::class,
+            'document.locale' => \App\Http\Middleware\DocumentLocale::class,
         ]);
 
         $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);

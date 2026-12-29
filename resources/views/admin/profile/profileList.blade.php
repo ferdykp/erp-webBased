@@ -3,7 +3,7 @@
 @section('title', __('Team & Access'))
 
 @section('content')
-    <div class="w-full px-2 py-4 mx-auto space-y-6 sm:px-4 md:px-6 lg:py-8">
+    <div class="w-full space-y-6">
 
         <x-page-header eyebrow="{{ __('Settings & Master Data') }}" title="{{ __('Staff Accounts') }}" description="{{ __('Staff roles and what each account can access.') }}">
             @if (in_array(auth('admin')->user()->role, ['superadmin']))

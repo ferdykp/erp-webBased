@@ -1,3 +1,5 @@
+const t = (key, fallback) => globalThis.appI18n?.[key] ?? fallback;
+
 export default function receivingAssistant() {
     return {
         expected: 0,
@@ -53,8 +55,7 @@ export default function receivingAssistant() {
                 this.initialized = false;
 
                 this.errorMessage =
-                    "Receiving could not be loaded. " +
-                    "Reload the page or contact an administrator.";
+                    t('receivingLoadFailed', "Receiving could not be loaded. Reload the page or contact an administrator.");
 
                 console.error("[BeamCustom Receiving Initialization]", error);
             }
@@ -132,7 +133,7 @@ export default function receivingAssistant() {
             return `${s.line}|${s.slot}`;
         },
         locationLabel(s) {
-            return `Line ${s.line} / Slot ${s.slot} — ${s.occupied > 0 ? (s.summary || "Occupied") + " (shared)" : "Empty"}`;
+            return `Line ${s.line} / Slot ${s.slot} — ${s.occupied > 0 ? (s.summary || t('occupied', "Occupied")) + ` (${t('shared', "shared")})` : t('empty', "Empty")}`;
         },
         isLocationUsed(key, index) {
             return this.allocation.some(
@@ -161,8 +162,8 @@ export default function receivingAssistant() {
             if (!this.canSuggest) {
                 this.errorMessage =
                     this.slots.length === 0
-                        ? "No warehouse locations exist. Add a line and slot first."
-                        : "Verify the received quantity and pallet plan.";
+                        ? t('noLocations', "No warehouse locations exist. Add a line and slot first.")
+                        : t('verifyReceiving', "Verify the received quantity and pallet plan.");
                 return;
             }
             this.errorMessage = "";
@@ -226,7 +227,7 @@ export default function receivingAssistant() {
             if (this.submitting || !this.ready) {
                 event.preventDefault();
                 this.errorMessage =
-                    "Complete quantity verification, locations, staff and confirmation.";
+                    t('completeReceiving', "Complete quantity verification, locations, staff and confirmation.");
                 return;
             }
             this.submitting = true;

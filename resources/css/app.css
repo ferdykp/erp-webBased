@@ -29,7 +29,8 @@
         font-size: 0.875rem;
         line-height: 1.5;
     }
-    :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="range"]), select, textarea) {
+    /* Zero-specificity default so utilities like pl-9 (room for an icon) still apply. */
+    :where(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="range"]), select, textarea) {
         padding-block: 0.625rem;
         padding-inline: 0.75rem;
     }
@@ -399,30 +400,35 @@ html[data-list-view="card"] table[data-list-table] tbody tr {
 }
 html[data-list-view="card"] table[data-list-table] tbody tr:last-child { border-bottom: 1px solid #e2e8f0; }
 html[data-list-view="card"] table[data-list-table] tbody tr:has(> [data-cell-role="full"]) { grid-column: 1 / -1; }
+/* Label floats left; the value (one or several lines) stacks on the right. */
 html[data-list-view="card"] table[data-list-table] tbody td {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
+    display: block;
     min-width: 0;
     padding: 0.375rem 0;
     border: 0;
+    overflow-wrap: anywhere;
     text-align: right;
     white-space: normal;
 }
 html[data-list-view="card"] table[data-list-table] tbody td::before {
     content: attr(data-label);
-    flex-shrink: 0;
+    float: left;
+    margin-right: 1rem;
     color: #64748b;
     font-size: 0.75rem;
     font-weight: 600;
+    line-height: 1.5rem;
     text-align: left;
 }
-html[data-list-view="card"] table[data-list-table] tbody td > * { min-width: 0; }
+html[data-list-view="card"] table[data-list-table] tbody td::after { content: ""; display: block; clear: both; }
+html[data-list-view="card"] table[data-list-table] tbody td:not([data-cell-role]) > div {
+    width: fit-content;
+    margin-left: auto;
+    align-items: flex-end;
+}
 html[data-list-view="card"] table[data-list-table] tbody td:empty { display: none; }
 html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="title"] {
     order: -1;
-    justify-content: flex-start;
     margin-bottom: 0.25rem;
     padding-bottom: 0.625rem;
     border-bottom: 1px solid #f1f5f9;
@@ -431,14 +437,16 @@ html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="titl
 }
 html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="actions"] {
     order: 99;
+    display: flex;
     justify-content: flex-end;
     margin-top: auto;
     padding-top: 0.75rem;
     border-top: 1px solid #f1f5f9;
 }
 html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="actions"] > * { flex-wrap: wrap; justify-content: flex-end; }
-html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="full"] { justify-content: center; text-align: center; }
-html[data-list-view="card"] table[data-list-table] tbody td:is([data-cell-role="title"], [data-cell-role="actions"], [data-cell-role="full"])::before { content: none; }
+html[data-list-view="card"] table[data-list-table] tbody td[data-cell-role="full"] { text-align: center; }
+html[data-list-view="card"] table[data-list-table] tbody td:is([data-cell-role="title"], [data-cell-role="actions"], [data-cell-role="full"])::before,
+html[data-list-view="card"] table[data-list-table] tbody td:is([data-cell-role="title"], [data-cell-role="actions"], [data-cell-role="full"])::after { content: none; }
 @media (max-width: 639px) {
     html[data-list-view="card"] body[data-app-ui] main table[data-list-table] { overflow-x: visible; }
 }

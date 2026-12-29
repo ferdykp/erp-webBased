@@ -136,7 +136,7 @@ Route::prefix('admin')
         Route::get('/operational-audit', [\App\Http\Controllers\OperationsEnhancementController::class, 'auditIndex'])->name('admin.enhancements.audit');
         // Hybrid Workspace: safe, consolidated read views backed by existing data.
         Route::get('/orders', [\App\Http\Controllers\OrderWorkspaceController::class, 'index'])->name('admin.workspace.orders');
-        Route::get('/orders/{booking}/process-report.pdf', [\App\Http\Controllers\OrderProcessReportController::class, 'download'])->middleware('role:superadmin|manager|cargo_admin|production')->name('admin.orders.report.pdf');
+        Route::get('/orders/{booking}/process-report.pdf', [\App\Http\Controllers\OrderProcessReportController::class, 'download'])->middleware('role:superadmin|manager|cargo_admin|production')->middleware('document.locale')->name('admin.orders.report.pdf');
         Route::get(
             '/orders/{booking}/process-report/print',
             [\App\Http\Controllers\OrderProcessReportController::class, 'printPreview']
@@ -156,8 +156,8 @@ Route::prefix('admin')
 
         Route::middleware('role:superadmin|manager|production')->group(function () {
             Route::get('/ebeam-weekly', [EbeamWeeklyRecordController::class, 'index'])->name('admin.ebeam-weekly.index');
-            Route::get('/ebeam-weekly/{record}/preview', [EbeamWeeklyRecordController::class, 'preview'])->whereNumber('record')->name('admin.ebeam-weekly.preview');
-            Route::get('/ebeam-weekly/{record}/download', [EbeamWeeklyRecordController::class, 'download'])->whereNumber('record')->name('admin.ebeam-weekly.download');
+            Route::get('/ebeam-weekly/{record}/preview', [EbeamWeeklyRecordController::class, 'preview'])->whereNumber('record')->middleware('document.locale')->name('admin.ebeam-weekly.preview');
+            Route::get('/ebeam-weekly/{record}/download', [EbeamWeeklyRecordController::class, 'download'])->whereNumber('record')->middleware('document.locale')->name('admin.ebeam-weekly.download');
         });
 
         Route::middleware('role:superadmin|production')->group(function () {
@@ -217,7 +217,7 @@ Route::prefix('admin')
             // Step 3 – Product Finish & Certificate
             Route::get('/production/finish', [AdminBookingController::class, 'finishIndex'])->name('admin.production.finish');
             Route::put('/production/batches/{batch}/finish', [AdminProductionController::class, 'finishBatch'])->name('admin.production.batches.finish');
-            Route::get('/production/batches/{id}/certificate', [AdminProductionController::class, 'printCertificate'])->name('admin.production.certificate');
+            Route::get('/production/batches/{id}/certificate', [AdminProductionController::class, 'printCertificate'])->middleware('document.locale')->name('admin.production.certificate');
 
             // Reporting Teknis Nuctech
             Route::post('/production/batches/update-duration', [AdminProductionController::class, 'updateDuration'])->name('admin.production.update-duration');
@@ -321,7 +321,7 @@ Route::prefix('admin')
             Route::get('/bookings/generate-code', [AdminBookingController::class, 'generateCode']);
             Route::post('/bookings/store', [AdminBookingController::class, 'store'])->name('admin.bookings.store');
             Route::put('/bookings/{id}/status', [AdminBookingController::class, 'updateStatus'])->name('admin.bookings.update-status');
-            Route::get('/bookings/{id}/invoice', [AdminBookingController::class, 'previewInvoice'])->name('admin.bookings.invoice');
+            Route::get('/bookings/{id}/invoice', [AdminBookingController::class, 'previewInvoice'])->middleware('document.locale')->name('admin.bookings.invoice');
             Route::put('/bookings/{id}/payment-status', [AdminProductionController::class, 'updatePaymentStatus'])->name('admin.bookings.paymentStatus');
             Route::get('/bookings/{id}/edit', [AdminBookingController::class, 'edit'])->name('admin.bookings.edit');
             Route::put('/bookings/{id}', [AdminBookingController::class, 'update'])->name('admin.bookings.update');

@@ -3,7 +3,7 @@
 @section('title', __('Production Center'))
 
 @section('content')
-    <div class="pb-10 mx-auto space-y-6 max-w-none" x-data="{
+    <div class="w-full pb-10 space-y-6" x-data="{
         selected: {{ (int) request('batch', 0) ?: 'null' }},
         panel: 'overview',
         view: 'all'
@@ -59,8 +59,8 @@
 
         {{-- FILTER --}}
         <form method="GET" class="flex flex-col gap-3 sm:flex-row">
-            <input name="search" value="{{ request('search') }}" placeholder="Search order number..."
-                aria-label="Search booking"
+            <input name="search" value="{{ request('search') }}" placeholder="{{ __('Search order number...') }}"
+                aria-label="{{ __('Search booking') }}"
                 class="flex-1 min-w-0 px-4 py-3 text-sm bg-white border rounded-xl border-slate-200">
 
             <select name="machine" aria-label="{{ __('Production unit') }}" class="px-4 py-3 text-sm bg-white border rounded-xl">
@@ -580,7 +580,7 @@
                                                     min="1" max="{{ $batch->quantity }}"
                                                     value="{{ old('damaged_qty') }}" :required="isDamaged === 'yes'"
                                                     :disabled="isDamaged !== 'yes'"
-                                                    placeholder="Enter damaged quantity"
+                                                    placeholder="{{ __('Enter damaged quantity') }}"
                                                     class="w-full p-2 mt-1 text-sm bg-white border rounded-lg border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
                                             </label>
 

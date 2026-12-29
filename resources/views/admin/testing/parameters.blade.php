@@ -3,7 +3,7 @@
 @section('title', __('Process Parameter'))
 
 @section('content')
-    <div class="w-full mx-auto space-y-5 max-w-none sm:space-y-6">
+    <div class="w-full space-y-5 sm:space-y-6">
         <div class="page-heading-card flex flex-col gap-4 sm:flex-row sm:justify-between">
             <div>
                 <a href="{{ route('admin.testing.index') }}"
@@ -135,7 +135,7 @@
                             <input type="number" min="0" step="0.0001" name="target_dose"
                                 value="{{ old('target_dose', $test->target_dose !== null ? \App\Support\NumberFormatter::smart($test->target_dose, 4) : '') }}"
                                 class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                                placeholder="Optional for dose finding test">
+                                placeholder="{{ __('Optional for dose finding test') }}">
                         </label>
 
                         <label class="block min-w-0">
@@ -156,7 +156,7 @@
                             <input name="custom_loading_mode"
                                 value="{{ old('custom_loading_mode', !in_array($test->loading_mode, ['single-side', 'double-side']) ? $test->loading_mode : '') }}"
                                 class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                                placeholder="Describe loading mode">
+                                placeholder="{{ __('Describe loading mode') }}">
                         </label>
 
                         <label class="block min-w-0">

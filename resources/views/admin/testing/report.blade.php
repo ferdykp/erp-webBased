@@ -40,7 +40,7 @@
 
     @endphp
 
-    <div class="w-full mx-auto space-y-5 max-w-none print:m-0 print:max-w-none print:space-y-4 sm:space-y-6">
+    <div class="w-full space-y-5 print:m-0 print:space-y-4 sm:space-y-6">
 
         {{-- =========================================================
             HEADER ACTIONS
@@ -390,7 +390,7 @@
                 <div
                     class="flex justify-center p-3 border rounded-xl border-slate-200 bg-slate-50 print:bg-white print:p-2">
 
-                    <img src="{{ route('admin.testing.image', $test) }}" alt="Test Sample Image" loading="eager"
+                    <img src="{{ route('admin.testing.image', $test) }}" alt="{{ __('Test Sample Image') }}" loading="eager"
                         class="block w-auto max-w-full max-h-[400px] object-contain rounded-lg shadow-sm print:max-h-[280px] print:max-w-full print:rounded-md print:shadow-none">
 
                 </div>

@@ -9,7 +9,7 @@
         $canJts = in_array($adminRole, ['superadmin', 'manager', 'cargo_admin']);
     @endphp
 
-    <div class="mx-auto w-full max-w-none space-y-6 pb-10 sm:space-y-8">
+    <div class="w-full space-y-6 pb-10 sm:space-y-8">
         <section class="page-heading-card flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
             <div class="min-w-0">
                 <div class="mb-3 flex flex-wrap items-center gap-2">
@@ -166,7 +166,7 @@
 
                 <form method="GET" action="{{ route('admin.report.index') }}" class="flex flex-wrap gap-3 border-b border-slate-100 px-5 py-4">
                     <input type="hidden" name="family" value="{{ $category }}"><input type="hidden" name="type" value="{{ $activeType }}">
-                    <input name="search" value="{{ request('search') }}" class="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-2 text-sm" placeholder="Search order or customer..." aria-label="Search documents by order">
+                    <input name="search" value="{{ request('search') }}" class="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-2 text-sm" placeholder="{{ __('Search order or customer...') }}" aria-label="{{ __('Search documents by order') }}">
                     <button class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{{ __('Search') }}</button>
                 </form>
                 <div class="overflow-x-auto">

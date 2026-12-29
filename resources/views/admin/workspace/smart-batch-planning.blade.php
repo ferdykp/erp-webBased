@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 @section('title', __('Assisted Batch Planning'))
 @section('content')
-    <div class="max-w-5xl pb-10 mx-auto space-y-6" x-data="batchAssistant({{ $remaining }})">
+    <div class="w-full pb-10 space-y-6" x-data="batchAssistant({{ $remaining }})">
         <header class="page-heading-card"><a href="{{ route('admin.workspace.show', ['booking' => $booking, 'stage' => 'preparation']) }}"
                 class="text-sm text-slate-500">{{ __('← Back to order') }}</a>
             <h1 class="mt-3 text-3xl font-bold">{{ __('Assisted Batch Planning') }}</h1>

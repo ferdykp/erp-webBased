@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('content')
-    <div class="mx-auto w-full max-w-7xl space-y-6 3xl:max-w-[1600px]">
+    <div class="w-full space-y-6">
         <x-page-header eyebrow="{{ __('Account') }}" title="{{ __('My Profile') }}" description="{{ __('Your login details and company information.') }}">
             <x-button :href="route('customer.profile.edit')" icon="fa-pen-to-square" variant="secondary">{{ __('Edit Profile') }}</x-button>
         </x-page-header>

@@ -94,10 +94,10 @@
                                 {{ __('Dose Range (kGy)') }} <span class="text-red-500">*</span>
                             </label>
                             <div class="flex gap-3">
-                                <input type="number" step="any" id="in_dmin" placeholder="Min"
+                                <input type="number" step="any" id="in_dmin" placeholder="{{ __('Min') }}"
                                     value="{{ old('dmin') }}"
                                     class="w-1/2 px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold focus:bg-white">
-                                <input type="number" step="any" id="in_dmax" placeholder="Max"
+                                <input type="number" step="any" id="in_dmax" placeholder="{{ __('Max') }}"
                                     value="{{ old('dmax') }}"
                                     class="w-1/2 px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold focus:bg-white">
                             </div>
@@ -146,7 +146,7 @@
                                 class="text-xs md:text-xs font-bold text-slate-700 uppercase tracking-wide ml-1">
                                 {{ __('Temp Req.') }}
                             </label>
-                            <input type="text" id="in_temp" placeholder="None" value="{{ old('expect_temp') }}"
+                            <input type="text" id="in_temp" placeholder="{{ __('None') }}" value="{{ old('expect_temp') }}"
                                 class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold">
                         </div>
                     </div>

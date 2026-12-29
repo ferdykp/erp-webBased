@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 @section('title', __('Production Parameter Templates'))
 @section('content')
-    <div class="max-w-6xl p-2 mx-auto space-y-6">
+    <div class="w-full space-y-6">
         <div class="page-heading-card"><a href="{{ route('admin.unified.settings') }}" class="text-sm text-blue-600">{{ __('← Settings') }}</a>
             <h1 class="mt-3 text-3xl font-bold">{{ __('Production Parameter Templates') }}</h1>
         </div>

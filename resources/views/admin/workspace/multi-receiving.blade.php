@@ -4,7 +4,7 @@
 @php
     $products = $booking->products->map(fn($p) => ['id'=>$p->id, 'name'=>$p->product_name, 'quantity'=>(int)$p->quantity, 'unit'=>$p->unit]);
 @endphp
-<div class="mx-auto max-w-6xl space-y-6 pb-12" x-data="{
+<div class="w-full space-y-6 pb-12" x-data="{
     products: @js($products), rows: @js($products->map(fn($p) => ['product_id'=>$p['id'], 'quantity'=>$p['quantity'], 'pallet_id'=>''])->values()),
     submitting: false,
     get balanced() { return this.products.every(p => this.rows.filter(r => r.product_id == p.id).reduce((sum,r) => sum + Number(r.quantity || 0),0) === p.quantity) && this.rows.every(r => r.pallet_id && Number.isSafeInteger(Number(r.quantity)) && Number(r.quantity)>0); }

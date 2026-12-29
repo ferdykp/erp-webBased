@@ -91,8 +91,8 @@
                     <a href="{{ route('admin.workspace.show', ['booking' => $task['booking'], 'stage' => $task['stage']]) }}"
                         class="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-slate-50">
                         <div class="min-w-0">
-                            <p class="truncate text-sm font-semibold text-slate-900">{{ $task['title'] }}</p>
-                            <p class="truncate text-xs text-slate-500">{{ $task['label'] }} · {{ $task['booking']->booking_code }} · {{ $task['booking']->customer?->company_name ?? 'Company not found' }}</p>
+                            <p class="truncate text-sm font-semibold text-slate-900">{{ __($task['title']) }}</p>
+                            <p class="truncate text-xs text-slate-500">{{ __($task['label']) }} · {{ $task['booking']->booking_code }} · {{ $task['booking']->customer?->company_name ?? 'Company not found' }}</p>
                         </div>
                         <span class="shrink-0 text-sm font-semibold text-blue-700">{{ __('Open →') }}</span>
                     </a>

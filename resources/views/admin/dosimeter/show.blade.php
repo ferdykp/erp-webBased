@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <div class="w-full mx-auto space-y-6 max-w-none">
+    <div class="w-full space-y-6">
 
         {{-- Breadcrumb & Back Button --}}
         <div class="flex items-center justify-between">
@@ -78,7 +78,7 @@
                         </label>
                         <div class="flex gap-3">
                             <input type="number" id="tablet_quantity" min="1" max="50"
-                                value="{{ $record ? $record->tablet_quantity : '' }}" placeholder="Input number (e.g. 9)"
+                                value="{{ $record ? $record->tablet_quantity : '' }}" placeholder="{{ __('Input number (e.g. 9)') }}"
                                 class="flex-1 px-4 py-3 text-sm font-semibold transition-all bg-white border border-gray-200 outline-none rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
                                 required>
                             <button type="submit" @disabled($evidenceLocked)
@@ -151,7 +151,7 @@
                         @js($detail->dosimeter_number)
                     )"
                                                         class="inline-flex items-center justify-center w-8 h-8 text-red-500 transition-colors rounded-lg hover:bg-red-50"
-                                                        title="Move dosimeter row to Trash"
+                                                        title="{{ __('Move dosimeter row to Trash') }}"
                                                         aria-label="Delete Tablet #{{ $detail->tablet_number }}">
                                                         <i class="text-xs fa-solid fa-trash-can"></i>
                                                     </button>
@@ -192,7 +192,7 @@
 
                                             <input type="text" name="position[{{ $detail->tablet_number }}]"
                                                 value="{{ $detail->position }}"
-                                                placeholder="e.g. Top Left, Center, Bottom Right" maxlength="150"
+                                                placeholder="{{ __('e.g. Top Left, Center, Bottom Right') }}" maxlength="150"
                                                 class="w-full px-3 py-2 text-sm font-semibold transition-all border border-gray-200 outline-none rounded-xl bg-gray-50/30 focus:bg-white focus:ring-4 focus:ring-blue-50">
                                         </div>
 

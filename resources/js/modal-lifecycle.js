@@ -1,4 +1,4 @@
-// Keep keyboard focus and scrolling inside the currently open custom modal.
+// Keep keyboard focus and scrolling inside the currently open custom modal or [data-focus-trap] panel.
 export function modalIsOpen(modal) {
     if (!modal.isConnected || modal.hidden || modal.hasAttribute('x-cloak')) return false;
     const style = getComputedStyle(modal);
@@ -14,7 +14,7 @@ export function initializeModalLifecycle() {
     const focusable = modal => [...modal.querySelectorAll('button, a[href], input, select, textarea, [tabindex]')]
         .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
     function sync() {
-        const open = [...document.querySelectorAll('[data-ui-modal], dialog[open]')].filter(modalIsOpen);
+        const open = [...document.querySelectorAll('[data-ui-modal], dialog[open], [data-focus-trap]')].filter(modalIsOpen);
         const next = open.sort((a, b) => (parseInt(getComputedStyle(a).zIndex) || 0) - (parseInt(getComputedStyle(b).zIndex) || 0)).at(-1) || null;
         document.documentElement.classList.toggle('modal-open', !!next);
         if (next === active) return;

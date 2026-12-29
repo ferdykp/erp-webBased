@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 @section('title', __('Settings & Master Data'))
 @section('content')
-<div class="mx-auto max-w-6xl space-y-6" x-data="{ tab: new URLSearchParams(window.location.search).get('tab') || 'account' }">
+<div class="w-full space-y-6" x-data="{ tab: new URLSearchParams(window.location.search).get('tab') || 'account' }">
     <header class="page-heading-card"><p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Administration') }}</p><h1 class="mt-2 text-3xl font-bold text-slate-950">{{ __('Settings & Master Data') }}</h1><p class="mt-2 text-sm text-slate-500">{{ __('Manage your account and operational reference data.') }}</p></header>
     <nav class="flex flex-wrap gap-2 border-b border-slate-200 pb-3" aria-label="{{ __('Settings categories') }}">
         <button type="button" @click="tab='account'" :class="tab==='account'?'bg-slate-900 text-white':'bg-white text-slate-600'" class="rounded-xl border px-4 py-2 text-sm font-semibold">{{ __('My Account') }}</button>

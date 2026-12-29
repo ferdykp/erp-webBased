@@ -16,7 +16,7 @@
                 @include('layouts.navbar')
                 <main data-app-scroll data-page-main class="relative flex-1 overflow-y-auto">
                     @include('shared.page-navigation-skeleton')
-                    <div data-page-content class="mx-auto min-h-[calc(100dvh-8rem)] w-full max-w-none px-[clamp(0.75rem,1.25vw,2rem)] py-[clamp(1rem,1.25vw,2rem)]">
+                    <div data-page-content class="mx-auto min-h-[calc(100dvh-8rem)] w-full max-w-none px-[clamp(1rem,2vw,2.5rem)] py-[clamp(1rem,1.5vw,2rem)]">
                         @yield('content')
                     </div>
                     <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">

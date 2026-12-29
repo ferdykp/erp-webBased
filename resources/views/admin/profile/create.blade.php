@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 
 @section('content')
-    <div class="w-full px-2 py-4 mx-auto space-y-6 sm:px-4 md:px-6 lg:py-8">
+    <div class="w-full space-y-6">
 
         <a href="{{ route('admin.profile.profileList') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ __('Staff Accounts') }}</a>
         <x-page-header eyebrow="{{ __('Settings & Master Data') }}" title="{{ __('Add New Admin') }}" description="{{ __('Register a new administrator account') }}" />
@@ -25,7 +25,7 @@
                         <label
                             class="text-xs font-bold text-slate-500 uppercase tracking-wide ml-1 transition-colors group-focus-within:text-blue-600">{{ __('Full Name') }}</label>
                         <input type="text" name="name" value="{{ old('name') }}" required
-                            placeholder="Enter full name"
+                            placeholder="{{ __('Enter full name') }}"
                             class="w-full px-5 py-4 mt-2 font-bold transition-all border-2 border-transparent outline-none text-slate-700 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-100/50 focus:border-blue-600 placeholder:text-slate-300 placeholder:font-medium">
                         @error('name')
                             <p class="flex items-center gap-1 mt-2 ml-1 text-xs font-bold text-red-500">

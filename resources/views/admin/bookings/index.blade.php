@@ -114,7 +114,7 @@
 
     @endphp
 
-    <div class="mx-auto max-w-[1680px] space-y-5 pb-10" x-data="{
+    <div class="w-full space-y-5 pb-10" x-data="{
         selectedId: null,
         activeTab: 'overview',
         details: {{ \Illuminate\Support\Js::from($orderDetails) }},
@@ -204,7 +204,7 @@
                                 </td>
                                 <td>
                                     <p class="font-medium text-slate-800">{{ $customer }}</p>
-                                    <p class="text-xs text-slate-500">{{ $contact ?: 'No contact' }}</p>
+                                    <p class="text-xs text-slate-500">{{ $contact ?: __('No contact') }}</p>
                                 </td>
                                 <td>{{ $booking->products->first()?->product_name ?? 'No product' }}</td>
                                 <td class="whitespace-nowrap">{{ $booking->created_at->translatedFormat('d M Y') }}</td>
@@ -232,7 +232,7 @@
                                     <div class="flex items-center justify-end gap-2">
                                         <a href="{{ $primary[2] }}"
                                             class="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-xs font-semibold {{ $primary[0] === 'Open Workflow' ? 'border border-slate-200 text-slate-700 hover:bg-slate-100' : 'bg-blue-600 text-white hover:bg-blue-700' }}">
-                                            <i class="fa-solid {{ $primary[1] }}" aria-hidden="true"></i> {{ $primary[0] }}
+                                            <i class="fa-solid {{ $primary[1] }}" aria-hidden="true"></i> {{ __($primary[0]) }}
                                         </a>
                                         <x-row-menu label="More actions for {{ $booking->booking_code }}">
                                                 <button type="button" role="menuitem" class="row-menu-item" @click="select({{ $booking->id }})"><i class="fa-solid fa-eye" aria-hidden="true"></i> {{ __('Quick view') }}</button>
@@ -279,7 +279,7 @@
 
                 <div x-cloak x-show="selected" x-transition.opacity @click="selectedId = null"
                     class="fixed inset-0 z-[70] bg-slate-950/40 backdrop-blur-[1px]"></div>
-                <aside x-cloak x-show="selected" role="dialog" aria-modal="true" aria-label="{{ __('Order details') }}"
+                <aside x-cloak x-show="selected" role="dialog" aria-modal="true" data-focus-trap aria-label="{{ __('Order details') }}"
                     x-transition:enter="transition ease-out duration-200" x-transition:enter-start="translate-x-full"
                     x-transition:leave="transition ease-in duration-150" x-transition:leave-end="translate-x-full"
                     x-effect="selected && $nextTick(() => $refs.closeDetails?.focus())"

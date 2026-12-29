@@ -4,8 +4,8 @@
 
 @section('content')
 
-    <x-page-header class="mx-auto mb-6 max-w-2xl" eyebrow="{{ __('Customer Portal') }}" title="{{ __('Complete Your Profile') }}" description="{{ __('Add your company and contact details once. They are needed before your first booking.') }}" />
-    <section class="flex items-center justify-center min-h-screen px-4 py-12 bg-gradient-to-br from-slate-100 to-slate-200"
+    <x-page-header class="w-full mb-6" eyebrow="{{ __('Customer Portal') }}" title="{{ __('Complete Your Profile') }}" description="{{ __('Add your company and contact details once. They are needed before your first booking.') }}" />
+    <section class="w-full"
         x-data="{
             step: 1,
             totalSteps: 2,
@@ -22,10 +22,10 @@
             }
         }">
 
-        <div class="w-full max-w-2xl overflow-hidden bg-white shadow-2xl rounded-2xl border border-white">
+        <div class="w-full overflow-hidden bg-white shadow-sm rounded-2xl border border-slate-200">
 
             {{-- STEP TRACKER --}}
-            <div class="px-10 pt-12 pb-8 bg-gradient-to-b from-slate-50 to-white">
+            <div class="px-5 pt-8 pb-6 sm:px-10 sm:pt-10 bg-gradient-to-b from-slate-50 to-white">
                 <div class="relative flex items-center justify-between">
                     {{-- Background Line --}}
                     <div class="absolute top-5 left-0 w-full h-[2px] bg-slate-100 -z-0">
@@ -69,22 +69,22 @@
             </div>
 
             {{-- FORM CONTENT --}}
-            <form method="POST" action="{{ route('customer.profile.complete.store') }}" class="px-10 pb-12">
+            <form method="POST" action="{{ route('customer.profile.complete.store') }}" class="px-5 pb-8 sm:px-10 sm:pb-12">
                 @csrf
 
                 {{-- STEP 1: COMPANY DATA & ADDRESS --}}
                 <div x-cloak x-show="step === 1" id="step-1" x-transition:enter="transition ease-out duration-500"
                     x-transition:enter-start="opacity-0 translate-x-8" x-transition:enter-end="opacity-100 translate-x-0"
-                    class="space-y-6">
+                    class="grid gap-6 lg:grid-cols-2">
 
                     <div>
                         <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Company Name') }}</label>
                         <input type="text" name="company_name" required value="{{ old('company_name') }}"
-                            placeholder="Enter legal company name"
+                            placeholder="{{ __('Enter legal company name') }}"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                     </div>
                     <div>
-                        <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Company Company Email') }}</label>
+                        <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Company Email') }}</label>
                         <input type="email" name="email" required value="{{ old('email') }}"
                             placeholder="example@company.com"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
@@ -98,7 +98,7 @@
                             <label
                                 class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Industry') }}</label>
                             <input type="text" name="industry" required value="{{ old('industry') }}"
-                                placeholder="e.g. Technology"
+                                placeholder="{{ __('e.g. Technology') }}"
                                 class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                         </div>
                         <div class="col-span-1">
@@ -122,7 +122,7 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div class="lg:col-span-2">
                         <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('Full Address') }}</label>
                         <textarea name="address_line" rows="3" required placeholder="{{ __('Street, City, Province, and Postal Code') }}"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">{{ old('address_line') }}</textarea>
@@ -132,12 +132,12 @@
                 {{-- STEP 2: PIC & CONTACT --}}
                 <div x-cloak x-show="step === 2" id="step-2" x-transition:enter="transition ease-out duration-500"
                     x-transition:enter-start="opacity-0 translate-x-8" x-transition:enter-end="opacity-100 translate-x-0"
-                    class="space-y-6">
+                    class="grid gap-6 lg:grid-cols-2">
 
                     <div>
                         <label class="block mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{{ __('PIC Name (Full Name)') }}</label>
                         <input type="text" name="pic_name" required value="{{ old('pic_name') }}"
-                            placeholder="Person in charge name"
+                            placeholder="{{ __('Person in charge name') }}"
                             class="w-full px-5 py-3.5 text-sm font-medium transition-all bg-slate-50 border-none rounded-2xl focus:ring-[6px] focus:ring-blue-500/10 focus:bg-white outline-none">
                     </div>
                     <div class="col-span-1">

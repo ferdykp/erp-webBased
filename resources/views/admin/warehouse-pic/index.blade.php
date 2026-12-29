@@ -88,7 +88,7 @@
                                     <div class="flex items-center justify-center gap-1.5">
                                         <a href="{{ route('admin.warehouse-pics.edit', $pic->id) }}"
                                             class="flex items-center justify-center transition-all bg-white border rounded-lg w-7 h-7 text-slate-500 border-slate-200 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50 shadow-2xs"
-                                            title="Edit Profile" aria-label="Edit Profile">
+                                            title="{{ __('Edit Profile') }}" aria-label="{{ __('Edit Profile') }}">
                                             <i class="fa-solid fa-pen text-xs"></i>
                                         </a>
 

@@ -5,7 +5,7 @@
 @section('title', __('My Account'))
 
 @section('content')
-    <div class="w-full px-2 py-4 mx-auto space-y-6 sm:px-4 md:px-6 lg:py-8">
+    <div class="w-full space-y-6">
 
         <x-page-header eyebrow="{{ __('Account') }}" title="{{ __('My Profile') }}" description="{{ __('Update your profile and password.') }}" />
 

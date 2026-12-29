@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 @section('title', __('Operational Audit Trail'))
 @section('content')
-<div class="mx-auto max-w-6xl space-y-6 p-2"><a href="{{ route('admin.unified.settings') }}" class="inline-block text-sm font-semibold text-slate-500 hover:text-slate-900">{{ __('← Settings') }}</a>
+<div class="w-full space-y-6"><a href="{{ route('admin.unified.settings') }}" class="inline-block text-sm font-semibold text-slate-500 hover:text-slate-900">{{ __('← Settings') }}</a>
 <x-page-header eyebrow="{{ __('Records') }}" title="{{ __('Operational Audit Trail') }}" />
 <p class="text-sm text-slate-600">{{ __('Recorded actions include the actor, reason and available data snapshots. Actions before audit logging was introduced are not retroactively included.') }}</p>
 <x-list-filters placeholder="{{ __('Search action, subject or reason') }}" date-label="{{ __('Recorded') }}" :filter-keys="['subject']">

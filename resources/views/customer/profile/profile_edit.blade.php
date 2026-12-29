@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('content')
-    <div class="mx-auto w-full max-w-7xl rounded-2xl border border-slate-200 bg-white px-4 py-6 shadow-sm sm:px-6 sm:py-8 lg:px-8 3xl:max-w-[1600px]">
+    <div class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-6 shadow-sm sm:px-6 sm:py-8 lg:px-8">
         <form action="{{ route('customer.profile.update') }}" method="POST">
             @csrf
             @method('PUT')
@@ -39,10 +39,10 @@
                             <div class="space-y-1">
                                 <label class="text-xs font-bold text-slate-500 uppercase">{{ __('Nama & Jabatan') }}</label>
                                 <div class="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
-                                    <input type="text" name="contact_name" placeholder="Nama"
+                                    <input type="text" name="contact_name" placeholder="{{ __('Nama') }}"
                                         value="{{ old('contact_name', $user->customer->contacts->where('is_primary', true)->first()->name ?? '') }}"
                                         class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
-                                    <input type="text" name="contact_position" placeholder="Jabatan"
+                                    <input type="text" name="contact_position" placeholder="{{ __('Jabatan') }}"
                                         value="{{ old('contact_position', $user->customer->contacts->where('is_primary', true)->first()->position ?? '') }}"
                                         class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                                 </div>
@@ -50,10 +50,10 @@
                             <div class="space-y-1">
                                 <label class="text-xs font-bold text-slate-500 uppercase">{{ __('Telepon / WA') }}</label>
                                 <div class="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
-                                    <input type="text" name="contact_phone" placeholder="Telepon"
+                                    <input type="text" name="contact_phone" placeholder="{{ __('Telepon') }}"
                                         value="{{ old('contact_phone', $user->customer->contacts->where('is_primary', true)->first()->phone ?? '') }}"
                                         class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
-                                    <input type="text" name="contact_whatsapp" placeholder="WhatsApp"
+                                    <input type="text" name="contact_whatsapp" placeholder="{{ __('WhatsApp') }}"
                                         value="{{ old('contact_whatsapp', $user->customer->contacts->where('is_primary', true)->first()->whatsapp ?? '') }}"
                                         class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:border-blue-500">
                                 </div>

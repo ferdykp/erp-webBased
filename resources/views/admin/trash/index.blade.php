@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 @section('title', __('Trash'))
 @section('content')
-<div class="mx-auto max-w-6xl space-y-6">
+<div class="w-full space-y-6">
     <x-page-header eyebrow="{{ __('Data retention') }}" title="{{ __('Trash') }}" description="{{ __('Deleted records stay recoverable with their workflow stage, relationships and evidence. Order stock is restored with the order when its original locations are free. Restoring a completed order does not reopen receiving or production. Permanent deletion is disabled.') }}" />
     <x-list-filters placeholder="{{ __('Search record name') }}" date-label="{{ __('Deleted') }}" :filter-keys="['type']">
         <x-list-filter-select name="type" label="{{ __('Record type') }}" all="{{ __('All types') }}" :options="$types" />

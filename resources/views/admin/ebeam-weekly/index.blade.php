@@ -7,7 +7,7 @@
     $canEdit = in_array(auth('admin')->user()?->role, ['superadmin', 'production'], true);
     $canTrash = auth('admin')->user()?->role === 'superadmin';
 @endphp
-<div class="mx-auto max-w-7xl space-y-6">
+<div class="w-full space-y-6">
     <x-page-header eyebrow="{{ __('E-Beam Operations') }}" title="{{ __('Weekly Monitoring') }}" description="{{ __('One weekly record per machine for each week.') }}">
         @if($canEdit)
             <x-button :href="route('admin.ebeam-weekly.create')" icon="fa-plus">{{ __('New Weekly Record') }}</x-button>

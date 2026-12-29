@@ -87,6 +87,8 @@ return [
     // Default language of the admin area until a user picks ID/EN (see SetLocale).
     'admin_locale' => env('ADMIN_LOCALE', 'id'),
     'customer_locale' => env('CUSTOMER_LOCALE', 'id'),
+    // Certificates, process reports, invoices and weekly reports always use this language.
+    'document_locale' => env('DOCUMENT_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

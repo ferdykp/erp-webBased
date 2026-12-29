@@ -32,7 +32,7 @@
                     </label>
                     <input type="text" name="name" value="{{ old('name') }}" required
                         class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
-                        placeholder="Enter your full name">
+                        placeholder="{{ __('Enter your full name') }}">
                 </div>
 
                 {{-- Email --}}
@@ -42,7 +42,7 @@
                     </label>
                     <input type="email" name="email" value="{{ old('email') }}" required
                         class="w-full px-4 py-3 transition border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none"
-                        placeholder="Enter your email">
+                        placeholder="{{ __('Enter your email') }}">
                 </div>
 
                 {{-- Password --}}

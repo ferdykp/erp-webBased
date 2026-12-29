@@ -29,7 +29,7 @@
                         <span class="text-xs font-bold md:text-sm text-slate-700">{{ $line->name }}</span>
                         <div class="flex items-center gap-1.5">
                             <button onclick="openEditMachineModal({{ $line->id }}, @js($line->name))"
-                                class="w-7 h-7 flex items-center justify-center text-amber-600 bg-amber-50 rounded-lg hover:bg-amber-600 hover:text-white transition-all text-xs" aria-label="Edit">
+                                class="w-7 h-7 flex items-center justify-center text-amber-600 bg-amber-50 rounded-lg hover:bg-amber-600 hover:text-white transition-all text-xs" aria-label="{{ __('Edit') }}">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
                             <form action="{{ route('admin.production-lines.destroy', $line) }}" method="POST" class="inline-block m-0">

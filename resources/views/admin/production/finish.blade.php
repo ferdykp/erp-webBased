@@ -9,11 +9,6 @@
         {{-- ═══ HEADER ═══ --}}
         <div class="page-heading-card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <div
-                    class="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-semibold tracking-wide text-blue-600 uppercase border border-blue-100 rounded-full bg-blue-50">
-                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    {{ __('Step 4 of 4') }}
-                </div>
                 <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">{{ __('Product Finish') }}</h1>
                 <p class="mt-1 text-sm text-gray-500">
                     {!! __('Batches with :status status that have passed Quality Control.', ['status' => '<span class="font-medium text-emerald-600">'.e(__('Finish')).'</span>']) !!}
@@ -143,17 +138,19 @@
                                             <span class="text-gray-500">T: {{ \App\Support\NumberFormatter::smart($batch->target_dose, 4) }}</span>
                                             <span class="text-gray-200">/</span>
                                             <span class="font-semibold text-emerald-600">A:
-                                                {{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}</span>
+                                                {{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa?->actual_dose, 4) : '-' }}</span>
                                         </div>
                                         <p class="text-xs text-gray-300 mt-0.5">{{ __('kGy') }}</p>
                                     </td>
                                     <td class="px-6 py-4 text-center align-middle">
-                                        @if ($qa && $qa->visual_check == 'pass')
+                                        @if ($qa && $qa?->visual_check == 'pass')
                                             <span
                                                 class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full">
                                                 <span
                                                     class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>{{ __('Passed') }}
                                             </span>
+                                        @elseif (!$qa)
+                                            <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-600">{{ __('QA not recorded') }}</span>
                                         @else
                                             <span
                                                 class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full">
@@ -167,7 +164,7 @@
                                             <button type="button"
                                                 onclick="window.location.href='{{ route('admin.enhancements.warehouse') }}'"
                                                 class="inline-flex items-center justify-center w-8 h-8 transition-colors rounded-lg text-amber-500 hover:bg-amber-50"
-                                                title="Kelola Relokasi Pallet">
+                                                title="{{ __('Kelola Relokasi Pallet') }}">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
                                                     viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -190,17 +187,17 @@
                                                 data-beam-speed="{{ $batch->beam_speed !== null ? \App\Support\NumberFormatter::smart($batch->beam_speed, 4) . ' m/s' : '-' }}"
                                                 data-scan-gear="{{ $batch->scan_gear !== null ? \App\Support\NumberFormatter::smart($batch->scan_gear, 4) : '-' }}"
                                                 data-loading-mode="{{ $batch->loading_mode }}"
-                                                data-actual-dose="{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}"
-                                                data-visual="{{ strtoupper($qa->visual_check ?? '-') }}"
-                                                data-indicator="{{ strtoupper($qa->indicator_check ?? '-') }}"
-                                                data-damaged="{{ $qa->is_damaged ? 'YES (' . $qa->damaged_qty . ' Box)' : 'NO' }}"
-                                                data-damage-desc="{{ $qa->damage_description ?? '-' }}"
-                                                data-qa-notes="{{ $qa->qa_notes ?? 'No additional notes' }}"
+                                                data-actual-dose="{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa?->actual_dose, 4) : '-' }}"
+                                                data-visual="{{ strtoupper($qa?->visual_check ?? '-') }}"
+                                                data-indicator="{{ strtoupper($qa?->indicator_check ?? '-') }}"
+                                                data-damaged="{{ $qa?->is_damaged ? 'YES (' . $qa?->damaged_qty . ' Box)' : 'NO' }}"
+                                                data-damage-desc="{{ $qa?->damage_description ?? '-' }}"
+                                                data-qa-notes="{{ $qa?->qa_notes ?? 'No additional notes' }}"
                                                 data-offline-at="{{ $batch->offline_at }}"
                                                 data-finished-at="{{ $batch->finished_at }}"
                                                 data-total-duration="{{ $batch->total_duration }}"
                                                 class="inline-flex items-center justify-center w-8 h-8 text-gray-500 transition-colors rounded-lg hover:bg-emerald-50 hover:text-emerald-600"
-                                                title="View Details" aria-label="View Details">
+                                                title="{{ __('View Details') }}" aria-label="{{ __('View Details') }}">
                                                 <i class="fa-solid fa-eye"></i>
 
                                             </button>
@@ -242,11 +239,13 @@
                                         </p>
                                     </div>
                                 </div>
-                                @if ($qa && $qa->visual_check == 'pass')
+                                @if ($qa && $qa?->visual_check == 'pass')
                                     <span
                                         class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full flex-shrink-0">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>{{ __('Passed') }}
                                     </span>
+                                @elseif (!$qa)
+                                    <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-600">{{ __('QA not recorded') }}</span>
                                 @else
                                     <span
                                         class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full flex-shrink-0">
@@ -267,7 +266,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">{{ __('Dose') }}</p>
-                                    <p class="text-xs font-semibold text-emerald-600 mt-0.5">{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}
+                                    <p class="text-xs font-semibold text-emerald-600 mt-0.5">{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa?->actual_dose, 4) : '-' }}
                                         {{ __('kGy') }}</p>
                                 </div>
                             </div>
@@ -298,12 +297,12 @@
                                     data-beam-speed="{{ $batch->beam_speed !== null ? \App\Support\NumberFormatter::smart($batch->beam_speed, 4) . ' m/s' : '-' }}"
                                     data-scan-gear="{{ $batch->scan_gear !== null ? \App\Support\NumberFormatter::smart($batch->scan_gear, 4) : '-' }}"
                                     data-loading-mode="{{ $batch->loading_mode }}"
-                                    data-actual-dose="{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa->actual_dose, 4) : '-' }}"
-                                    data-visual="{{ strtoupper($qa->visual_check ?? '-') }}"
-                                    data-indicator="{{ strtoupper($qa->indicator_check ?? '-') }}"
-                                    data-damaged="{{ $qa->is_damaged ? 'YES (' . $qa->damaged_qty . ' Box)' : 'NO' }}"
-                                    data-damage-desc="{{ $qa->damage_description ?? '-' }}"
-                                    data-qa-notes="{{ $qa->qa_notes ?? 'No additional notes' }}"
+                                    data-actual-dose="{{ $qa?->actual_dose !== null ? \App\Support\NumberFormatter::smart($qa?->actual_dose, 4) : '-' }}"
+                                    data-visual="{{ strtoupper($qa?->visual_check ?? '-') }}"
+                                    data-indicator="{{ strtoupper($qa?->indicator_check ?? '-') }}"
+                                    data-damaged="{{ $qa?->is_damaged ? 'YES (' . $qa?->damaged_qty . ' Box)' : 'NO' }}"
+                                    data-damage-desc="{{ $qa?->damage_description ?? '-' }}"
+                                    data-qa-notes="{{ $qa?->qa_notes ?? 'No additional notes' }}"
                                     data-offline-at="{{ $batch->offline_at }}"
                                     data-finished-at="{{ $batch->finished_at }}"
                                     data-total-duration="{{ $batch->total_duration }}"

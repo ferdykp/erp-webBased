@@ -1,7 +1,7 @@
 @extends('admin.layout.app')
 @section('title', __('Dispatch Goods'))
 @section('content')
-    <div class="max-w-5xl pb-12 mx-auto space-y-6">
+    <div class="w-full pb-12 space-y-6">
         <div class="page-heading-card flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div><a href="{{ route('admin.workspace.show', ['booking' => $booking, 'stage' => 'documents']) }}"
                 class="text-sm font-medium text-blue-700">{{ __('← Back to Order Workflow') }}</a>
@@ -98,7 +98,7 @@
                     {{ __('Dispatch Reference') }}
 
                     <input type="text" name="reference" value="{{ old('reference', $dispatch?->reference) }}" maxlength="150" required
-                        placeholder="Delivery note number" class="w-full p-3 mt-2 border border-slate-200 rounded-xl">
+                        placeholder="{{ __('Delivery note number') }}" class="w-full p-3 mt-2 border border-slate-200 rounded-xl">
                 </label>
 
                 <label class="block text-sm font-medium text-slate-700">

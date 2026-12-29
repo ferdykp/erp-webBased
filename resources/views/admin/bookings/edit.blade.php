@@ -15,13 +15,13 @@
         $labelClass = 'mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500';
     @endphp
 
-    <div class="max-w-6xl pb-12 mx-auto space-y-6">
+    <div class="w-full pb-12 space-y-6">
 
         {{-- Header --}}
         <div class="page-heading-card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-4">
                 <a href="{{ route('admin.bookings') }}"
-                    class="flex items-center justify-center transition bg-white border h-11 w-11 rounded-xl border-slate-200 text-slate-500 hover:border-blue-200 hover:text-blue-600" aria-label="Back">
+                    class="flex items-center justify-center transition bg-white border h-11 w-11 rounded-xl border-slate-200 text-slate-500 hover:border-blue-200 hover:text-blue-600" aria-label="{{ __('Back') }}">
                     <i class="fa-solid fa-arrow-left"></i>
                 </a>
 
@@ -413,16 +413,16 @@
                             <div class="grid grid-cols-3 gap-3">
 
                                 <input type="number" id="dimension_length" min="0" step="any"
-                                    placeholder="Panjang"
+                                    placeholder="{{ __('Panjang') }}"
                                     value="{{ old('dimension_length', trim($dimensions[0] ?? '')) }}" required
                                     class="{{ $inputClass }}">
 
                                 <input type="number" id="dimension_width" min="0" step="any"
-                                    placeholder="Lebar" value="{{ old('dimension_width', trim($dimensions[1] ?? '')) }}"
+                                    placeholder="{{ __('Lebar') }}" value="{{ old('dimension_width', trim($dimensions[1] ?? '')) }}"
                                     required class="{{ $inputClass }}">
 
                                 <input type="number" id="dimension_height" min="0" step="any"
-                                    placeholder="Tinggi"
+                                    placeholder="{{ __('Tinggi') }}"
                                     value="{{ old('dimension_height', trim($dimensions[2] ?? '')) }}" required
                                     class="{{ $inputClass }}">
                             </div>
@@ -457,7 +457,7 @@
                             </label>
 
                             <input type="text" name="expect_temp" id="expect_temp"
-                                value="{{ old('expect_temp', $product?->expect_temp) }}" placeholder="Optional"
+                                value="{{ old('expect_temp', $product?->expect_temp) }}" placeholder="{{ __('Optional') }}"
                                 maxlength="100" class="{{ $inputClass }}">
                         </div>
 

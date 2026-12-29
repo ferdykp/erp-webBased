@@ -3,7 +3,7 @@
 @section('title', $test ? 'Edit Product Test' : 'New Product Test')
 
 @section('content')
-    <div class="w-full mx-auto space-y-5 max-w-none sm:space-y-6">
+    <div class="w-full space-y-5 sm:space-y-6">
 
         {{-- Header --}}
         <div class="page-heading-card flex flex-col gap-4 sm:flex-row sm:justify-between">
@@ -136,7 +136,7 @@
 
                         <input name="requester_name" value="{{ old('requester_name', $test?->requester_name) }}"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="Nama orang, PIC, atau internal team">
+                            placeholder="{{ __('Nama orang, PIC, atau internal team') }}">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             {{ __('Optional — may be left empty for internal OQ.') }}
@@ -152,7 +152,7 @@
                         <input name="requester_organization"
                             value="{{ old('requester_organization', $test?->requester_organization) }}"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="Universitas, lab, perusahaan, atau internal">
+                            placeholder="{{ __('Universitas, lab, perusahaan, atau internal') }}">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             {{ __('Optional.') }}
@@ -167,7 +167,7 @@
 
                         <input name="requester_contact" value="{{ old('requester_contact', $test?->requester_contact) }}"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="Phone / email / reference">
+                            placeholder="{{ __('Phone / email / reference') }}">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             {{ __('Optional.') }}
@@ -183,7 +183,7 @@
 
                         <input name="sample_name" required value="{{ old('sample_name', $test?->sample_name) }}"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="e.g. OQ Conveyor Speed / Packaging Sample A">
+                            placeholder="{{ __('e.g. OQ Conveyor Speed / Packaging Sample A') }}">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             {{ __('The only required field at this step.') }}
@@ -227,7 +227,7 @@
                             <input type="number" min="1" step="1" name="quantity"
                                 value="{{ old('quantity', $test?->quantity) }}"
                                 class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                                placeholder="Optional">
+                                placeholder="{{ __('Optional') }}">
                         </label>
 
                         <label class="block min-w-0">
@@ -237,7 +237,7 @@
 
                             <input name="unit" value="{{ old('unit', $test?->unit) }}"
                                 class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                                placeholder="pcs / box">
+                                placeholder="{{ __('pcs / box') }}">
                         </label>
 
                     </div>
@@ -263,7 +263,7 @@
                         <input id="dmin" type="number" min="0" step="0.0001" name="dmin"
                             value="{{ old('dmin', $test?->dmin) }}" x-model="minDose" @input="calculate()"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="Optional">
+                            placeholder="{{ __('Optional') }}">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             {{ __('Nilai minimum / trough.') }}
@@ -279,7 +279,7 @@
                         <input id="dmax" type="number" min="0" step="0.0001" name="dmax"
                             value="{{ old('dmax', $test?->dmax) }}" x-model="maxDose" @input="calculate()"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="Optional">
+                            placeholder="{{ __('Optional') }}">
 
                         <span class="mt-1.5 block text-xs leading-4 text-slate-500">
                             {{ __('Nilai maksimum / peak.') }}
@@ -439,7 +439,7 @@
                                 <input type="number" min="0" step="0.001" name="length_cm"
                                     value="{{ old('length_cm', $test?->length_cm) }}"
                                     class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                                    placeholder="Length">
+                                    placeholder="{{ __('Length') }}">
                             </label>
 
                             <label>
@@ -451,7 +451,7 @@
                                 <input type="number" min="0" step="0.001" name="width_cm"
                                     value="{{ old('width_cm', $test?->width_cm) }}"
                                     class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                                    placeholder="Width">
+                                    placeholder="{{ __('Width') }}">
                             </label>
 
                             <label>
@@ -463,7 +463,7 @@
                                 <input type="number" min="0" step="0.001" name="height_cm"
                                     value="{{ old('height_cm', $test?->height_cm) }}"
                                     class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                                    placeholder="Height">
+                                    placeholder="{{ __('Height') }}">
                             </label>
 
                         </div>
@@ -478,7 +478,7 @@
                         <input type="number" min="0" step="0.0001" name="net_weight_kg"
                             value="{{ old('net_weight_kg', $test?->net_weight_kg) }}"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="Optional">
+                            placeholder="{{ __('Optional') }}">
                     </label>
 
                     {{-- Gross Weight --}}
@@ -490,7 +490,7 @@
                         <input type="number" min="0" step="0.0001" name="gross_weight_kg"
                             value="{{ old('gross_weight_kg', $test?->gross_weight_kg) }}"
                             class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium text-slate-800 outline-none placeholder:text-slate-300 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:text-sm"
-                            placeholder="Optional">
+                            placeholder="{{ __('Optional') }}">
                     </label>
 
                 </div>
@@ -550,7 +550,7 @@
                     @if ($test?->image)
                         <div class="flex items-center gap-4 p-3 border rounded-xl border-slate-200 bg-slate-50 w-fit">
 
-                            <img src="{{ route('admin.testing.image', $test) }}" alt="Preview"
+                            <img src="{{ route('admin.testing.image', $test) }}" alt="{{ __('Preview') }}"
                                 class="object-cover w-16 h-16 border rounded-lg border-slate-200">
 
                             <div>

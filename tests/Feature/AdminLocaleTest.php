@@ -78,4 +78,17 @@ class AdminLocaleTest extends TestCase
         config(['app.customer_locale' => 'id']);
         $this->get('/no-such-page')->assertNotFound()->assertSee('Halaman yang Anda cari tidak ada', false)->assertSee('Kembali ke Beranda');
     }
+
+    public function test_official_documents_use_the_document_language(): void
+    {
+        $user = \App\Models\User::create(['username' => 'doc', 'email' => 'doc@example.test', 'password' => 'x', 'role' => 'customer']);
+        $customer = \App\Models\Customer::create(['user_id' => $user->id, 'company_name' => 'Doc Co', 'email' => $user->email, 'profile_completed' => true, 'status' => 'active']);
+        $booking = \App\Models\Booking::create(['booking_code' => 'DOC-1', 'booking_type' => 'regular', 'customer_id' => $customer->id,
+            'user_id' => $user->id, 'status' => 'pending', 'payment_status' => 'unpaid', 'qr_token' => 'qr-doc', 'arrival_time' => now()]);
+        $this->actingAs($this->admin(), 'admin')->withSession(['locale' => 'id']);
+
+        $this->get('/admin/bookings')->assertSee('Manajemen Pesanan');
+        $this->get(route('admin.bookings.invoice', $booking->id))->assertOk()
+            ->assertSee('GOODS RECEIPT INVOICE')->assertDontSee('INVOICE PENERIMAAN BARANG');
+    }
 }

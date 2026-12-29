@@ -1,5 +1,5 @@
 {
   "resources/views/admin/bookings/process-report-pdf.blade.php": "d14df0503507b2aeafca0e8056569110abf0b538b6aae587ec3582e4f774c394",
   "app/Http/Controllers/OrderProcessReportController.php": "cb12ac45e9a50c731c21a7f63ecfee8176007603961053f4424927d5c8fe57d7",
-  "resources/views/admin/bookings/create.blade.php": "61168174141fb8d42e2062eb295feff0e6af7f342c2abc349d54b602027100ed"
+  "resources/views/admin/bookings/create.blade.php": "1cd80c94e06e68d17da51ffead9554409a5757696a12b4dacdef235ae85b599f"
 }

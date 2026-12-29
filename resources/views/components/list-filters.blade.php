@@ -41,13 +41,13 @@
     {{ $slot }}
 
     @if ($dates)
-        <fieldset class="flex flex-[1_1_18rem] gap-2">
+        <fieldset class="flex min-w-0 flex-[1_1_18rem] gap-2">
             <legend class="sr-only">{{ __($dateLabel) }} {{ __('range') }}</legend>
-            <div class="flex-1">
+            <div class="min-w-0 flex-1">
                 <label for="{{ $searchId }}-from" class="mb-1 block text-xs font-semibold text-slate-600">{{ __($dateLabel) }} {{ __('from') }}</label>
                 <input id="{{ $searchId }}-from" type="date" name="from" value="{{ request('from') }}" class="{{ $control }} w-full" data-autosubmit>
             </div>
-            <div class="flex-1">
+            <div class="min-w-0 flex-1">
                 <label for="{{ $searchId }}-to" class="mb-1 block text-xs font-semibold text-slate-600">{{ __('to') }}</label>
                 <input id="{{ $searchId }}-to" type="date" name="to" value="{{ request('to') }}" class="{{ $control }} w-full" data-autosubmit>
             </div>

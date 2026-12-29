@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{ $record->record_date->format('Ymd') }} Weekly Report E-Beam AEET BRIN</title>
+    <title>{{ $record->record_date->format('Ymd') }} {{ __('Weekly Report E-Beam AEET BRIN') }}</title>
     <style>
         @page { size: A4 portrait; margin: 22mm 12mm 10mm; }
         * { box-sizing: border-box; }
@@ -57,46 +57,46 @@
         ];
     @endphp
     <div class="top-rule"></div>
-    <h1>Weekly Record of IS1020 Radiation Accelerator</h1>
-    <div class="unit">Accelerator unit: {{ $record->productionLine?->name ?? '' }}</div>
-    <div class="section-head">1. Vacuum parameters <span class="date">Date: <span class="date-value">{{ $record->record_date->format('Y-m-d') }}</span></span></div>
+    <h1>{{ __('Weekly Record of IS1020 Radiation Accelerator') }}</h1>
+    <div class="unit">{{ __('Accelerator unit:') }} {{ $record->productionLine?->name ?? '' }}</div>
+    <div class="section-head">{{ __('1. Vacuum parameters') }} <span class="date">{{ __('Date:') }} <span class="date-value">{{ $record->record_date->format('Y-m-d') }}</span></span></div>
     @foreach(['vacuum_before', 'vacuum_after'] as $group)
         <table class="parameter-table">
             <thead><tr><th class="row-label"></th>@foreach($components as $label)<th>{{ $label }}</th>@endforeach</tr></thead>
             <tbody>
-                <tr><th class="row-label">Current<br>(µA)</th>@foreach($components as $key => $label)<td>{{ data_get($data, "{$group}.current.{$key}", '') }}</td>@endforeach</tr>
-                <tr><th class="row-label">Voltage<br>(kV)</th>@foreach($components as $key => $label)<td>{{ data_get($data, "{$group}.voltage.{$key}", '') }}</td>@endforeach</tr>
+                <tr><th class="row-label">{{ __('Current') }}<br>(µA)</th>@foreach($components as $key => $label)<td>{{ data_get($data, "{$group}.current.{$key}", '') }}</td>@endforeach</tr>
+                <tr><th class="row-label">{{ __('Voltage') }}<br>{{ __('(kV)') }}</th>@foreach($components as $key => $label)<td>{{ data_get($data, "{$group}.voltage.{$key}", '') }}</td>@endforeach</tr>
             </tbody>
         </table>
         @if($group === 'vacuum_before')
             <table class="beam-state-table">
                 <tbody>
-                    <tr><td colspan="4">Beam state,</td></tr>
-                    <tr><td class="state-label">Frequency</td><td>:</td><td class="state-value">{{ data_get($data, 'beam_state.frequency', '') }}</td><td class="state-unit">Hz</td></tr>
-                    <tr><td class="state-label">Beam power</td><td>:</td><td class="state-value">{{ data_get($data, 'beam_state.power', '') }}</td><td class="state-unit">kW</td></tr>
+                    <tr><td colspan="4">{{ __('Beam state,') }}</td></tr>
+                    <tr><td class="state-label">{{ __('Frequency') }}</td><td>:</td><td class="state-value">{{ data_get($data, 'beam_state.frequency', '') }}</td><td class="state-unit">{{ __('Hz') }}</td></tr>
+                    <tr><td class="state-label">{{ __('Beam power') }}</td><td>:</td><td class="state-value">{{ data_get($data, 'beam_state.power', '') }}</td><td class="state-unit">{{ __('kW') }}</td></tr>
                 </tbody>
             </table>
         @endif
     @endforeach
 
-    <div class="section-head">2. Filament parameters</div>
-    <table class="filament-table"><thead><tr><th>Electron gun filament current A</th><th>Klystron filament current A</th></tr></thead>
+    <div class="section-head">{{ __('2. Filament parameters') }}</div>
+    <table class="filament-table"><thead><tr><th>{{ __('Electron gun filament current A') }}</th><th>{{ __('Klystron filament current A') }}</th></tr></thead>
         <tbody><tr><td>{{ data_get($data, 'filament.electron_gun_current', '') }}</td><td>{{ data_get($data, 'filament.klystron_current', '') }}</td></tr></tbody>
     </table>
-    <div class="note">Note: After preheating, read on the touch screen instrument interface.</div>
+    <div class="note">{{ __('Note: After preheating, read on the touch screen instrument interface.') }}</div>
 
-    <div class="section-head">3. Beam exit parameters</div>
+    <div class="section-head">{{ __('3. Beam exit parameters') }}</div>
     <table class="beam-exit">
-        <thead><tr><th>DC Voltage V</th><th>Pulse current A</th><th>Gun firing A</th><th>Pulsed beam current A</th><th>Average beam current mA</th><th>Beam frequency Hz</th></tr></thead>
+        <thead><tr><th>{{ __('DC Voltage V') }}</th><th>{{ __('Pulse current A') }}</th><th>{{ __('Gun firing A') }}</th><th>{{ __('Pulsed beam current A') }}</th><th>{{ __('Average beam current mA') }}</th><th>{{ __('Beam frequency Hz') }}</th></tr></thead>
         <tbody><tr>
             <td>{{ data_get($data, 'beam_exit.dc_voltage', '') }}</td><td>{{ data_get($data, 'beam_exit.pulse_current', '') }}</td>
             <td>{{ data_get($data, 'beam_exit.gun_firing', '') }}</td><td>{{ data_get($data, 'beam_exit.pulsed_beam_current', '') }}</td>
             <td>{{ data_get($data, 'beam_exit.average_beam_current', '') }}</td><td>{{ data_get($data, 'beam_exit.frequency', '') }}</td>
         </tr></tbody>
     </table>
-    <div class="note">Note: Pulse current, gun emission, and pulse beam current are observed and measured using an oscilloscope.<br>Pulse current 1V corresponds to 10A, while gun emission and pulse beam current 1V correspond to 1A; View the touch screen instrument interface with average beam current.</div>
+    <div class="note">{{ __('Note: Pulse current, gun emission, and pulse beam current are observed and measured using an oscilloscope.') }}<br>Pulse current 1V corresponds to 10A, while gun emission and pulse beam current 1V correspond to 1A; View the touch screen instrument interface with average beam current.</div>
 
-    <div class="section-head">4. Equipment operating time</div>
+    <div class="section-head">{{ __('4. Equipment operating time') }}</div>
     @php
         $equipmentTime = $record->equipment_operating_time;
         $onTime = str_replace(':', '.', (string) ($equipmentTime['turned_on_time'] ?? ''));
@@ -104,19 +104,19 @@
         $onValue = trim((string) ($equipmentTime['turned_on_meter'] ?? '') . ' ' . $onTime);
         $offValue = trim((string) ($equipmentTime['shut_down_meter'] ?? '') . ' ' . $offTime);
     @endphp
-    <table class="equipment-time"><tr><td>Time when the device is turned on</td><td>Time when the device shuts down</td></tr><tr><td>{{ $onValue }}</td><td>{{ $offValue }}</td></tr></table>
+    <table class="equipment-time"><tr><td>{{ __('Time when the device is turned on') }}</td><td>{{ __('Time when the device shuts down') }}</td></tr><tr><td>{{ $onValue }}</td><td>{{ $offValue }}</td></tr></table>
 
     @php($remarks = trim((string) data_get($data, 'remarks', '')))
     @if($remarks !== '')
         <div class="remarks">
-            <div class="remarks-label">Remarks</div>
+            <div class="remarks-label">{{ __('Remarks') }}</div>
             <div class="remarks-content">{{ $remarks }}</div>
         </div>
     @endif
 
     <table class="signatures"><tr>
-        <td><div class="signature-title">Technical Engineer</div><div class="signature-lines">Signature: <span class="blank"></span><br>Name: <span class="blank"></span><br>Date: <span class="blank"></span></div></td>
-        <td><div class="signature-title">Client Representative</div><div class="signature-lines">Signature: <span class="blank"></span><br>Name: <span class="blank"></span><br>Date: <span class="blank"></span></div></td>
+        <td><div class="signature-title">{{ __('Technical Engineer') }}</div><div class="signature-lines">{{ __('Signature:') }} <span class="blank"></span><br>{{ __('Name:') }} <span class="blank"></span><br>{{ __('Date:') }} <span class="blank"></span></div></td>
+        <td><div class="signature-title">{{ __('Client Representative') }}</div><div class="signature-lines">{{ __('Signature:') }} <span class="blank"></span><br>{{ __('Name:') }} <span class="blank"></span><br>{{ __('Date:') }} <span class="blank"></span></div></td>
     </tr></table>
 </body>
 </html>

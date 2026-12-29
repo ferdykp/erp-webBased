@@ -14,7 +14,7 @@
 
                 <div class="relative z-10">
                     <a href="{{ route('landing') }}" class="inline-flex items-center rounded-xl bg-white px-3 py-2.5">
-                        <img src="{{ asset('img/logo-txt-removebg.png') }}" alt="BeamCustom" class="h-8 w-auto object-contain">
+                        <img src="{{ asset('img/logo-txt-removebg.png') }}" alt="{{ __('BeamCustom') }}" class="h-8 w-auto object-contain">
                     </a>
                 </div>
 
@@ -36,7 +36,7 @@
             <section class="flex items-center justify-center px-6 py-10 sm:px-12 lg:px-14 xl:px-20">
                 <div class="w-full max-w-md">
                     <a href="{{ route('landing') }}" class="mb-10 inline-flex items-center rounded-lg bg-white px-2 py-1.5 lg:hidden">
-                        <img src="{{ asset('img/logo-txt-removebg.png') }}" alt="BeamCustom" class="h-8 w-auto object-contain">
+                        <img src="{{ asset('img/logo-txt-removebg.png') }}" alt="{{ __('BeamCustom') }}" class="h-8 w-auto object-contain">
                     </a>
                     <div class="mb-8">
                         <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">{{ __('Staff portal') }}</p>

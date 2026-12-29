@@ -25,6 +25,11 @@
         'trashTitle' => __('Move to Trash'), 'trashButton' => __('Move to Trash'), 'confirmTitle' => __('Confirm Action'),
         'confirmButton' => __('Confirm'), 'cancel' => __('Cancel'), 'loadFailed' => __('Unable to load data. Try again or reload the page.'),
         'trashMessage' => __('Move this record to Trash? Its history will be retained. Active operational records remain protected.'),
+        'receivingLoadFailed' => __('Receiving could not be loaded. Reload the page or contact an administrator.'),
+        'occupied' => __('Occupied'), 'shared' => __('shared'), 'empty' => __('Empty'),
+        'noLocations' => __('No warehouse locations exist. Add a line and slot first.'),
+        'verifyReceiving' => __('Verify the received quantity and pallet plan.'),
+        'completeReceiving' => __('Complete quantity verification, locations, staff and confirmation.'),
     ]) }};</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
@@ -37,7 +42,7 @@
             @include('admin.layout.navbar')
             <main data-page-main class="relative isolate w-full flex-1 print:p-0">
                 @include('shared.page-navigation-skeleton')
-                <div data-page-content class="mx-auto min-h-[calc(100dvh-8rem)] w-full max-w-none px-[clamp(0.75rem,1.25vw,2rem)] py-[clamp(1rem,1.25vw,2rem)] print:min-h-0 print:max-w-none print:p-0">
+                <div data-page-content class="mx-auto min-h-[calc(100dvh-8rem)] w-full max-w-none px-[clamp(1rem,2vw,2.5rem)] py-[clamp(1rem,1.5vw,2rem)] print:min-h-0 print:max-w-none print:p-0">
                     @yield('content')
                 </div>
             </main>

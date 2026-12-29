@@ -31,12 +31,12 @@
                     <td class="px-8 py-6">
                         <div class="max-w-xs space-y-2">
                             @foreach ($booking->products as $product)
-                                <div class="relative pl-4 border-l-2 border-blue-200">
-                                    <p class="text-sm font-bold leading-tight text-slate-800">
-                                        {{ $product->product_name }}</p>
-                                    <p class="text-xs text-slate-500 font-medium">{{ \App\Support\NumberFormatter::integer($product->quantity) }}
-                                        {{ $product->unit }} {{ __('• Min Dose:') }} {{ \App\Support\NumberFormatter::smart($product->dmin, 4) }}{{ __('• Max Dose:') }}
-                                        {{ $product->dmax !== null ? \App\Support\NumberFormatter::smart($product->dmax, 4) : '-' }}</p>
+                                <div>
+                                    <p class="text-sm font-bold leading-tight text-slate-800">{{ $product->product_name }}</p>
+                                    <p class="text-xs font-medium text-slate-500">
+                                        {{ \App\Support\NumberFormatter::integer($product->quantity) }} {{ $product->unit }} ·
+                                        {{ \App\Support\NumberFormatter::smart($product->dmin, 4) }}{{ $product->dmax !== null ? '–'.\App\Support\NumberFormatter::smart($product->dmax, 4) : '' }} kGy
+                                    </p>
                                 </div>
                             @endforeach
                         </div>
@@ -52,7 +52,7 @@
                     {{-- ACTION --}}
                     <td class="px-8 py-6 text-right">
                         <button onclick="openModal({{ $booking->id }})"
-                            class="p-2.5 bg-white border border-slate-100 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white hover:shadow-lg hover:shadow-blue-200 transition-all active:scale-95" aria-label="View details">
+                            class="p-2.5 bg-white border border-slate-100 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white hover:shadow-lg hover:shadow-blue-200 transition-all active:scale-95" aria-label="{{ __('View details') }}">
                             <i class="fa-solid fa-eye"></i>
                         </button>
                     </td>

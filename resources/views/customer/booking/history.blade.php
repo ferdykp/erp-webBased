@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('content')
-    <div class="mx-auto w-full max-w-none space-y-6">
+    <div class="w-full space-y-6">
 
         <x-page-header eyebrow="{{ __('Customer Portal') }}" title="{{ __('Booking History') }}" description="{{ __('Monitoring Status and Detail Progress of the Product') }}" />
 
@@ -77,7 +77,7 @@
                                     <div class="flex justify-end gap-2">
                                         <a href="{{ route('customer.booking.print', $item->id) }}"
                                             class="p-2.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all"
-                                            title="Print Ticket" aria-label="Print Ticket">
+                                            title="{{ __('Print Ticket') }}" aria-label="{{ __('Print Ticket') }}">
                                             <i class="text-lg fa-solid fa-print"></i>
                                         </a>
                                     </div>
