@@ -185,19 +185,18 @@ class OperationalWorkflowTest extends TestCase
         $this->assertSame('2026-01-01 23:00:00',$batch->fresh()->offline_at->format('Y-m-d H:i:s'));
     }
 
-    public function test_machine_overlap_names_conflict_and_allows_exact_boundary(): void
+    public function test_machine_overlap_is_saved_with_a_warning_and_exact_boundary_is_clean(): void
     {
+        // Overlapping runs on one machine are recorded with a warning for review (not rejected).
         $booking=$this->order(); $this->receive($booking); $batch=$this->batch($booking,[50,50]);
         $other=$booking->batches()->oldest('id')->first();
         $this->put(route('admin.production.batches.start',$batch));
         $this->put(route('admin.production.batches.start',$other));
         $this->recordRun($batch)->assertSessionHasNoErrors();
-        $response=$this->recordRun($other,'2026-01-01T08:30','2026-01-01T09:30')->assertSessionHasErrors('started_at');
-        $message=session('errors')->first('started_at');
-        $this->assertStringContainsString($booking->booking_code,$message);
-        $this->assertStringContainsString('2026-01-01 08:00:00',$message);
-        $this->recordRun($other,'2026-01-01T09:00','2026-01-01T09:30')->assertSessionHasNoErrors();
-        $this->assertDatabaseCount('irradiation_sessions',2);
+        $this->recordRun($other,'2026-01-01T08:30','2026-01-01T09:30')->assertSessionHasNoErrors()
+            ->assertSessionHas('warning',fn($message)=>str_contains($message,'overlaps with 1 other run'));
+        $this->recordRun($other,'2026-01-01T09:30','2026-01-01T10:00')->assertSessionHasNoErrors()->assertSessionMissing('warning');
+        $this->assertDatabaseCount('irradiation_sessions',3);
     }
 
     public function test_voiding_incorrect_run_preserves_history_and_recomputes_duration(): void
@@ -229,15 +228,16 @@ class OperationalWorkflowTest extends TestCase
         $this->assertSame(100,(int)$this->slot->fresh()->filled_boxes);
     }
 
-    public function test_measured_dose_difference_does_not_block_batch_completion(): void
+    public function test_measured_dose_outside_product_limits_keeps_the_batch_open(): void
     {
         $booking=$this->order(); $this->receive($booking); $batch=$this->batch($booking);
         $this->put(route('admin.production.batches.start',$batch)); $this->recordRun($batch);
         $this->put(route('admin.production.batches.finish',$batch),array_replace($this->checks(),['actual_dose'=>99]))
-            ->assertSessionMissing('error')->assertSessionHas('success',fn($message)=>str_contains($message,'Warning: measured dose differs'));
+            ->assertSessionHas('error',fn($message)=>str_contains($message,'exceeds maximum'));
+        $this->assertSame('processing',$batch->fresh()->status);
+        $this->put(route('admin.production.batches.finish',$batch),$this->checks())->assertSessionMissing('error');
         $this->assertSame('done',$batch->fresh()->status);
-        $this->assertSame('completed',$booking->fresh()->status);
-        $this->assertEquals(99,$batch->fresh()->qa->actual_dose);
+        $this->assertEquals(2,$batch->fresh()->qa->actual_dose);
     }
 
     public function test_direct_dispatch_preserves_other_booking_in_shared_slot_and_nullable_approval(): void
@@ -297,12 +297,14 @@ class OperationalWorkflowTest extends TestCase
         $this->assertDatabaseHas('placement_details',['booking_id'=>$a->id,'line'=>'B','slot_section'=>1,'quantity'=>40]);
     }
 
-    public function test_operational_order_and_occupied_slot_cannot_be_deleted(): void
+    public function test_order_in_production_and_occupied_slot_cannot_be_deleted(): void
     {
-        $booking=$this->order();$this->receive($booking);
+        // Received but idle orders may go to Trash (stock is restorable); running production may not.
+        $booking=$this->order();$this->receive($booking);$batch=$this->batch($booking);
+        $this->put(route('admin.production.batches.start',$batch));
         $this->delete(route('admin.bookings.destroy',$booking->id), ['confirmed'=>1])->assertSessionHasErrors('booking');
         $this->delete(route('admin.pallets.destroy',$this->slot->id), ['confirmed'=>1])->assertSessionHas('error');
-        $this->assertDatabaseHas('bookings',['id'=>$booking->id]);
+        $this->assertNotSoftDeleted($booking);
         $this->assertDatabaseHas('pallets',['id'=>$this->slot->id]);
     }
 
@@ -316,7 +318,7 @@ class OperationalWorkflowTest extends TestCase
     }
     public function test_admin_create_order_preserves_calculations_and_optional_photo(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Storage::fake('local'); // product photos are private uploads
         $existing = $this->order();
         $this->post(route('admin.bookings.store'), [
             'customer_id'=>$existing->customer_id, 'product_name'=>'Regression Sample', 'product_type'=>'Food',
@@ -333,7 +335,7 @@ class OperationalWorkflowTest extends TestCase
         $this->assertEquals(15,$product->total_net_weight);
         $this->assertEquals(20,$product->total_gross_weight);
         $this->assertEqualsWithDelta(20/60000,$product->density_gross,0.000001);
-        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($product->photo_path);
+        \Illuminate\Support\Facades\Storage::disk('local')->assertExists($product->photo_path);
         $this->get(route('admin.products.photo',$product->id))->assertOk();
     }
 

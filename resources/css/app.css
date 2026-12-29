@@ -41,8 +41,6 @@
 
 @media screen {
     body[data-app-ui="standard"] main .text-xs { font-size: 0.8125rem; line-height: 1.5; }
-    body[data-app-ui="standard"] main .text-\[10px\],
-    body[data-app-ui="standard"] main .text-\[11px\] { font-size: 0.75rem; line-height: 1.5; }
     body[data-app-ui="standard"] main th { line-height: 1.5; }
     [data-ui-modal] { z-index: 200; overflow-y: auto; overscroll-behavior: contain; }
     [data-ui-modal] > :is(div, section) { max-height: calc(100dvh - 2rem); min-width: 0; overscroll-behavior: contain; }
@@ -74,14 +72,12 @@
     border-color: #cbd5e1;
 }
 
-@media screen {
-    body[data-app-ui="standard"] main :is(label, th, p).text-slate-400 { color: #64748b; }
-}
 
-/* Shared table rhythm for interactive application pages. */
+/* Shared table look; specific enough to override per-cell utility classes older pages carry. */
 .app-data-table {
     width: 100%;
     border-collapse: collapse;
+    border-spacing: 0;
     color: #334155;
     font-size: 0.875rem;
     text-align: left;
@@ -92,16 +88,20 @@
 }
 .app-data-table thead th {
     padding: 0.75rem 1rem;
+    border: 0;
     border-bottom: 1px solid #e2e8f0;
-    font-size: 0.6875rem;
+    border-radius: 0;
+    color: #64748b;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     line-height: 1.4;
     text-transform: uppercase;
     vertical-align: middle;
     white-space: nowrap;
 }
 .app-data-table tbody tr {
+    background-color: #fff;
     border-bottom: 1px solid #f1f5f9;
     transition: background-color 150ms ease;
 }
@@ -113,6 +113,8 @@
 }
 .app-data-table tbody td {
     padding: 0.875rem 1rem;
+    border: 0;
+    border-radius: 0;
     vertical-align: middle;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -200,10 +202,6 @@
 }
 
 /* Improve contrast and touch comfort across compact viewports. */
-body[data-app-ui] main [class~="text-slate-400"]:not(:hover),
-body[data-app-ui] main [class~="text-gray-400"]:not(:hover) {
-    color: #64748b;
-}
 body[data-app-ui] main :is(.border-slate-50, .border-slate-100, .border-gray-50, .border-gray-100):not(:hover) {
     border-color: #e2e8f0;
 }
@@ -357,35 +355,6 @@ body[data-app-ui] :is(button, a, [role="button"])[class*="hover:bg-gray-50"]:hov
     }
 }
 
-/* Same look for every list table, overriding the per-page utility classes older pages carry. */
-table[data-list-table] {
-    width: 100%;
-    border-collapse: collapse;
-    border-spacing: 0;
-    color: #334155;
-    font-size: 0.875rem;
-}
-table[data-list-table] thead { background-color: #f8fafc; }
-table[data-list-table] thead th {
-    padding: 0.75rem 1rem;
-    border: 0;
-    border-bottom: 1px solid #e2e8f0;
-    border-radius: 0;
-    color: #64748b;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-table[data-list-table] tbody tr { background-color: #fff; border-bottom: 1px solid #f1f5f9; }
-table[data-list-table] tbody tr:hover { background-color: #f8fafc; }
-table[data-list-table] tbody td {
-    padding: 0.875rem 1rem;
-    border: 0;
-    border-radius: 0;
-    vertical-align: middle;
-}
 [data-list-shell] {
     overflow: hidden;
     border: 1px solid #e2e8f0;
