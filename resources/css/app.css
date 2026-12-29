@@ -367,6 +367,9 @@ body[data-app-ui] :is(button, a, [role="button"])[class*="hover:bg-gray-50"]:hov
 [data-list-shell] > [data-list-footer] { padding: 0.875rem 1rem; border-top: 1px solid #f1f5f9; }
 html[data-list-view="card"] [data-list-shell] { background-color: #f8fafc; }
 
+/* In-page jump targets (#anchors, scrollIntoView) stop below the sticky navbar (72px, 80px on lg). */
+[data-page-content] [id] { scroll-margin-top: 6rem; }
+
 /* List pages: one table markup, shown as a table or as cards (html[data-list-view], see list-view.js). */
 html[data-list-view="card"] table[data-list-table] {
     display: block;
